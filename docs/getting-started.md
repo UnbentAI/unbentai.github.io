@@ -1,0 +1,216 @@
+# Getting started in an existing codebase
+
+This guide takes a repository that already exists, with no contracts yet, and puts it under Unbent. At the end you will have:
+- a contract for every component;
+- the existing violations listed in the Problems panel;
+- Claude Code or Codex working inside those contracts, with a live diagram of what they change.
+
+Plan for about 30 minutes, most of it spent reviewing the contracts. That review is the part that matters.
+
+## Before you start
+
+You need:
+
+- **VS Code 1.90 or later.**
+- **Node.js 18 or later on your `PATH`.** The MCP server and the Claude Code hooks run with `node`. Check with `node --version`.
+- **A coding agent, for the agent features:**
+  - **Claude Code:** the `claude` command, installed and signed in. Check with `claude --version`.
+  - **Codex:** the `codex` command, installed and signed in.
+
+  Validation, the Problems panel and the diagram work without an agent.
+- **Python, TypeScript or JavaScript code.** Those are the languages whose imports Unbent reads. Contracts for other languages load, but their imports aren't checked.
+
+Start from a clean working tree, ideally on a new branch. Everything Unbent and the agents write is then easy to review with `git diff` and easy to undo.
+
+```bash
+git switch -c adopt-unbent
+```
+
+## Step 1. Install the extension
+
+Install **Unbent** from the VS Code Marketplace (publisher *UnbentAI*). You can also download the `.vsix` from the website and run:
+
+```bash
+code --install-extension unbent-1.0.0.vsix
+```
+
+Open your repository's folder in VS Code (**File › Open Folder…**). Unbent uses the first folder of a multi-root workspace, so open the repository itself, not a parent folder.
+
+A new **Unbent** icon appears in the activity bar. Click it. Because there are no contracts yet, the view offers three ways to start, covered in the next step.
+
+## Step 2. Map the codebase into contracts
+
+A *component* is a folder of code with one job, for example `src/billing/` or `packages/api/`. Unbent looks for components here:
+
+- **Inside the usual containers:** each subfolder of `src/`, `lib/`, `packages/`, `apps/`, `libs/`, `services/`, `modules/` or `components/`.
+- **Otherwise:** each top-level folder that contains source files.
+- **Never:** `tests`, `docs`, `examples`, `scripts`, `fixtures`, `migrations`, `bin`, `public`, `assets`, `static` and `types`. Hidden folders, `node_modules`, `dist`, `build`, `out`, `venv` and `target` are skipped too.
+
+Pick one of three ways to create the contracts.
+
+### Option A: let an agent map it (recommended)
+
+Run **Unbent: Generate Architecture with Agent…** (from the Unbent view or the Command Palette) and choose **Claude Code** or **Codex**.
+
+1. The architecture diagram opens, and a terminal panel shows the run.
+2. Unbent gives the agent an overview of the folders, a draft built from the real imports, and the contract format.
+3. The agent writes one contract per component into `architecture/`. With Claude Code, a hook blocks any edit that isn't a new contract, so **your code is not touched**. Codex has no hooks, so Unbent reports any code change Codex makes as a failure instead.
+4. Unbent checks the result and sends problems back to the agent, up to 3 rounds:
+   - every source folder is covered;
+   - allowed dependencies match what the code really imports;
+   - every contract is valid;
+   - the interfaces named in each contract exist in the code.
+5. Every contract the agent wrote is marked **proposed**.
+
+The agent uses your Claude Code or Codex account. A mid-sized repository usually takes a few minutes. For scale: the 4-component example project took 88 seconds and cost about $0.23 with Claude Code.
+
+### Option B: draft from the code, without an agent
+
+Run **Unbent: Import Architecture from Code**. Unbent lists the folders it found, with their language, file count, the components they import and any LLM SDKs they use. Untick any you don't want, and it writes draft contracts to `architecture/`.
+
+These drafts describe **the code as it is today**: every dependency that exists is allowed. That's a starting point, not a design. Step 3 is where you tighten them.
+
+### Option C: write contracts by hand
+
+Run **Unbent: New Component**, enter an id (`kebab-case`, such as `billing-export`) and pick a type. Unbent creates `architecture/<id>.unbent.yaml` from a template and opens it. The template assumes Python code in `src/<id>/`, so set `implementation.language` and `implementation.path` to the folder the component really governs. The full format is in [the component language](language.md).
+
+You can mix all three. Map the repository with an agent, then add or adjust single components by hand.
+
+## Step 3. Review the contracts
+
+This step turns a description of today's code into the architecture you want. Open each file in `architecture/` (or click a component in the Unbent view) and check:
+
+1. **`dependencies.allowed`:** which other components this one may import. Remove any dependency that shouldn't exist, even if the code uses it today. The offending imports then show as **UNBENT-001** errors, and that list is your clean-up backlog.
+2. **`constraints.llm_calls`:**
+   - `forbidden` turns any import of an LLM SDK (OpenAI, Anthropic, LangChain, LiteLLM and others) into **UNBENT-002**;
+   - `allowed` should be rare, and deliberate.
+
+   Agent-written contracts may set `allowed` when the code already calls a model, so check each one.
+3. **`constraints.rationale`:** one sentence on *why*. It's printed with every violation, so agents and people see the reason, not just the rule.
+4. **`verification`:** the checks that prove the component works.
+   - The built-in checks always run.
+   - Commands (`run:`) run in your shell, like a `package.json` script.
+   - Commands an agent wrote are **not run until you've reviewed them**. Read each one before you accept the contract.
+5. **`interfaces`:** the input and output types. They must exist in the code, or you get **UNBENT-032**.
+
+When a contract is right, accept it in one of three ways:
+- the ✓ next to it in the Unbent view;
+- **accept** on the diagram;
+- **Unbent: Accept Proposed Components…** to accept several at once.
+
+Accepting removes the *proposed* marker. Proposed contracts are enforced from the moment they exist. Accepting only records that a person has reviewed them.
+
+**Commit the contracts:**
+
+```bash
+git add architecture/
+git commit -m "Add Unbent architecture contracts"
+```
+
+## Step 4. Deal with existing violations
+
+Open the **Problems** panel (**View › Problems**). Every violation appears like a compiler error, on the line that causes it, with the contract's rationale. The light bulb (**Quick Fix**) on UNBENT-001 and UNBENT-002 offers:
+
+- **Allow "x" in the y contract:** for when the architecture really should change. It edits the contract and keeps its comments.
+- **Suppress on this line (with a reason):** for a known exception, such as a migration in progress. It adds a comment like this:
+
+  ```python
+  from src.llm.client import complete  # unbent-ignore: UNBENT-001 migration in progress, ARCH-12
+  ```
+
+  A suppressed finding stays visible as an *info* entry with its reason, so exceptions never disappear quietly.
+
+Otherwise, fix the code. You can also hand the fix to an agent (step 6). The [rules reference](rules.md) explains every code.
+
+You don't need zero violations to carry on. Unbent only stops agents from adding *new* ones, and makes them fix what they break.
+
+## Step 5. Connect your coding agents
+
+Run **Unbent: Connect Coding Agents (MCP)** and pick what to set up:
+
+| Choice | What it writes |
+| --- | --- |
+| **Claude Code** | Adds an `unbent` MCP server to `.mcp.json` in the repository. Claude Code asks you to approve it the first time it starts there. |
+| **Claude Code: check every edit, require evidence** | Adds two hooks to `.claude/settings.local.json`. One checks every edit; the other stops Claude from finishing without verified evidence. |
+| **Codex** | Copies a `[mcp_servers.unbent]` block to your clipboard. Paste it into `~/.codex/config.toml` and restart Codex. |
+
+Both files contain absolute paths to the extension on this machine:
+- **`.mcp.json`:** keep it out of git, or have each developer run the command themselves. After an extension update, Unbent repoints the path on startup.
+- **`.claude/settings.local.json`:** it's already per-machine.
+
+Restart Claude Code in the repository. Run `/mcp` inside Claude Code to check that the `unbent` server is connected.
+
+## Step 6. Work as usual
+
+Use Claude Code or Codex the way you already do, in the terminal or in VS Code. Unbent works in the background:
+
+- **Before writing,** the agent can ask for the contract of the component it's working in, whether an import is allowed, and which components a change affects.
+- **After every edit** (Claude Code with hooks), the edited file is checked. A new violation goes straight back to Claude, which fixes it in the same session.
+- **New code with no component.** When the agent adds a folder no contract covers, it has to call `propose_component`. Unbent then writes a contract for it:
+  - its dependencies are what that code imports;
+  - LLM calls are always forbidden;
+  - it's marked proposed, so you review and accept it like the others.
+- **Before finishing** (Claude Code with hooks), the agent must run Unbent's verification of every component it changed, and submit evidence that names the files it changed. If it tries to stop early, the Stop hook sends it back with the exact steps. After 3 refusals the hook lets it go and tells you the session ended unverified, so a check the agent can't fix never traps it.
+
+Codex gets the MCP tools and instructions, but there are no Codex hooks. To *enforce* the same rules for Codex, run the work as a governed task (step 8).
+
+## Step 7. Watch the architecture live
+
+Run **Unbent: Show Architecture** and keep it open beside your editor or terminal. It redraws whenever contracts, code or Unbent's records change, wherever the agent runs. The diagram shows:
+
+- components and their dependencies, with violations as red dashed edges;
+- **agent editing:** a Claude Code session changed the component in the last 30 minutes and hasn't verified it yet;
+- **verified:** a passing verification is newer than the component's code. *Changed since verified* means it's out of date;
+- **proposed** components (dashed), each with an *accept* link;
+- code that no component covers (dotted), with *add to architecture*;
+- an activity feed of sessions, verifications, evidence and runs.
+
+You get a notification whenever an agent proposes a component.
+
+## Step 8. Optional: let Unbent run the agent
+
+For a well-defined change, **Unbent: Run Governed Task…** (or ▶ on a component) runs the agent for you:
+
+1. Pick the component, describe the task, and choose Claude Code or Codex.
+2. The agent works on that component only. Its brief includes the component's contract and the components it may use.
+3. Unbent checks the result:
+   - no files changed outside the component;
+   - no contract violations;
+   - the component's verification checks pass;
+   - the agent has verified and submitted evidence.
+4. Anything that fails goes back to the agent, up to 3 rounds.
+
+This works the same way for Codex, so it's how you enforce the rules for agents without hooks.
+
+## Step 9. Check the evidence
+
+**Unbent: Show Evidence** lists what was verified, when, at which commit, and what each agent claimed. An agent's claim is only recorded when Unbent's own verification passed after the last change, so every claim points to the check behind it.
+
+Unbent keeps its records in `.unbent/` in the repository:
+
+| Path | Contents |
+| --- | --- |
+| `.unbent/evidence/<component>.jsonl` | The evidence ledger: verifications and agent claims |
+| `.unbent/runs/` | Records of governed tasks and architect runs |
+| `.unbent/sessions/` | Which files each Claude Code session changed |
+
+Committing `.unbent/evidence/` and `.unbent/runs/` gives you an audit trail in history; ignoring them keeps diffs clean. That's a team choice. `.unbent/sessions/` is per-machine, so add it to `.gitignore`:
+
+```gitignore
+.unbent/sessions/
+```
+
+## Step 10. Make it stick in CI
+
+Agents follow the contracts; CI makes them mandatory for everyone. See [the CI gate](ci.md).
+
+## A checklist for the first day
+
+- [ ] Extension installed, repository opened as the workspace folder
+- [ ] Contracts generated (agent or import) and reviewed: dependencies, `llm_calls`, rationale, verification commands
+- [ ] Contracts accepted and committed
+- [ ] Existing violations fixed, suppressed with a reason, or accepted into the contract
+- [ ] Claude Code / Codex connected; `/mcp` shows `unbent`
+- [ ] Architecture diagram open while agents work
+- [ ] `.unbent/sessions/` in `.gitignore`
+- [ ] CI gate added

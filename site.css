@@ -326,3 +326,4 @@ s.ok{background:var(--lime)}s.bad{background:var(--coral);box-shadow:0 0 10px va
   .js .rv{opacity:1;transform:none}
   .layer{transform:none}
 }
+.sub a.inline{color:var(--lime)}
