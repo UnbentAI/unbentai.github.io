@@ -12,6 +12,8 @@
 | UNBENT-030 | info | Drift: an allowed dependency is never used | Remove the permission, or keep it if it is planned |
 | UNBENT-031 | info | Drift: a source folder next to governed code has no contract | `unbent import`, or add a contract |
 | UNBENT-032 | warning | Drift: an interface type in the contract is not defined in the code | Define it, or update the contract |
+| UNBENT-033 | info | A module, class, function or method in the designed `structure` is not built yet | `unbent scaffold <id> --write`, build it with an agent, or remove it from the design |
+| UNBENT-034 | warning | Design drift: code is built with another signature (parameters, types, return type, base class) than its design | Change the code, or update the design |
 | UNBENT-040 | info | A component was proposed by an agent and is awaiting review | Check its dependencies and constraints, then accept it |
 
 Codes are stable; CI configuration and suppressions refer to them.

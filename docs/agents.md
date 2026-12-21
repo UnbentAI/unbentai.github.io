@@ -21,6 +21,7 @@ Without VS Code: `unbent mcp <dir>` (or `node dist/mcp.js --root <dir>`) runs th
 | `get_task_context` | The compiled context for working in one component (by id or by file) |
 | `check_dependency` | May component X import Y (a component or a package)? With the reason |
 | `validate_change` | Check changed files, or proposed contents before writing them |
+| `get_component_structure` | A component's modules, classes, functions and methods: planned, built, different or code only, with file and line |
 | `get_policy` | Constraints and rationale, and which are enforced or declarative |
 | `calculate_impact` | Components that depend on the changed ones, transitively |
 | `run_verification` | Run the contract's checks; recorded as evidence from Unbent |
@@ -79,7 +80,7 @@ Use `--model` to pick a model.
 
 ## 4. Let an agent map the architecture
 
-For a repository without contracts (or with only some), **Unbent: Generate Architecture with Agent…**
+For a repository without contracts (or with only some), **Unbent: Map Architecture with an Agent…**
 (also in the Unbent view's welcome screen), or:
 
 ```bash
@@ -120,18 +121,30 @@ In a live test, Claude Code was asked to add `src/billing/`. With no other instr
 code, called `propose_component`, `run_verification` and `submit_evidence`, and the diagram showed
 the new component (proposed, verified) within a second.
 
-## 6. The live architecture diagram
+## 6. The architecture explorer
 
 **Unbent: Show Architecture** redraws whenever contracts, source files or `.unbent/` change on disk.
 So it follows agents wherever they run: Claude Code or Codex in a terminal, in VS Code, or in a
-governed task. It shows:
+governed task.
 
-- **components and dependencies**, with violations as red dashed edges;
-- **proposed** components, dashed, with an *accept* link;
-- **agent editing**: a Claude Code session with Unbent's hooks changed it in the last 30 minutes and has not verified it yet;
-- **verified**: a passing Unbent verification is newer than its code. **changed since verified** means the code changed after the last verification;
-- **code not in the architecture**, as dotted boxes, with *add to architecture*;
-- an **activity** feed: sessions, verifications, evidence, task and architect runs.
+- **Four levels.** The system (components and their dependencies), a component (its modules, each with its classes and functions), a module (classes with their method signatures), and a class. Double-click or press Enter to drill in. Use Escape, Backspace or the breadcrumbs to drill out. Search (`/`) finds any component, class or function.
+- **Design status everywhere.** Each element is ● built, ○ planned (designed, not in the code yet), ◐ different (built with another signature), or · not designed (in the code only). Each component shows a progress bar of how much of its design is built.
+- **An inspector** for the selected item: the designed and actual signatures side by side, the differences, findings, dependencies, and actions.
+- **Agents at work:** *agent editing* (a Claude Code session with Unbent's hooks changed it in the last 30 minutes and hasn't verified it), *verified* (a passing verification is newer than the code), or *changed since verified*. **Proposed** components are dashed, with *Accept*. Code that no component covers is dotted, with *Add to architecture*.
+- **Activity** sits behind the bell: a badge counts new events, a toast shows each new one (mute them in the drawer), and the drawer lists sessions, verifications, evidence and runs.
+- **Pan and zoom:** drag the background, scroll, or pinch (Ctrl or ⌘ with the wheel). Press F to fit.
+
+### Building a design with an agent
+
+**Build with agent** (in the explorer, or **Unbent: Build Design with Agent…**) runs a governed task
+with `--require-design`. The agent gets the design in its task context, and the task passes only when
+every planned element exists with its designed signature (no UNBENT-033 or 034), there are no
+violations, and verification passes. Anything still missing is sent back to the agent. From the
+command line:
+
+```sh
+unbent task billing "Implement the planned design" --engine claude --require-design
+```
 
 VS Code also shows a notification when an agent proposes a component.
 

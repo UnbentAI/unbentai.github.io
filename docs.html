@@ -35,7 +35,7 @@
   <p class="sub">Start with <a href="#getting-started">Getting started</a> to bring an existing codebase under Unbent in about 30 minutes, then use the rest as reference.</p>
   <div class="quick">
     <a class="qcard" href="#getting-started"><i>01</i><b>Getting started</b><span>12 sections</span></a>
-    <a class="qcard" href="#language"><i>02</i><b>Component language</b><span>3 sections</span></a>
+    <a class="qcard" href="#language"><i>02</i><b>Component language</b><span>5 sections</span></a>
     <a class="qcard" href="#rules"><i>03</i><b>Rules</b><span>2 sections</span></a>
     <a class="qcard" href="#agents"><i>04</i><b>Working with agents</b><span>7 sections</span></a>
     <a class="qcard" href="#ci"><i>05</i><b>CI gate</b><span>3 sections</span></a>
@@ -49,9 +49,9 @@
     <p class="nores" id="nores" hidden>No sections match.</p>
     <ul class="toc" id="toc">
 <li class="grp" data-doc="getting-started"><a class="doc-link" href="#getting-started"><i>01</i>Getting started</a><ul><li><a href="#getting-started-before-you-start">Before you start</a></li><li><a href="#getting-started-step-1-install-the-extension">Step 1. Install the extension</a></li><li><a href="#getting-started-step-2-map-the-codebase-into-contracts">Step 2. Map the codebase into contracts</a></li><li><a href="#getting-started-step-3-review-the-contracts">Step 3. Review the contracts</a></li><li><a href="#getting-started-step-4-deal-with-existing-violations">Step 4. Deal with existing violations</a></li><li><a href="#getting-started-step-5-connect-your-coding-agents">Step 5. Connect your coding agents</a></li><li><a href="#getting-started-step-6-work-as-usual">Step 6. Work as usual</a></li><li><a href="#getting-started-step-7-watch-the-architecture-live">Step 7. Watch the architecture live</a></li><li><a href="#getting-started-step-8-optional-let-unbent-run-the-agent">Step 8. Optional: let Unbent run the agent</a></li><li><a href="#getting-started-step-9-check-the-evidence">Step 9. Check the evidence</a></li><li><a href="#getting-started-step-10-make-it-stick-in-ci">Step 10. Make it stick in CI</a></li><li><a href="#getting-started-a-checklist-for-the-first-day">A checklist for the first day</a></li></ul></li>
-<li class="grp" data-doc="language"><a class="doc-link" href="#language"><i>02</i>Component language</a><ul><li><a href="#language-what-is-enforced">What is enforced</a></li><li><a href="#language-built-in-verification-checks">Built-in verification checks</a></li><li><a href="#language-how-imports-are-resolved">How imports are resolved</a></li></ul></li>
+<li class="grp" data-doc="language"><a class="doc-link" href="#language"><i>02</i>Component language</a><ul><li><a href="#language-designing-the-structure">Designing the structure</a></li><li><a href="#language-what-is-enforced">What is enforced</a></li><li><a href="#language-built-in-verification-checks">Built-in verification checks</a></li><li><a href="#language-how-imports-are-resolved">How imports are resolved</a></li><li><a href="#language-excluding-folders">Excluding folders</a></li></ul></li>
 <li class="grp" data-doc="rules"><a class="doc-link" href="#rules"><i>03</i>Rules</a><ul><li><a href="#rules-suppressing-a-finding">Suppressing a finding</a></li><li><a href="#rules-quick-fixes-vs-code">Quick fixes (VS Code)</a></li></ul></li>
-<li class="grp" data-doc="agents"><a class="doc-link" href="#agents"><i>04</i>Working with agents</a><ul><li><a href="#agents-1-mcp-server-agents-can-ask">1. MCP server: agents can ask</a></li><li><a href="#agents-2-hooks-claude-code-is-checked-after-each-edit-and-cannot-finish-unverified">2. Hooks: Claude Code is checked after each edit and cannot finish unverified</a></li><li><a href="#agents-3-governed-tasks-unbent-runs-the-agent">3. Governed tasks: Unbent runs the agent</a></li><li><a href="#agents-4-let-an-agent-map-the-architecture">4. Let an agent map the architecture</a></li><li><a href="#agents-5-keeping-the-architecture-current-as-agents-work">5. Keeping the architecture current as agents work</a></li><li><a href="#agents-6-the-live-architecture-diagram">6. The live architecture diagram</a></li><li><a href="#agents-evidence">Evidence</a></li></ul></li>
+<li class="grp" data-doc="agents"><a class="doc-link" href="#agents"><i>04</i>Working with agents</a><ul><li><a href="#agents-1-mcp-server-agents-can-ask">1. MCP server: agents can ask</a></li><li><a href="#agents-2-hooks-claude-code-is-checked-after-each-edit-and-cannot-finish-unverified">2. Hooks: Claude Code is checked after each edit and cannot finish unverified</a></li><li><a href="#agents-3-governed-tasks-unbent-runs-the-agent">3. Governed tasks: Unbent runs the agent</a></li><li><a href="#agents-4-let-an-agent-map-the-architecture">4. Let an agent map the architecture</a></li><li><a href="#agents-5-keeping-the-architecture-current-as-agents-work">5. Keeping the architecture current as agents work</a></li><li><a href="#agents-6-the-architecture-explorer">6. The architecture explorer</a></li><li><a href="#agents-evidence">Evidence</a></li></ul></li>
 <li class="grp" data-doc="ci"><a class="doc-link" href="#ci"><i>05</i>CI gate</a><ul><li><a href="#ci-copy-the-command-line-into-your-repository">Copy the command line into your repository</a></li><li><a href="#ci-add-the-workflow">Add the workflow</a></li><li><a href="#ci-run-component-checks-in-ci">Run component checks in CI</a></li></ul></li>
 <li class="grp" data-doc="reference"><a class="doc-link" href="#reference"><i>06</i>Reference</a><ul><li><a href="#reference-vs-code-commands">VS Code commands</a></li><li><a href="#reference-the-command-line">The command line</a></li><li><a href="#reference-mcp-tools">MCP tools</a></li><li><a href="#reference-files-unbent-reads-and-writes">Files Unbent reads and writes</a></li><li><a href="#reference-environment-variables">Environment variables</a></li><li><a href="#reference-troubleshooting">Troubleshooting</a></li><li><a href="#reference-frequently-asked">Frequently asked</a></li></ul></li>
     </ul>
@@ -96,10 +96,11 @@
 <li><strong>Inside the usual containers:</strong> each subfolder of <code>src/</code>, <code>lib/</code>, <code>packages/</code>, <code>apps/</code>, <code>libs/</code>, <code>services/</code>, <code>modules/</code> or <code>components/</code>.</li>
 <li><strong>Otherwise:</strong> each top-level folder that contains source files.</li>
 <li><strong>Never:</strong> <code>tests</code>, <code>docs</code>, <code>examples</code>, <code>scripts</code>, <code>fixtures</code>, <code>migrations</code>, <code>bin</code>, <code>public</code>, <code>assets</code>, <code>static</code> and <code>types</code>. Hidden folders, <code>node_modules</code>, <code>dist</code>, <code>build</code>, <code>out</code>, <code>venv</code> and <code>target</code> are skipped too.</li>
+<li><strong>Not in <code>.unbentignore</code>:</strong> if the repository contains code that isn&#39;t part of its architecture, such as sample projects with their own contracts, fixtures or vendored code, list those folders in <code>.unbentignore</code> first. See <a href="#language-excluding-folders">excluding folders</a>.</li>
 </ul>
 <p>Pick one of three ways to create the contracts.</p>
 <h3 id="getting-started-option-a-let-an-agent-map-it-recommended"><a class="anchor" href="#getting-started-option-a-let-an-agent-map-it-recommended" aria-label="Link to this section">#</a>Option A: let an agent map it (recommended)</h3>
-<p>Run <strong>Unbent: Generate Architecture with Agent…</strong> (from the Unbent view or the Command Palette) and choose <strong>Claude Code</strong> or <strong>Codex</strong>.</p>
+<p>Run <strong>Unbent: Map Architecture with an Agent…</strong> (from the Unbent view or the Command Palette) and choose <strong>Claude Code</strong> or <strong>Codex</strong>.</p>
 <ol>
 <li>The architecture diagram opens, and a terminal panel shows the run.</li>
 <li>Unbent gives the agent an overview of the folders, a draft built from the real imports, and the contract format.</li>
@@ -115,11 +116,20 @@
 </ol>
 <p>The agent uses your Claude Code or Codex account. A mid-sized repository usually takes a few minutes. For scale: the 4-component example project took 88 seconds and cost about $0.23 with Claude Code.</p>
 <h3 id="getting-started-option-b-draft-from-the-code-without-an-agent"><a class="anchor" href="#getting-started-option-b-draft-from-the-code-without-an-agent" aria-label="Link to this section">#</a>Option B: draft from the code, without an agent</h3>
-<p>Run <strong>Unbent: Import Architecture from Code</strong>. Unbent lists the folders it found, with their language, file count, the components they import and any LLM SDKs they use. Untick any you don&#39;t want, and it writes draft contracts to <code>architecture/</code>.</p>
+<p>Run <strong>Unbent: Draft Architecture from Code (no agent)</strong>. Unbent lists the folders it found, with their language, file count, the components they import and any LLM SDKs they use. Untick any you don&#39;t want, and it writes draft contracts to <code>architecture/</code>.</p>
 <p>These drafts describe <strong>the code as it is today</strong>: every dependency that exists is allowed. That&#39;s a starting point, not a design. Step 3 is where you tighten them.</p>
-<h3 id="getting-started-option-c-write-contracts-by-hand"><a class="anchor" href="#getting-started-option-c-write-contracts-by-hand" aria-label="Link to this section">#</a>Option C: write contracts by hand</h3>
-<p>Run <strong>Unbent: New Component</strong>, enter an id (<code>kebab-case</code>, such as <code>billing-export</code>) and pick a type. Unbent creates <code>architecture/&lt;id&gt;.unbent.yaml</code> from a template and opens it. The template assumes Python code in <code>src/&lt;id&gt;/</code>, so set <code>implementation.language</code> and <code>implementation.path</code> to the folder the component really governs. The full format is in <a href="#language">the component language</a>.</p>
-<p>You can mix all three. Map the repository with an agent, then add or adjust single components by hand.</p>
+<h3 id="getting-started-option-c-design-it-yourself"><a class="anchor" href="#getting-started-option-c-design-it-yourself" aria-label="Link to this section">#</a>Option C: design it yourself</h3>
+<p>Run <strong>Unbent: Design New Component…</strong> (or <em>Design from scratch</em> in the empty explorer). Answer five questions: the id (<code>kebab-case</code>, such as <code>billing</code>), the type, the language, the folder for its code (it doesn&#39;t need to exist yet) and a description. Then pick the components it may use. Unbent writes <code>architecture/&lt;id&gt;.unbent.yaml</code> and opens the explorer on it.</p>
+<p>Now design its inside, down to functions. In the explorer:</p>
+<ol>
+<li><strong>+ Module</strong> adds a source file, such as <code>invoice.py</code>.</li>
+<li><strong>+ Class</strong> and <strong>+ Function</strong> add to a module. <strong>+ Method</strong> adds to a class. Signatures are written in the component&#39;s language: <code>total(items: list[Line]) -&gt; Decimal</code> or <code>total(items: Line[]): number</code>.</li>
+<li>Everything you add is <strong>planned</strong> (dashed) until the code exists. Select an element to edit its signature, remove it, or see it in the contract.</li>
+<li><strong>Generate code</strong> writes skeletons for what&#39;s planned. New modules become files, and classes, functions and methods are added to the files that exist. The bodies raise <code>NotImplementedError</code> (Python) or throw (TypeScript). Existing code is never changed.</li>
+<li><strong>Build with agent</strong> has Claude Code or Codex implement the design. The task only passes once everything is built as designed.</li>
+</ol>
+<p>The design lives in the contract&#39;s <code>structure</code>. See <a href="#language-designing-the-structure">designing the structure</a>. The same works for code that exists: drill into any mapped component, and <em>Add to design</em> (or <em>Adopt code into the design</em>) turns what&#39;s there into the design to build on.</p>
+<p>You can mix all three. Map the repository with an agent, then design new components, or extend existing ones, in the explorer.</p>
 <h2 id="getting-started-step-3-review-the-contracts"><a class="anchor" href="#getting-started-step-3-review-the-contracts" aria-label="Link to this section">#</a>Step 3. Review the contracts</h2>
 <p>This step turns a description of today&#39;s code into the architecture you want. Open each file in <code>architecture/</code> (or click a component in the Unbent view) and check:</p>
 <ol>
@@ -192,14 +202,14 @@ git commit -m &quot;Add Unbent architecture contracts&quot;</code></pre></div>
 </ul>
 <p>Codex gets the MCP tools and instructions, but there are no Codex hooks. To <em>enforce</em> the same rules for Codex, run the work as a governed task (step 8).</p>
 <h2 id="getting-started-step-7-watch-the-architecture-live"><a class="anchor" href="#getting-started-step-7-watch-the-architecture-live" aria-label="Link to this section">#</a>Step 7. Watch the architecture live</h2>
-<p>Run <strong>Unbent: Show Architecture</strong> and keep it open beside your editor or terminal. It redraws whenever contracts, code or Unbent&#39;s records change, wherever the agent runs. The diagram shows:</p>
+<p>Run <strong>Unbent: Show Architecture</strong> and keep it open beside your editor or terminal. It redraws whenever contracts, code or Unbent&#39;s records change, wherever the agent runs.</p>
 <ul>
-<li>components and their dependencies, with violations as red dashed edges;</li>
-<li><strong>agent editing:</strong> a Claude Code session changed the component in the last 30 minutes and hasn&#39;t verified it yet;</li>
-<li><strong>verified:</strong> a passing verification is newer than the component&#39;s code. <em>Changed since verified</em> means it&#39;s out of date;</li>
-<li><strong>proposed</strong> components (dashed), each with an <em>accept</em> link;</li>
-<li>code that no component covers (dotted), with <em>add to architecture</em>;</li>
-<li>an activity feed of sessions, verifications, evidence and runs.</li>
+<li><strong>Four levels.</strong> The system (components and their dependencies), a component (its modules, each with its classes and functions), a module (classes with their method signatures), and a class. Double-click or press Enter to drill in. Use Escape, Backspace or the breadcrumbs to drill out. Search (<code>/</code>) finds any component, class or function.</li>
+<li><strong>Design status everywhere.</strong> Each element is ● built, ○ planned (designed, not in the code yet), ◐ different (built with another signature), or · not designed (in the code only). Each component shows a progress bar of how much of its design is built.</li>
+<li><strong>An inspector</strong> for the selected item: the designed and actual signatures side by side, the differences, findings, dependencies, and actions.</li>
+<li><strong>Agents at work:</strong> <em>agent editing</em> (a Claude Code session with Unbent&#39;s hooks changed it in the last 30 minutes and hasn&#39;t verified it), <em>verified</em> (a passing verification is newer than the code), or <em>changed since verified</em>. <strong>Proposed</strong> components are dashed, with <em>Accept</em>. Code that no component covers is dotted, with <em>Add to architecture</em>.</li>
+<li><strong>Activity</strong> sits behind the bell: a badge counts new events, a toast shows each new one (mute them in the drawer), and the drawer lists sessions, verifications, evidence and runs.</li>
+<li><strong>Pan and zoom:</strong> drag the background, scroll, or pinch (Ctrl or ⌘ with the wheel). Press F to fit.</li>
 </ul>
 <p>You get a notification whenever an agent proposes a component.</p>
 <h2 id="getting-started-step-8-optional-let-unbent-run-the-agent"><a class="anchor" href="#getting-started-step-8-optional-let-unbent-run-the-agent" aria-label="Link to this section">#</a>Step 8. Optional: let Unbent run the agent</h2>
@@ -284,9 +294,56 @@ git commit -m &quot;Add Unbent architecture contracts&quot;</code></pre></div>
 It is enforced like any other contract from the moment it exists, and drawn dashed in the diagram
 until someone accepts it: <strong>Unbent: Accept Proposed Components…</strong>, the ✓ on the component, or
 <code>unbent accept &lt;id&gt;|--all</code>. Accepting removes <code>status</code>, <code>proposed_by</code> and the &quot;Proposed by&quot; header.</p>
+<h2 id="language-designing-the-structure"><a class="anchor" href="#language-designing-the-structure" aria-label="Link to this section">#</a>Designing the structure</h2>
+<p>A contract can design its component down to functions. <code>structure</code> lists the component&#39;s
+modules (source files, relative to <code>implementation.path</code>), and in each the classes, their
+methods, and the module-level functions. Design first and build to it, or adopt what the code
+already has.</p>
+<div class="codeblock"><div class="cb-bar"><span>yaml</span><button class="copy" type="button">Copy</button></div><pre><code>  implementation:
+    language: python
+    path: src/intent_router/
+  structure:
+    - module: router.py
+      description: Turns a user message into an intent.
+      classes:
+        - name: IntentRouter
+          extends: BaseRouter
+          methods:
+            - &quot;route(text: str, limit: int = 3) -&gt; Intent&quot;
+            - signature: reset() -&gt; None
+              description: Forget the conversation.
+        - name: Intent
+          kind: interface        # class (default), interface, type or enum
+      functions:
+        - &quot;normalize(text: str) -&gt; str&quot;
+    - module: store.py         # not written yet: planned
+  verification:
+    - design_implemented</code></pre></div>
+<ul>
+<li>A method or function is a signature in the component&#39;s language: <code>route(text: str) -&gt; Intent</code>
+or <code>route(text: string): Intent</code>. <strong>Quote it when it contains <code>: </code></strong>, or YAML reads it as a
+mapping. A bare name (<code>reset</code>) matches any parameters.</li>
+<li>Leave out <code>self</code> and <code>cls</code>. Only what the design states is compared: an omitted type or
+return type matches anything.</li>
+<li>A class can be written as just its name (<code>- Intent</code>).</li>
+</ul>
+<p>Unbent compares the design with the code on every save. Each element is <strong>planned</strong> (designed,
+not built: UNBENT-033, info), <strong>built</strong>, <strong>different</strong> (UNBENT-034, warning: the parameters,
+types, return type or base class disagree) or <strong>code only</strong> (in the code, not in the design,
+which is allowed: a design can be partial). A planned module or class is reported once, not
+once per member.</p>
+<div class="codeblock"><div class="cb-bar"><span>sh</span><button class="copy" type="button">Copy</button></div><pre><code>unbent structure intent-router            # the tree: ● built  ○ planned  ◐ different  · code only
+unbent scaffold intent-router             # show the skeleton code for everything planned
+unbent scaffold intent-router --write     # write it: new modules become files, members are added to existing classes
+unbent structure intent-router --adopt    # copy code-only classes and functions into the design</code></pre></div>
+<p>Scaffolding only adds: it never changes code that exists, and running it twice adds nothing.
+Bodies raise <code>NotImplementedError</code> (Python) or throw <code>Error(&#39;Not implemented: …&#39;)</code> (TypeScript).
+Agents see the design in their task context and through the <code>get_component_structure</code> MCP tool,
+and are told to build planned parts with the exact names and signatures.</p>
 <h2 id="language-what-is-enforced"><a class="anchor" href="#language-what-is-enforced" aria-label="Link to this section">#</a>What is enforced</h2>
 <div class="tbl"><table><thead><tr><th>Field</th><th>Enforced by</th></tr></thead><tbody><tr><td><code>dependencies.allowed</code></td><td>UNBENT-001 on every import of another component&#39;s code that is not listed</td></tr>
 <tr><td><code>constraints.llm_calls: forbidden</code></td><td>UNBENT-002 on imports of known LLM SDKs (OpenAI, Anthropic, LangChain, LiteLLM, Gemini, Mistral, Cohere, Ollama, Groq, Bedrock runtime, Vercel AI SDK…)</td></tr>
+<tr><td><code>structure</code></td><td>UNBENT-033 for planned parts, UNBENT-034 where code differs from the designed signatures</td></tr>
 <tr><td><code>interfaces.input/output</code></td><td>UNBENT-032 if no <code>class</code>/<code>interface</code>/<code>type</code>/<code>enum</code> (or assignment) of that name exists in the implementation</td></tr>
 <tr><td><code>implementation.path</code></td><td>UNBENT-006 if missing. It is the scope of source checks and of governed tasks</td></tr>
 <tr><td><code>verification</code></td><td><code>unbent verify</code>, the <code>run_verification</code> MCP tool and governed tasks</td></tr>
@@ -295,7 +352,8 @@ until someone accepts it: <strong>Unbent: Accept Proposed Components…</strong>
 <div class="tbl"><table><thead><tr><th>Name</th><th>Passes when</th></tr></thead><tbody><tr><td><code>schema_validation</code></td><td>The contract has no UNBENT-010 errors</td></tr>
 <tr><td><code>dependency_validation</code></td><td>No UNBENT-001, 002, 004 or 005 errors for the component</td></tr>
 <tr><td><code>contract_validation</code></td><td>No Unbent errors of any kind for the component</td></tr>
-<tr><td><code>drift_check</code></td><td>No UNBENT-03x drift findings for the component</td></tr></tbody></table></div>
+<tr><td><code>drift_check</code></td><td>No UNBENT-030, 031, 032 or 034 warnings for the component</td></tr>
+<tr><td><code>design_implemented</code></td><td>Everything in the designed <code>structure</code> exists in code with its designed signature: no UNBENT-033 or 034</td></tr></tbody></table></div>
 <p>Any other name needs a <code>run</code> command. A name with no command is reported as <code>skipped</code>, and the
 verification result is then <code>incomplete</code>, never <code>passed</code>.</p>
 <p>Commands run through the shell from the workspace root, with <code>UNBENT_COMPONENT</code> and <code>UNBENT_ROOT</code>
@@ -311,6 +369,13 @@ specifiers are internal; bare specifiers are packages.</li>
 <li>Not resolved: <code>tsconfig</code> path aliases, Python namespace tricks (<code>importlib</code>, <code>__import__</code>), dynamic strings.</li>
 <li>An implementation path nested inside another component&#39;s path belongs to the nested component.</li>
 </ul>
+<h2 id="language-excluding-folders"><a class="anchor" href="#language-excluding-folders" aria-label="Link to this section">#</a>Excluding folders</h2>
+<p>A repository sometimes contains code that isn&#39;t part of its architecture, such as sample projects (which may have contracts of their own), test fixtures, vendored libraries or a website. List those folders in <code>.unbentignore</code> at the workspace root, one per line, relative to the root:</p>
+<div class="codeblock"><div class="cb-bar"><span>gitignore</span><button class="copy" type="button">Copy</button></div><pre><code># .unbentignore
+examples/
+benchmarks/fixtures/
+vendor/</code></pre></div>
+<p>Unbent then reads no contracts from them, doesn&#39;t propose them as components, and doesn&#39;t report their code as uncovered, either as drift or in the evidence gate. Lines are folder paths, not glob patterns; <code>#</code> starts a comment.</p>
 </section>
 <section class="doc" id="sec-rules" data-doc="rules">
 <h1 id="rules">Rules</h1>
@@ -324,6 +389,8 @@ specifiers are internal; bare specifiers are packages.</li>
 <tr><td>UNBENT-030</td><td>info</td><td>Drift: an allowed dependency is never used</td><td>Remove the permission, or keep it if it is planned</td></tr>
 <tr><td>UNBENT-031</td><td>info</td><td>Drift: a source folder next to governed code has no contract</td><td><code>unbent import</code>, or add a contract</td></tr>
 <tr><td>UNBENT-032</td><td>warning</td><td>Drift: an interface type in the contract is not defined in the code</td><td>Define it, or update the contract</td></tr>
+<tr><td>UNBENT-033</td><td>info</td><td>A module, class, function or method in the designed <code>structure</code> is not built yet</td><td><code>unbent scaffold &lt;id&gt; --write</code>, build it with an agent, or remove it from the design</td></tr>
+<tr><td>UNBENT-034</td><td>warning</td><td>Design drift: code is built with another signature (parameters, types, return type, base class) than its design</td><td>Change the code, or update the design</td></tr>
 <tr><td>UNBENT-040</td><td>info</td><td>A component was proposed by an agent and is awaiting review</td><td>Check its dependencies and constraints, then accept it</td></tr></tbody></table></div>
 <p>Codes are stable; CI configuration and suppressions refer to them.</p>
 <h2 id="rules-suppressing-a-finding"><a class="anchor" href="#rules-suppressing-a-finding" aria-label="Link to this section">#</a>Suppressing a finding</h2>
@@ -360,6 +427,7 @@ not to commit <code>.mcp.json</code>. After an extension upgrade, Unbent updates
 <tr><td><code>get_task_context</code></td><td>The compiled context for working in one component (by id or by file)</td></tr>
 <tr><td><code>check_dependency</code></td><td>May component X import Y (a component or a package)? With the reason</td></tr>
 <tr><td><code>validate_change</code></td><td>Check changed files, or proposed contents before writing them</td></tr>
+<tr><td><code>get_component_structure</code></td><td>A component&#39;s modules, classes, functions and methods: planned, built, different or code only, with file and line</td></tr>
 <tr><td><code>get_policy</code></td><td>Constraints and rationale, and which are enforced or declarative</td></tr>
 <tr><td><code>calculate_impact</code></td><td>Components that depend on the changed ones, transitively</td></tr>
 <tr><td><code>run_verification</code></td><td>Run the contract&#39;s checks; recorded as evidence from Unbent</td></tr>
@@ -406,7 +474,7 @@ looks like, until the agent has verified and submitted evidence for what it chan
 <p>Use <code>--allow-tools Bash</code> if the agent should be able to run commands (e.g. tests) under Claude Code.
 Use <code>--model</code> to pick a model.</p>
 <h2 id="agents-4-let-an-agent-map-the-architecture"><a class="anchor" href="#agents-4-let-an-agent-map-the-architecture" aria-label="Link to this section">#</a>4. Let an agent map the architecture</h2>
-<p>For a repository without contracts (or with only some), <strong>Unbent: Generate Architecture with Agent…</strong>
+<p>For a repository without contracts (or with only some), <strong>Unbent: Map Architecture with an Agent…</strong>
 (also in the Unbent view&#39;s welcome screen), or:</p>
 <div class="codeblock"><div class="cb-bar"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>unbent architect . --engine claude        # or codex, or cmd:&lt;command&gt;
 unbent architect . --engine claude --verify   # also run the test commands it writes</code></pre></div>
@@ -439,18 +507,25 @@ Stop hook sends the agent back to propose it, then to verify it and submit evide
 <p>In a live test, Claude Code was asked to add <code>src/billing/</code>. With no other instruction, it wrote the
 code, called <code>propose_component</code>, <code>run_verification</code> and <code>submit_evidence</code>, and the diagram showed
 the new component (proposed, verified) within a second.</p>
-<h2 id="agents-6-the-live-architecture-diagram"><a class="anchor" href="#agents-6-the-live-architecture-diagram" aria-label="Link to this section">#</a>6. The live architecture diagram</h2>
+<h2 id="agents-6-the-architecture-explorer"><a class="anchor" href="#agents-6-the-architecture-explorer" aria-label="Link to this section">#</a>6. The architecture explorer</h2>
 <p><strong>Unbent: Show Architecture</strong> redraws whenever contracts, source files or <code>.unbent/</code> change on disk.
 So it follows agents wherever they run: Claude Code or Codex in a terminal, in VS Code, or in a
-governed task. It shows:</p>
+governed task.</p>
 <ul>
-<li><strong>components and dependencies</strong>, with violations as red dashed edges;</li>
-<li><strong>proposed</strong> components, dashed, with an <em>accept</em> link;</li>
-<li><strong>agent editing</strong>: a Claude Code session with Unbent&#39;s hooks changed it in the last 30 minutes and has not verified it yet;</li>
-<li><strong>verified</strong>: a passing Unbent verification is newer than its code. <strong>changed since verified</strong> means the code changed after the last verification;</li>
-<li><strong>code not in the architecture</strong>, as dotted boxes, with <em>add to architecture</em>;</li>
-<li>an <strong>activity</strong> feed: sessions, verifications, evidence, task and architect runs.</li>
+<li><strong>Four levels.</strong> The system (components and their dependencies), a component (its modules, each with its classes and functions), a module (classes with their method signatures), and a class. Double-click or press Enter to drill in. Use Escape, Backspace or the breadcrumbs to drill out. Search (<code>/</code>) finds any component, class or function.</li>
+<li><strong>Design status everywhere.</strong> Each element is ● built, ○ planned (designed, not in the code yet), ◐ different (built with another signature), or · not designed (in the code only). Each component shows a progress bar of how much of its design is built.</li>
+<li><strong>An inspector</strong> for the selected item: the designed and actual signatures side by side, the differences, findings, dependencies, and actions.</li>
+<li><strong>Agents at work:</strong> <em>agent editing</em> (a Claude Code session with Unbent&#39;s hooks changed it in the last 30 minutes and hasn&#39;t verified it), <em>verified</em> (a passing verification is newer than the code), or <em>changed since verified</em>. <strong>Proposed</strong> components are dashed, with <em>Accept</em>. Code that no component covers is dotted, with <em>Add to architecture</em>.</li>
+<li><strong>Activity</strong> sits behind the bell: a badge counts new events, a toast shows each new one (mute them in the drawer), and the drawer lists sessions, verifications, evidence and runs.</li>
+<li><strong>Pan and zoom:</strong> drag the background, scroll, or pinch (Ctrl or ⌘ with the wheel). Press F to fit.</li>
 </ul>
+<h3 id="agents-building-a-design-with-an-agent"><a class="anchor" href="#agents-building-a-design-with-an-agent" aria-label="Link to this section">#</a>Building a design with an agent</h3>
+<p><strong>Build with agent</strong> (in the explorer, or <strong>Unbent: Build Design with Agent…</strong>) runs a governed task
+with <code>--require-design</code>. The agent gets the design in its task context, and the task passes only when
+every planned element exists with its designed signature (no UNBENT-033 or 034), there are no
+violations, and verification passes. Anything still missing is sent back to the agent. From the
+command line:</p>
+<div class="codeblock"><div class="cb-bar"><span>sh</span><button class="copy" type="button">Copy</button></div><pre><code>unbent task billing &quot;Implement the planned design&quot; --engine claude --require-design</code></pre></div>
 <p>VS Code also shows a notification when an agent proposes a component.</p>
 <p>Without VS Code:</p>
 <div class="codeblock"><div class="cb-bar"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>unbent diagram . --out architecture.html --watch   # open it in a browser; the page reloads itself
@@ -517,10 +592,12 @@ jobs:
 <h2 id="reference-vs-code-commands"><a class="anchor" href="#reference-vs-code-commands" aria-label="Link to this section">#</a>VS Code commands</h2>
 <p>All commands are in the Command Palette under <strong>Unbent:</strong>, and the common ones are also in the Unbent view&#39;s title bar.</p>
 <div class="tbl"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Validate Architecture</strong></td><td>Re-check every contract and the code it governs. This also happens automatically on every save.</td></tr>
-<tr><td><strong>Show Architecture</strong></td><td>Open the live diagram.</td></tr>
-<tr><td><strong>Generate Architecture with Agent…</strong></td><td>Have Claude Code or Codex map the repository into proposed contracts.</td></tr>
-<tr><td><strong>Import Architecture from Code</strong></td><td>Draft contracts for uncovered folders from their imports, without an agent.</td></tr>
-<tr><td><strong>New Component</strong></td><td>Create a contract from a template.</td></tr>
+<tr><td><strong>Show Architecture</strong></td><td>Open the architecture explorer: the system, then each component&#39;s modules, classes and functions. Design from here.</td></tr>
+<tr><td><strong>Design New Component…</strong></td><td>Design a component: id, type, language, folder and dependencies. Then add its modules, classes and functions in the explorer.</td></tr>
+<tr><td><strong>Generate Code from Design…</strong></td><td>Write skeletons for the planned parts of a component&#39;s design. Existing code is not changed.</td></tr>
+<tr><td><strong>Build Design with Agent…</strong></td><td>A governed task that passes only when the design is built as designed.</td></tr>
+<tr><td><strong>Map Architecture with an Agent…</strong></td><td>Have Claude Code or Codex map the repository into proposed contracts.</td></tr>
+<tr><td><strong>Draft Architecture from Code (no agent)</strong></td><td>Draft contracts for uncovered folders from their imports, without an agent.</td></tr>
 <tr><td><strong>Accept Proposed Components…</strong></td><td>Accept contracts that agents proposed. Also the ✓ in the Unbent view and <em>accept</em> on the diagram.</td></tr>
 <tr><td><strong>Show Task Context</strong></td><td>Show the context an agent gets for a component: its contract, neighbours and rules.</td></tr>
 <tr><td><strong>Run Verification</strong></td><td>Run a component&#39;s verification checks and record the result as evidence.</td></tr>
@@ -538,6 +615,8 @@ alias unbent='node &quot;$(ls -d ~/.vscode/extensions/unbentai.unbent-* | sort -
 <tr><td><code>unbent architect [dir] --engine claude|codex|cmd:&lt;command&gt;</code></td><td>Have an agent map the repository into proposed contracts. Options: <code>--cycles 3</code>, <code>--timeout 1800</code>, <code>--model m</code>, <code>--verify</code> (also run the test commands it wrote).</td></tr>
 <tr><td><code>unbent propose &lt;folder&gt; [dir] [--id x] [--type t] [--description &quot;...&quot;]</code></td><td>Add code no component covers to the architecture, as a proposed component.</td></tr>
 <tr><td><code>unbent accept &lt;component...&gt;|--all [dir]</code></td><td>Accept proposed components.</td></tr>
+<tr><td><code>unbent structure &lt;component&gt; [dir] [--format text|json] [--adopt [--only keys]]</code></td><td>Show the designed and built structure of a component. <code>--adopt</code> copies code that is not in the design into the contract.</td></tr>
+<tr><td><code>unbent scaffold &lt;component&gt; [dir] [--only keys] [--write]</code></td><td>Generate code skeletons for the planned parts of the design. Dry run unless <code>--write</code>. Never changes existing code.</td></tr>
 <tr><td><code>unbent diagram [dir] [--format html|mermaid] [--out file] [--watch]</code></td><td>Draw the architecture. <code>--watch</code> redraws on every change. An HTML page reloads itself in the browser.</td></tr>
 <tr><td><code>unbent import [dir] [--write]</code></td><td>Propose contracts for uncovered folders. Dry run unless <code>--write</code>.</td></tr>
 <tr><td><code>unbent submit &lt;component&gt; [dir] --summary &quot;&lt;text&gt;&quot; --files a,b [--tests &quot;...&quot;] [--task t]</code></td><td>Record an agent&#39;s evidence. Refused unless Unbent&#39;s verification passed after the last change.</td></tr>
@@ -552,6 +631,7 @@ alias unbent='node &quot;$(ls -d ~/.vscode/extensions/unbentai.unbent-* | sort -
 <tr><td><code>get_task_context</code></td><td>The compiled context for working in one component, by id or by file</td></tr>
 <tr><td><code>check_dependency</code></td><td>Whether component X may import Y (a component or a package), with the reason</td></tr>
 <tr><td><code>validate_change</code></td><td>Check changed files, or proposed contents before writing them</td></tr>
+<tr><td><code>get_component_structure</code></td><td>A component&#39;s modules, classes, functions and methods: planned, built, different or code only, with file and line</td></tr>
 <tr><td><code>get_policy</code></td><td>Constraints and rationale, and which are enforced or only declared</td></tr>
 <tr><td><code>calculate_impact</code></td><td>The components that depend on the changed ones, directly or indirectly</td></tr>
 <tr><td><code>run_verification</code></td><td>Run a contract&#39;s checks; recorded as evidence from Unbent</td></tr>
@@ -559,13 +639,14 @@ alias unbent='node &quot;$(ls -d ~/.vscode/extensions/unbentai.unbent-* | sort -
 <tr><td><code>propose_component</code></td><td>Add uncovered code to the architecture as a proposed component</td></tr>
 <tr><td><code>get_evidence</code></td><td>Read the evidence ledger</td></tr></tbody></table></div>
 <h2 id="reference-files-unbent-reads-and-writes"><a class="anchor" href="#reference-files-unbent-reads-and-writes" aria-label="Link to this section">#</a>Files Unbent reads and writes</h2>
-<div class="tbl"><table><thead><tr><th>Path</th><th>Written by</th><th>Contents</th><th>Commit it?</th></tr></thead><tbody><tr><td><code>architecture/*.unbent.yaml</code></td><td>You, agents, Import, New Component</td><td>The contracts</td><td>Yes</td></tr>
+<div class="tbl"><table><thead><tr><th>Path</th><th>Written by</th><th>Contents</th><th>Commit it?</th></tr></thead><tbody><tr><td><code>architecture/*.unbent.yaml</code></td><td>You (by hand or in the explorer), agents, Draft from Code</td><td>The contracts</td><td>Yes</td></tr>
 <tr><td><code>.unbent/evidence/&lt;component&gt;.jsonl</code></td><td>Verification, agents</td><td>The evidence ledger</td><td>Team choice</td></tr>
 <tr><td><code>.unbent/runs/</code></td><td>Governed tasks, architect runs</td><td>Run records</td><td>Team choice</td></tr>
 <tr><td><code>.unbent/sessions/</code></td><td>Claude Code hooks</td><td>Files each session changed</td><td>No</td></tr>
 <tr><td><code>.mcp.json</code></td><td>Connect Coding Agents</td><td>The <code>unbent</code> MCP server for Claude Code, with paths on this machine</td><td>Usually no</td></tr>
 <tr><td><code>.claude/settings.local.json</code></td><td>Connect Coding Agents</td><td>The Claude Code hooks, with paths on this machine</td><td>No (per-machine by design)</td></tr>
-<tr><td><code>~/.codex/config.toml</code></td><td>You (pasted)</td><td>The <code>unbent</code> MCP server for Codex</td><td>Not in the repository</td></tr></tbody></table></div>
+<tr><td><code>~/.codex/config.toml</code></td><td>You (pasted)</td><td>The <code>unbent</code> MCP server for Codex</td><td>Not in the repository</td></tr>
+<tr><td><code>.unbentignore</code></td><td>You</td><td>Folders that aren&#39;t part of the architecture</td><td>Yes</td></tr></tbody></table></div>
 <p>Contracts can live anywhere in the workspace; <code>architecture/</code> is the convention. Unbent finds every <code>*.unbent.yaml</code> and <code>*.unbent.yml</code>.</p>
 <h2 id="reference-environment-variables"><a class="anchor" href="#reference-environment-variables" aria-label="Link to this section">#</a>Environment variables</h2>
 <div class="tbl"><table><thead><tr><th>Variable</th><th>Used by</th><th>Meaning</th></tr></thead><tbody><tr><td><code>UNBENT_CLAUDE_BIN</code></td><td>Governed tasks, architect</td><td>Path to the <code>claude</code> command, if it isn&#39;t on <code>PATH</code></td></tr>
@@ -588,8 +669,8 @@ The hooks aren&#39;t installed. Run <strong>Connect Coding Agents</strong> and t
 <p><strong>Claude was let go with &quot;session ended without verified evidence&quot;.</strong>
 The Stop hook refused 3 times and then let the agent finish, so a check it couldn&#39;t fix never traps it. Run <strong>Run Verification</strong> on the components listed, and look at the failing check.</p>
 <p><strong>A verification check is reported as <code>skipped</code> and the result is <code>incomplete</code>.</strong>
-The check has a name but no <code>run:</code> command, and isn&#39;t one of the built-in checks. Add a command, or use a built-in: <code>schema_validation</code>, <code>dependency_validation</code>, <code>contract_validation</code>, <code>drift_check</code>.</p>
-<p><strong>Generate Architecture didn&#39;t run the agent&#39;s test commands.</strong>
+The check has a name but no <code>run:</code> command, and isn&#39;t one of the built-in checks. Add a command, or use a built-in: <code>schema_validation</code>, <code>dependency_validation</code>, <code>contract_validation</code>, <code>drift_check</code>, <code>design_implemented</code>.</p>
+<p><strong>Map Architecture with an Agent didn&#39;t run the agent&#39;s test commands.</strong>
 That&#39;s deliberate: nobody has reviewed them yet. Read them in the contracts, then run <strong>Run Verification</strong>, or <code>unbent architect --verify</code>.</p>
 <p><strong>An import isn&#39;t detected, or is attributed to the wrong component.</strong>
 Unbent reads imports with patterns, not a full parser. TypeScript path aliases (<code>tsconfig</code> <code>paths</code>), <code>importlib</code> and dynamic import strings are not resolved. See <a href="#language-how-imports-are-resolved">how imports are resolved</a>.</p>

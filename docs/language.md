@@ -48,12 +48,68 @@ It is enforced like any other contract from the moment it exists, and drawn dash
 until someone accepts it: **Unbent: Accept Proposed Components…**, the ✓ on the component, or
 `unbent accept <id>|--all`. Accepting removes `status`, `proposed_by` and the "Proposed by" header.
 
+## Designing the structure
+
+A contract can design its component down to functions. `structure` lists the component's
+modules (source files, relative to `implementation.path`), and in each the classes, their
+methods, and the module-level functions. Design first and build to it, or adopt what the code
+already has.
+
+```yaml
+  implementation:
+    language: python
+    path: src/intent_router/
+  structure:
+    - module: router.py
+      description: Turns a user message into an intent.
+      classes:
+        - name: IntentRouter
+          extends: BaseRouter
+          methods:
+            - "route(text: str, limit: int = 3) -> Intent"
+            - signature: reset() -> None
+              description: Forget the conversation.
+        - name: Intent
+          kind: interface        # class (default), interface, type or enum
+      functions:
+        - "normalize(text: str) -> str"
+    - module: store.py         # not written yet: planned
+  verification:
+    - design_implemented
+```
+
+- A method or function is a signature in the component's language: `route(text: str) -> Intent`
+  or `route(text: string): Intent`. **Quote it when it contains `: `**, or YAML reads it as a
+  mapping. A bare name (`reset`) matches any parameters.
+- Leave out `self` and `cls`. Only what the design states is compared: an omitted type or
+  return type matches anything.
+- A class can be written as just its name (`- Intent`).
+
+Unbent compares the design with the code on every save. Each element is **planned** (designed,
+not built: UNBENT-033, info), **built**, **different** (UNBENT-034, warning: the parameters,
+types, return type or base class disagree) or **code only** (in the code, not in the design,
+which is allowed: a design can be partial). A planned module or class is reported once, not
+once per member.
+
+```sh
+unbent structure intent-router            # the tree: ● built  ○ planned  ◐ different  · code only
+unbent scaffold intent-router             # show the skeleton code for everything planned
+unbent scaffold intent-router --write     # write it: new modules become files, members are added to existing classes
+unbent structure intent-router --adopt    # copy code-only classes and functions into the design
+```
+
+Scaffolding only adds: it never changes code that exists, and running it twice adds nothing.
+Bodies raise `NotImplementedError` (Python) or throw `Error('Not implemented: …')` (TypeScript).
+Agents see the design in their task context and through the `get_component_structure` MCP tool,
+and are told to build planned parts with the exact names and signatures.
+
 ## What is enforced
 
 | Field | Enforced by |
 | --- | --- |
 | `dependencies.allowed` | UNBENT-001 on every import of another component's code that is not listed |
 | `constraints.llm_calls: forbidden` | UNBENT-002 on imports of known LLM SDKs (OpenAI, Anthropic, LangChain, LiteLLM, Gemini, Mistral, Cohere, Ollama, Groq, Bedrock runtime, Vercel AI SDK…) |
+| `structure` | UNBENT-033 for planned parts, UNBENT-034 where code differs from the designed signatures |
 | `interfaces.input/output` | UNBENT-032 if no `class`/`interface`/`type`/`enum` (or assignment) of that name exists in the implementation |
 | `implementation.path` | UNBENT-006 if missing. It is the scope of source checks and of governed tasks |
 | `verification` | `unbent verify`, the `run_verification` MCP tool and governed tasks |
@@ -66,7 +122,8 @@ until someone accepts it: **Unbent: Accept Proposed Components…**, the ✓ on 
 | `schema_validation` | The contract has no UNBENT-010 errors |
 | `dependency_validation` | No UNBENT-001, 002, 004 or 005 errors for the component |
 | `contract_validation` | No Unbent errors of any kind for the component |
-| `drift_check` | No UNBENT-03x drift findings for the component |
+| `drift_check` | No UNBENT-030, 031, 032 or 034 warnings for the component |
+| `design_implemented` | Everything in the designed `structure` exists in code with its designed signature: no UNBENT-033 or 034 |
 
 Any other name needs a `run` command. A name with no command is reported as `skipped`, and the
 verification result is then `incomplete`, never `passed`.
@@ -84,3 +141,16 @@ set. Default timeout: 300 s. They come from the repository, so they have the sam
   specifiers are internal; bare specifiers are packages.
 - Not resolved: `tsconfig` path aliases, Python namespace tricks (`importlib`, `__import__`), dynamic strings.
 - An implementation path nested inside another component's path belongs to the nested component.
+
+## Excluding folders
+
+A repository sometimes contains code that isn't part of its architecture, such as sample projects (which may have contracts of their own), test fixtures, vendored libraries or a website. List those folders in `.unbentignore` at the workspace root, one per line, relative to the root:
+
+```gitignore
+# .unbentignore
+examples/
+benchmarks/fixtures/
+vendor/
+```
+
+Unbent then reads no contracts from them, doesn't propose them as components, and doesn't report their code as uncovered, either as drift or in the evidence gate. Lines are folder paths, not glob patterns; `#` starts a comment.

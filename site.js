@@ -10,7 +10,8 @@ const RULES = [
   ['UNBENT-001', 'e', 'Unauthorized dependency'], ['UNBENT-002', 'e', 'Forbidden LLM call'], ['UNBENT-003', 'e', 'Duplicate component id'],
   ['UNBENT-004', 'e', 'Unknown dependency'], ['UNBENT-005', 'e', 'Dependency cycle'], ['UNBENT-006', 'w', 'Missing implementation path'],
   ['UNBENT-010', 'e', 'Invalid contract'], ['UNBENT-030', 'i', 'Unused permission'], ['UNBENT-031', 'i', 'Code with no contract'],
-  ['UNBENT-032', 'w', 'Interface type not in code'], ['UNBENT-040', 'i', 'Proposed by an agent']
+  ['UNBENT-032', 'w', 'Interface type not in code'], ['UNBENT-033', 'i', 'Planned, not built yet'], ['UNBENT-034', 'w', 'Built differently from the design'],
+  ['UNBENT-040', 'i', 'Proposed by an agent']
 ];
 
 const LOOP = [
@@ -38,6 +39,21 @@ const WORKFLOWS = [
         [['d', 'claude › submit_evidence intent-router'], ['', '  files    src/router/router.py'], ['', '  tests    routing_accuracy passed'], ['o', '✓ evidence accepted']]],
       ['Pass', 'The run is recorded with every cycle, check and claim.',
         [['o', 'PASSED in 2 cycles'], ['d', 'Recorded .unbent/runs/task-intent-router.json']]]
+    ]
+  },
+  {
+    name: 'Design to code', cmd: 'unbent scaffold billing --write',
+    steps: [
+      ['Design the component', 'In the explorer: a component, its modules, classes and method signatures. All of it planned.',
+        [['d', 'architecture/billing.unbent.yaml'], ['', '  structure:'], ['', '    - module: invoice.py'], ['', '      classes:'], ['', '        - name: Invoice'], ['', '          methods: ["total() -> Decimal", "finalize() -> None"]'], ['w', '○ 6 planned (UNBENT-033)']]],
+      ['Generate the skeleton', 'Planned parts become code. New files are created; existing code is never changed.',
+        [['p', '$ unbent scaffold billing --write'], ['o', 'create src/billing/invoice.py  (Invoice, Invoice.total, Invoice.finalize)'], ['o', 'create src/billing/meter.py  (UsageMeter, UsageMeter.record)']]],
+      ['An agent builds it', 'A governed task that passes only when the design is built as designed.',
+        [['p', '$ unbent task billing "Implement the design" --engine claude --require-design'], ['d', 'Cycle 1/3 · the design is in the agent’s context'], ['w', '- Design not built yet: UNBENT-034 total() returns Decimal in the design, float in code'], ['d', 'Cycle 2/3']]],
+      ['Built as designed', 'Every element matches its signature. design_implemented passes.',
+        [['o', '● 6 built · 0 planned · 0 different'], ['o', '✓ design_implemented'], ['o', 'PASSED in 2 cycles']]],
+      ['Drift stays visible', 'Change a signature in code later and the explorer shows it, on every save.',
+        [['e', 'router.py:15 UNBENT-034 Design drift: route(request, strict) in the design, (request) in code']]]
     ]
   },
   {
@@ -148,12 +164,14 @@ const W = 180, H = 62;
 const INSTALL = [
   ['Download the package', 'Use the button on this page. It holds the extension, the CLI and the MCP server.', null],
   ['Install it in VS Code', 'Or use Extensions › … › Install from VSIX.', 'code --install-extension unbent-1.0.0.vsix'],
-  ['Map your codebase', 'Run “Generate Architecture with Agent…” from the Unbent view, then accept the components it proposes.', null],
+  ['Start the architecture', 'Design from scratch, draft from code, or map with an agent: all three are in the Unbent view.', null],
   ['Connect your agents', 'Run “Connect Coding Agents (MCP)”. Claude Code also gets the edit and Stop hooks.', null],
-  ['Watch it live', 'Run “Show Architecture” and keep it open while your agents work.', null]
+  ['Explore and build', 'Run “Show Architecture”: drill into classes and functions, design, generate code, and watch your agents work.', null]
 ];
 
 const FEATURES = [
+  ['Design to functions', 'Design modules, classes and method signatures, then generate the skeletons or have an agent build them.', 'M4 4h6v6H4zM14 4h6v6h-6zM9 14h6v6H9zM7 10v2h10v-2M12 12v2'],
+  ['Architecture explorer', 'Drill from the system to a method. See what is planned, built or built differently, live.', 'M3 12h4M17 12h4M12 3v4M12 17v4M8 8l8 8M16 8l-8 8'],
   ['Contracts as code', 'Readable YAML next to your source, with a JSON schema and validation as you type.', 'M7 3h7l4 4v14H7zM14 3v4h4'],
   ['Problems panel', 'Violations look like compiler errors, with quick fixes that suppress with a reason or change the contract.', 'M12 8v5M12 16.5v.5M10.3 3.8 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z'],
   ['Context compiler', 'Agents get the contracts this task needs, not the whole repository’s rules.', 'M4 6h16M4 12h10M4 18h7'],

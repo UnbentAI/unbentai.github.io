@@ -45,12 +45,13 @@ A *component* is a folder of code with one job, for example `src/billing/` or `p
 - **Inside the usual containers:** each subfolder of `src/`, `lib/`, `packages/`, `apps/`, `libs/`, `services/`, `modules/` or `components/`.
 - **Otherwise:** each top-level folder that contains source files.
 - **Never:** `tests`, `docs`, `examples`, `scripts`, `fixtures`, `migrations`, `bin`, `public`, `assets`, `static` and `types`. Hidden folders, `node_modules`, `dist`, `build`, `out`, `venv` and `target` are skipped too.
+- **Not in `.unbentignore`:** if the repository contains code that isn't part of its architecture, such as sample projects with their own contracts, fixtures or vendored code, list those folders in `.unbentignore` first. See [excluding folders](language.md#excluding-folders).
 
 Pick one of three ways to create the contracts.
 
 ### Option A: let an agent map it (recommended)
 
-Run **Unbent: Generate Architecture with Agent…** (from the Unbent view or the Command Palette) and choose **Claude Code** or **Codex**.
+Run **Unbent: Map Architecture with an Agent…** (from the Unbent view or the Command Palette) and choose **Claude Code** or **Codex**.
 
 1. The architecture diagram opens, and a terminal panel shows the run.
 2. Unbent gives the agent an overview of the folders, a draft built from the real imports, and the contract format.
@@ -66,15 +67,25 @@ The agent uses your Claude Code or Codex account. A mid-sized repository usually
 
 ### Option B: draft from the code, without an agent
 
-Run **Unbent: Import Architecture from Code**. Unbent lists the folders it found, with their language, file count, the components they import and any LLM SDKs they use. Untick any you don't want, and it writes draft contracts to `architecture/`.
+Run **Unbent: Draft Architecture from Code (no agent)**. Unbent lists the folders it found, with their language, file count, the components they import and any LLM SDKs they use. Untick any you don't want, and it writes draft contracts to `architecture/`.
 
 These drafts describe **the code as it is today**: every dependency that exists is allowed. That's a starting point, not a design. Step 3 is where you tighten them.
 
-### Option C: write contracts by hand
+### Option C: design it yourself
 
-Run **Unbent: New Component**, enter an id (`kebab-case`, such as `billing-export`) and pick a type. Unbent creates `architecture/<id>.unbent.yaml` from a template and opens it. The template assumes Python code in `src/<id>/`, so set `implementation.language` and `implementation.path` to the folder the component really governs. The full format is in [the component language](language.md).
+Run **Unbent: Design New Component…** (or *Design from scratch* in the empty explorer). Answer five questions: the id (`kebab-case`, such as `billing`), the type, the language, the folder for its code (it doesn't need to exist yet) and a description. Then pick the components it may use. Unbent writes `architecture/<id>.unbent.yaml` and opens the explorer on it.
 
-You can mix all three. Map the repository with an agent, then add or adjust single components by hand.
+Now design its inside, down to functions. In the explorer:
+
+1. **+ Module** adds a source file, such as `invoice.py`.
+2. **+ Class** and **+ Function** add to a module. **+ Method** adds to a class. Signatures are written in the component's language: `total(items: list[Line]) -> Decimal` or `total(items: Line[]): number`.
+3. Everything you add is **planned** (dashed) until the code exists. Select an element to edit its signature, remove it, or see it in the contract.
+4. **Generate code** writes skeletons for what's planned. New modules become files, and classes, functions and methods are added to the files that exist. The bodies raise `NotImplementedError` (Python) or throw (TypeScript). Existing code is never changed.
+5. **Build with agent** has Claude Code or Codex implement the design. The task only passes once everything is built as designed.
+
+The design lives in the contract's `structure`. See [designing the structure](language.md#designing-the-structure). The same works for code that exists: drill into any mapped component, and *Add to design* (or *Adopt code into the design*) turns what's there into the design to build on.
+
+You can mix all three. Map the repository with an agent, then design new components, or extend existing ones, in the explorer.
 
 ## Step 3. Review the contracts
 
@@ -156,14 +167,14 @@ Codex gets the MCP tools and instructions, but there are no Codex hooks. To *enf
 
 ## Step 7. Watch the architecture live
 
-Run **Unbent: Show Architecture** and keep it open beside your editor or terminal. It redraws whenever contracts, code or Unbent's records change, wherever the agent runs. The diagram shows:
+Run **Unbent: Show Architecture** and keep it open beside your editor or terminal. It redraws whenever contracts, code or Unbent's records change, wherever the agent runs.
 
-- components and their dependencies, with violations as red dashed edges;
-- **agent editing:** a Claude Code session changed the component in the last 30 minutes and hasn't verified it yet;
-- **verified:** a passing verification is newer than the component's code. *Changed since verified* means it's out of date;
-- **proposed** components (dashed), each with an *accept* link;
-- code that no component covers (dotted), with *add to architecture*;
-- an activity feed of sessions, verifications, evidence and runs.
+- **Four levels.** The system (components and their dependencies), a component (its modules, each with its classes and functions), a module (classes with their method signatures), and a class. Double-click or press Enter to drill in. Use Escape, Backspace or the breadcrumbs to drill out. Search (`/`) finds any component, class or function.
+- **Design status everywhere.** Each element is ● built, ○ planned (designed, not in the code yet), ◐ different (built with another signature), or · not designed (in the code only). Each component shows a progress bar of how much of its design is built.
+- **An inspector** for the selected item: the designed and actual signatures side by side, the differences, findings, dependencies, and actions.
+- **Agents at work:** *agent editing* (a Claude Code session with Unbent's hooks changed it in the last 30 minutes and hasn't verified it), *verified* (a passing verification is newer than the code), or *changed since verified*. **Proposed** components are dashed, with *Accept*. Code that no component covers is dotted, with *Add to architecture*.
+- **Activity** sits behind the bell: a badge counts new events, a toast shows each new one (mute them in the drawer), and the drawer lists sessions, verifications, evidence and runs.
+- **Pan and zoom:** drag the background, scroll, or pinch (Ctrl or ⌘ with the wheel). Press F to fit.
 
 You get a notification whenever an agent proposes a component.
 
