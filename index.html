@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unbent — keep AI agents inside your architecture</title>
+<meta name="description" content="Unbent turns your architecture into contracts that Claude Code and Codex must follow: checked on every edit, verified before the agent finishes, and drawn live as it works. VS Code extension, CLI and MCP server.">
+<meta name="theme-color" content="#031a17">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"><i class="o1" data-depth=".25"></i><i class="o2" data-depth=".12"></i><i class="o3" data-depth=".4"></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Unbent home"><img src="mark.svg" alt="" width="30" height="30"><span>Unbent</span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="#loop">How it works</a>
+    <a href="#workflows">Workflows</a>
+    <a href="#live">Live architecture</a>
+    <a href="#gate">Evidence gate</a>
+  </nav>
+  <a class="btn small" href="#download">Download</a>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero band" id="hero">
+  <div class="hero-copy">
+    <p class="kicker"><span class="dot"></span> VS Code extension · CLI · MCP server</p>
+    <h1>Keep AI agents inside your architecture.</h1>
+    <p class="lede">Unbent turns your architecture into contracts that Claude Code and Codex have to follow. Every edit is checked, nothing is finished until it is verified, and the diagram redraws itself while the agent works.</p>
+    <div class="cta">
+      <a class="btn" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg>Download for VS Code</a>
+      <a class="btn ghost" href="#workflows">See the workflows</a>
+    </div>
+    <ul class="facts">
+      <li><b>11</b><span>MCP tools for agents</span></li>
+      <li><b>3</b><span>Claude Code hooks</span></li>
+      <li><b>11</b><span>architecture rules</span></li>
+    </ul>
+  </div>
+
+  <div class="stage" id="stage" aria-label="Unbent in VS Code: an import that breaks the contract is flagged">
+    <div class="layer l-back" data-px="10">
+    </div>
+
+    <div class="layer l-mid" data-px="22">
+      <div class="window">
+        <div class="win-bar"><i></i><i></i><i></i><span>router.py — agent-platform</span></div>
+        <div class="win-body">
+          <aside class="win-side" aria-hidden="true">
+            <p>UNBENT</p>
+            <ul>
+              <li><s class="ok"></s>agent-registry</li>
+              <li><s class="bad"></s>intent-router</li>
+              <li><s class="ok"></s>llm-gateway</li>
+              <li><s class="ok"></s>policy-engine</li>
+              <li><s class="prop"></s>billing <em>proposed</em></li>
+            </ul>
+          </aside>
+          <div class="code">
+<pre><span class="ln">1</span><span class="k">from</span> dataclasses <span class="k">import</span> dataclass
+<span class="ln">2</span>
+<span class="ln">3</span><span class="k">from</span> src.registry.catalog <span class="k">import</span> find_agent
+<span class="ln">4</span><span class="k">from</span> src.policy.engine <span class="k">import</span> allowed
+<span class="ln">5</span><span class="k">from</span> .models <span class="k">import</span> IntentRequest, RoutingDecision
+<span class="ln">6</span>
+<span class="ln">7</span>
+<span class="ln">8</span><span class="c"># agent's edit, flagged before it lands</span>
+<span class="ln">9</span><span class="k">from</span> <u>src.llm.client</u> <span class="k">import</span> complete
+<span class="ln">10</span><span class="k">import</span> <u>openai</u>
+<span class="ln">11</span>
+<span class="ln">12</span><span class="k">def</span> <span class="f">route</span>(req: IntentRequest) -&gt; RoutingDecision:</pre>
+          </div>
+        </div>
+        <div class="problems">
+          <p class="ptitle">Problems <b>2</b></p>
+          <p class="pr"><s></s><span><b>UNBENT-001</b> Unauthorized dependency: intent-router → llm-gateway</span><em>router.py 9:6</em></p>
+          <p class="pr"><s></s><span><b>UNBENT-002</b> Forbidden LLM call: intent-router imports "openai"</span><em>router.py 10:8</em></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="layer l-front" data-px="38">
+      <div class="glass mini-graph">
+        <div class="glass-head"><span>Architecture</span><em class="livebadge"><i></i>live</em></div>
+        <svg viewBox="0 0 220 150" aria-hidden="true">
+          <path class="e" d="M110 34 60 80"/><path class="e" d="M110 34 160 80"/><path class="e" d="M60 80 110 124"/><path class="e bad" d="M160 80 110 124"/>
+          <g class="n"><rect x="80" y="20" width="60" height="26" rx="7"/><text x="110" y="37">router</text></g>
+          <g class="n ok"><rect x="30" y="68" width="60" height="26" rx="7"/><text x="60" y="85">policy</text></g>
+          <g class="n edit"><rect x="130" y="68" width="60" height="26" rx="7"/><text x="160" y="85">billing</text></g>
+          <g class="n ok"><rect x="80" y="112" width="60" height="26" rx="7"/><text x="110" y="129">registry</text></g>
+        </svg>
+      </div>
+      <div class="glass toast">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>
+        <div><b>Evidence accepted</b><span>policy-engine · verified 12s after last change</span></div>
+      </div>
+      <div class="glass agent">
+        <span class="av">C</span>
+        <div><b>Claude Code</b><span class="typing">editing src/router/router.py<i></i></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS WITH -->
+<section class="with band" aria-label="Works with">
+  <p>Works alongside the agents you already use</p>
+  <ul>
+    <li><b>Claude Code</b><span>MCP + hooks</span></li>
+    <li><b>Codex</b><span>MCP + governed runs</span></li>
+    <li><b>Any MCP client</b><span>stdio server</span></li>
+    <li><b>VS Code</b><span>Problems panel, tree, diagram</span></li>
+    <li><b>CI</b><span>unbent validate --strict</span></li>
+  </ul>
+</section>
+
+<!-- RULE MARQUEE -->
+<div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
+<!-- THE LOOP (scroll-driven) -->
+<section class="loop band" id="loop">
+  <div class="loop-wrap" id="loopWrap">
+  <div class="loop-sticky">
+    <div class="loop-copy">
+      <p class="eyebrow">How it works</p>
+      <h2>One loop, from contract to proof.</h2>
+      <p class="sub">Agents can move fast because the guard rails are formal. Scroll through the loop every change goes round.</p>
+      <ol class="loop-steps" id="loopSteps"></ol>
+    </div>
+    <div class="ring-wrap">
+      <svg class="ring" id="ring" viewBox="0 0 520 520" role="img" aria-label="The Unbent loop: contract, context, edit, check, verify, evidence">
+        <defs>
+          <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6f36b"/><stop offset="1" stop-color="#7fe0c0"/></linearGradient>
+        </defs>
+        <circle cx="260" cy="260" r="190" class="track-c"/>
+        <circle cx="260" cy="260" r="190" class="arc-c" id="arcC" pathLength="1"/>
+        <g id="ringNodes"></g>
+        <g class="core">
+          <circle cx="260" cy="260" r="92"/>
+          <text x="260" y="248" id="coreNum">01</text>
+          <text x="260" y="282" class="lbl" id="coreLbl">Contract</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- WORKFLOWS -->
+<section class="workflows band" id="workflows">
+  <div class="head">
+    <p class="eyebrow">Workflows</p>
+    <h2>Four ways teams put agents to work under contract.</h2>
+  </div>
+  <div class="tabs" role="tablist" id="wfTabs"></div>
+  <div class="wf">
+    <ol class="wf-steps" id="wfSteps"></ol>
+    <div class="term" aria-live="polite">
+      <div class="term-bar"><i></i><i></i><i></i><span id="termTitle">zsh</span><b class="term-prog"><i id="termProg"></i></b></div>
+      <pre id="termBody"></pre>
+    </div>
+  </div>
+  <p class="note">The terminal sessions are illustrations based on the example project in the repository.</p>
+</section>
+
+<!-- LIVE ARCHITECTURE -->
+<section class="live band" id="live">
+  <div class="head split">
+    <div>
+      <p class="eyebrow">Live architecture</p>
+      <h2>The diagram is the system, and it keeps up with your agents.</h2>
+    </div>
+    <p class="sub">Every component is a contract. When an agent edits, verifies or adds code, the diagram shows it as it happens. Pick a component to read its contract, or replay an agent session.</p>
+  </div>
+  <div class="explorer">
+    <div class="canvas">
+      <div class="canvas-bar">
+        <span class="legend"><i class="ok"></i>verified <i class="edit"></i>agent editing <i class="bad"></i>violation <i class="prop"></i>proposed</span>
+        <button class="btn small" id="replay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><span>Replay agent session</span></button>
+      </div>
+      <div class="scroll"><svg id="graph" viewBox="0 0 760 430" role="img" aria-label="Architecture diagram of the example agent platform"></svg></div>
+    </div>
+    <aside class="inspector">
+      <div class="insp-head"><b id="inspTitle">intent-router</b><em id="inspState" class="chip ok">verified</em></div>
+      <p id="inspDesc" class="insp-desc"></p>
+      <pre id="inspYaml" class="yaml"></pre>
+      <div class="feed"><p>Activity</p><ul id="feed"></ul></div>
+    </aside>
+  </div>
+</section>
+
+<!-- EVIDENCE GATE -->
+<section class="gate band" id="gate">
+  <div class="gate-grid">
+    <div>
+      <p class="eyebrow">The evidence gate</p>
+      <h2>“Done” is a claim. Unbent asks for proof.</h2>
+      <p class="sub">An agent can't say it has finished until Unbent's own verification has passed since its last change, and it has submitted evidence for every component it touched. New code nobody owns has to be proposed into the architecture first.</p>
+      <ul class="ticks">
+        <li><b>Stop hook</b> sends Claude Code back to work, up to three times, with the exact steps missing.</li>
+        <li><b>submit_evidence</b> is refused without a fresh, passing verification.</li>
+        <li><b>Governed runs</b> loop until the gate passes, for Claude Code and Codex alike.</li>
+      </ul>
+    </div>
+    <div class="chat" id="chat">
+      <div class="chat-bar"><span class="av">C</span><b>Claude Code</b><em>agent-platform</em></div>
+      <div class="msgs" id="msgs">
+        <p class="m you">Add a deny list to the policy engine.</p>
+        <p class="m tool"><span>Edit</span> src/policy/engine.py <em>+18 −2</em></p>
+        <p class="m ai">Done. The policy engine now rejects agents on the deny list.</p>
+        <p class="m stop"><span>Stop hook · Unbent</span>Not finished: policy-engine changed after its last verification. Call run_verification for policy-engine, then submit_evidence with the files you changed.</p>
+        <p class="m tool"><span>run_verification</span> policy-engine <em class="okc">passed · 2 checks</em></p>
+        <p class="m tool"><span>submit_evidence</span> policy-engine · files: src/policy/engine.py <em class="okc">accepted</em></p>
+        <p class="m ai">Verified and recorded. Finished.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features band" aria-label="What's inside">
+  <div class="cards" id="cards"></div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="download band" id="download">
+  <div class="dl">
+    <div class="dl-copy">
+      <p class="eyebrow">Download</p>
+      <h2>Install Unbent in a minute.</h2>
+      <p class="sub">One package holds the VS Code extension, the <code>unbent</code> CLI and the MCP server.</p>
+      <div class="dl-card">
+        <img src="mark.svg" alt="" width="64" height="64">
+        <div class="dl-meta">
+          <b>Unbent for VS Code</b>
+          <span>Version 1.0.0 · 692 KB · .vsix</span>
+          <span>VS Code 1.90 or later · Node 20 for the CLI</span>
+        </div>
+        <a class="btn" id="dlBtn" href="downloads/unbent-1.0.0.vsix" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg>Download .vsix</a>
+      </div>
+    </div>
+    <ol class="install" id="install"></ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot band">
+  <div class="brand"><img src="mark.svg" alt="" width="26" height="26"><span>Unbent</span></div>
+  <p>Formal architecture contracts for AI-assisted development. Built by UnbentAI.</p>
+  <nav aria-label="Footer"><a href="https://github.com/UnbentAI">GitHub</a><a href="#download">Download</a><a href="#top">Back to top</a></nav>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

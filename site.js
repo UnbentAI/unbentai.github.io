@@ -1,0 +1,402 @@
+{
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('js');
+
+/* ---------- data ---------- */
+const RULES = [
+  ['UNBENT-001', 'e', 'Unauthorized dependency'], ['UNBENT-002', 'e', 'Forbidden LLM call'], ['UNBENT-003', 'e', 'Duplicate component id'],
+  ['UNBENT-004', 'e', 'Unknown dependency'], ['UNBENT-005', 'e', 'Dependency cycle'], ['UNBENT-006', 'w', 'Missing implementation path'],
+  ['UNBENT-010', 'e', 'Invalid contract'], ['UNBENT-030', 'i', 'Unused permission'], ['UNBENT-031', 'i', 'Code with no contract'],
+  ['UNBENT-032', 'w', 'Interface type not in code'], ['UNBENT-040', 'i', 'Proposed by an agent']
+];
+
+const LOOP = [
+  ['Contract', 'Each component gets a .unbent.yaml contract: allowed dependencies, constraints such as “no LLM calls”, interfaces and the checks that prove it works.', 'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5'],
+  ['Context', 'Before an agent touches code, Unbent compiles the contracts down to exactly what this task needs and hands them over through MCP.', 'M4 6h16M4 12h10M4 18h7'],
+  ['Edit', 'Claude Code or Codex writes the code. Contracts stay read-only for the agent, so it can’t quietly widen its own permissions.', 'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3'],
+  ['Check', 'Every edit is checked against the architecture. Violations land in the Problems panel and go straight back to the agent.', 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z'],
+  ['Verify', 'The contract’s own checks run (schemas, dependencies, tests, latency budgets) and the result is timestamped.', 'M5 12.5 10 17 19 7'],
+  ['Evidence', 'The agent submits what it changed. The claim is accepted only if Unbent’s verification passed after the last change.', 'M6 3h12v18l-6-4-6 4z']
+];
+
+const WORKFLOWS = [
+  {
+    name: 'Governed task', cmd: 'unbent task intent-router "Route free-text requests" --engine claude',
+    steps: [
+      ['Compile the context', 'The router’s contract, its allowed neighbours and its constraints become the agent’s brief.',
+        [['p', '$ unbent task intent-router "Route free-text requests" --engine claude'], ['d', 'Cycle 1/3 · engine claude'], ['', 'Context: intent-router (deterministic-router)'], ['', '  may use        agent-registry, policy-engine'], ['', '  llm_calls      forbidden'], ['', '  p95 latency    100 ms']]],
+      ['Agent edits, Unbent checks', 'Each edit is validated the moment it is written.',
+        [['d', 'claude › Edit src/router/router.py'], ['e', 'src/router/router.py:9:6 ERROR UNBENT-001'], ['', '  Unauthorized dependency: intent-router → llm-gateway.'], ['', '  Policy: Intent routing must be deterministic.']]],
+      ['Problems go back', 'Violations become the next instruction, not a review comment days later.',
+        [['w', 'Feedback to agent:'], ['', '- UNBENT-001 router.py:9 intent-router may not import llm-gateway'], ['d', 'Cycle 2/3'], ['d', 'claude › Edit src/router/router.py'], ['o', '✓ 0 errors · 4 components']]],
+      ['Verify', 'The checks named in the contract run, including the latency budget.',
+        [['d', 'claude › run_verification intent-router'], ['o', '✓ schema_validation'], ['o', '✓ dependency_validation'], ['o', '✓ routing_accuracy'], ['o', '✓ latency_benchmark']]],
+      ['Submit evidence', 'Accepted only because a passing verification is newer than the last edit.',
+        [['d', 'claude › submit_evidence intent-router'], ['', '  files    src/router/router.py'], ['', '  tests    routing_accuracy passed'], ['o', '✓ evidence accepted']]],
+      ['Pass', 'The run is recorded with every cycle, check and claim.',
+        [['o', 'PASSED in 2 cycles'], ['d', 'Recorded .unbent/runs/task-intent-router.json']]]
+    ]
+  },
+  {
+    name: 'Map a codebase', cmd: 'unbent architect --engine claude',
+    steps: [
+      ['Scan the repository', 'Folders, languages and real imports are measured before the agent writes a word.',
+        [['p', '$ unbent architect . --engine claude'], ['', 'Found 4 source folders, 0 contracts'], ['d', '  src/llm  src/policy  src/registry  src/router']]],
+      ['The agent drafts contracts', 'In architect mode it may only create new contracts. Code stays untouched.',
+        [['d', 'claude › Write architecture/intent-router.unbent.yaml'], ['d', 'claude › Write architecture/policy-engine.unbent.yaml'], ['d', 'claude › Write architecture/agent-registry.unbent.yaml'], ['d', 'claude › Write architecture/llm-gateway.unbent.yaml'], ['e', 'blocked › Edit src/router/router.py (architect mode: contracts only)']]],
+      ['Unbent checks the map', 'Coverage, declared dependencies against real imports, and schema validity.',
+        [['o', '✓ every source folder is covered'], ['o', '✓ allowed dependencies match imports'], ['o', '✓ 4 contracts valid']]],
+      ['Proposed, not imposed', 'Everything the agent wrote is enforced at once but marked proposed.',
+        [['w', '4 proposed components (UNBENT-040)'], ['d', 'Agent-written test commands were not run. Use --verify after reviewing them.']]],
+      ['You accept', 'Review dependencies and constraints, then make them yours.',
+        [['p', '$ unbent accept --all'], ['o', '✓ accepted agent-registry, intent-router, llm-gateway, policy-engine']]]
+    ]
+  },
+  {
+    name: 'New code joins', cmd: 'claude "Add a billing export module"',
+    steps: [
+      ['Agent adds a module', 'New code appears in a folder no contract covers.',
+        [['p', '$ claude "Add a billing export module"'], ['d', 'claude › Write src/billing/export.py']]],
+      ['Stop hook steps in', 'The agent tries to finish. Unbent sends it back with the exact steps missing.',
+        [['e', 'Stop hook · Unbent: not finished'], ['', '- src/billing has no component. Call propose_component.'], ['', '- No verification since the last change.']]],
+      ['propose_component', 'Unbent writes the contract itself: dependencies from real imports, LLM calls forbidden.',
+        [['d', 'claude › propose_component src/billing'], ['o', '✓ proposed billing (may use agent-registry, llm_calls: forbidden)']]],
+      ['Verify and submit', 'The new component earns its evidence like any other.',
+        [['d', 'claude › run_verification billing'], ['o', '✓ passed · 2 checks'], ['d', 'claude › submit_evidence billing'], ['o', '✓ evidence accepted']]],
+      ['Diagram updates', 'billing appears, dashed and verified, with a one-click accept.',
+        [['p', '$ unbent diagram --watch --out architecture.html'], ['o', '↻ billing · proposed by agent · verified']]]
+    ]
+  },
+  {
+    name: 'CI gate', cmd: 'unbent validate --strict',
+    steps: [
+      ['Validate on every push', 'The same rules run in CI and fail the build on errors.',
+        [['p', '$ unbent validate examples/agent-platform'], ['e', 'src/router/router.py:9:6 ERROR UNBENT-001'], ['', '  Unauthorized dependency: intent-router → llm-gateway.'], ['e', 'src/router/router.py:10:8 ERROR UNBENT-002'], ['', '  Forbidden LLM call: intent-router imports "openai".'], ['', '4 component(s), 2 error(s), 0 warning(s).'], ['d', 'exit 1']]],
+      ['Suppress with a reason', 'Exceptions are written down next to the code and stay visible.',
+        [['', 'from src.llm.client import complete  # unbent-ignore: UNBENT-001 migration, ARCH-12'], ['w', 'info  Suppressed: UNBENT-001 · Reason: migration, ARCH-12']]],
+      ['Green build', 'Strict mode also fails on warnings when you want it to.',
+        [['p', '$ unbent validate --strict'], ['o', '4 component(s), 0 error(s), 0 warning(s).'], ['d', 'exit 0']]]
+    ]
+  }
+];
+
+const COMPONENTS = {
+  'intent-router': { x: 290, y: 40, desc: 'Routes each request to an agent without calling a model.', yaml: `component:
+  id: intent-router
+  type: deterministic-router
+  description: Routes each request to an agent
+    without calling a model.
+  dependencies:
+    allowed: [agent-registry, policy-engine]
+  constraints:
+    llm_calls: forbidden
+    p95_latency_ms: 100
+    rationale: Intent routing must be deterministic.
+  verification:
+    - schema_validation
+    - dependency_validation
+    - name: routing_accuracy
+    - name: latency_benchmark` },
+  'policy-engine': { x: 70, y: 190, desc: 'Evaluates engineering and access policies.', yaml: `component:
+  id: policy-engine
+  type: policy-engine
+  dependencies:
+    allowed: [agent-registry]
+  constraints:
+    llm_calls: forbidden
+  implementation:
+    language: python
+    path: src/policy/` },
+  'llm-gateway': { x: 510, y: 190, desc: 'The only component allowed to talk to model providers.', yaml: `component:
+  id: llm-gateway
+  type: service
+  description: The only component allowed
+    to talk to model providers.
+  constraints:
+    llm_calls: allowed
+  implementation:
+    language: python
+    path: src/llm/` },
+  'agent-registry': { x: 290, y: 340, desc: 'Catalogue of registered agents and their capabilities.', yaml: `component:
+  id: agent-registry
+  type: service
+  dependencies:
+    allowed: []
+  constraints:
+    llm_calls: forbidden
+  implementation:
+    language: python
+    path: src/registry/` },
+  billing: { x: 540, y: 340, desc: 'Billing export, added by an agent and proposed into the architecture.', yaml: `# Proposed by agent. Review before accepting.
+component:
+  id: billing
+  status: proposed
+  proposed_by: agent
+  dependencies:
+    allowed: [agent-registry]
+  constraints:
+    llm_calls: forbidden
+  implementation:
+    path: src/billing/` }
+};
+const EDGES = [['intent-router', 'policy-engine'], ['intent-router', 'agent-registry'], ['policy-engine', 'agent-registry'], ['billing', 'agent-registry']];
+const W = 180, H = 62;
+
+const INSTALL = [
+  ['Download the package', 'Use the button on this page. It holds the extension, the CLI and the MCP server.', null],
+  ['Install it in VS Code', 'Or use Extensions › … › Install from VSIX.', 'code --install-extension unbent-1.0.0.vsix'],
+  ['Map your codebase', 'Run “Generate Architecture with Agent…” from the Unbent view, or:', 'unbent architect . --engine claude'],
+  ['Connect your agents', 'Run “Connect Coding Agents (MCP)”. Claude Code also gets the edit and Stop hooks.', null],
+  ['Gate it in CI', 'Fail the build on any violation.', 'unbent validate --strict']
+];
+
+const FEATURES = [
+  ['Contracts as code', 'Readable YAML next to your source, with a JSON schema and validation as you type.', 'M7 3h7l4 4v14H7zM14 3v4h4'],
+  ['Problems panel', 'Violations look like compiler errors, with quick fixes that suppress with a reason or change the contract.', 'M12 8v5M12 16.5v.5M10.3 3.8 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z'],
+  ['Context compiler', 'Agents get the contracts this task needs, not the whole repository’s rules.', 'M4 6h16M4 12h10M4 18h7'],
+  ['Drift detection', 'Unused permissions, unmapped folders and interfaces that no longer exist in code.', 'M3 12h4l3-8 4 16 3-8h4'],
+  ['Evidence ledger', 'Who changed what, what was verified and when, kept in your repository.', 'M6 3h12v18l-6-4-6 4z'],
+  ['Benchmarks', 'Compare governed and ungoverned agent runs on hidden tests, cost and violations.', 'M4 20V10M10 20V4M16 20v-7M22 20H2']
+];
+
+/* ---------- marquee ---------- */
+const rulesHtml = RULES.map(([c, k, t]) => `<span><b class="${k}">${c}</b>${t}</span>`).join('');
+$('#marquee').innerHTML = rulesHtml + rulesHtml;
+
+/* ---------- loop ---------- */
+$('#loopSteps').innerHTML = LOOP.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join('');
+const R = 190, CX = 260, CY = 260;
+$('#ringNodes').innerHTML = LOOP.map(([t, , icon], i) => {
+  const a = (i / LOOP.length) * Math.PI * 2 - Math.PI / 2;
+  const x = CX + R * Math.cos(a), y = CY + R * Math.sin(a);
+  const ty = y + (Math.sin(a) >= -0.1 ? 60 : -46);
+  return `<g class="rn" data-i="${i}"><circle cx="${x}" cy="${y}" r="30"/><g transform="translate(${x - 12} ${y - 12})"><path class="ic" d="${icon}"/></g><text x="${x}" y="${ty}">${t}</text></g>`;
+}).join('');
+let loopIdx = -1;
+const setLoop = i => {
+  if (i === loopIdx) return;
+  loopIdx = i;
+  $$('#loopSteps li').forEach((li, j) => li.classList.toggle('on', j === i));
+  $$('.rn').forEach((g, j) => { g.classList.toggle('on', j === i); g.classList.toggle('done', j < i); });
+  $('#arcC').style.strokeDashoffset = 1 - (i + 1) / LOOP.length;
+  $('#coreNum').textContent = String(i + 1).padStart(2, '0');
+  $('#coreLbl').textContent = LOOP[i][0];
+};
+setLoop(0);
+const loopWrap = $('#loopWrap');
+const pinned = () => matchMedia('(min-width: 901px)').matches;
+$$('#loopSteps li').forEach((li, i) => li.addEventListener('click', () => {
+  if (pinned()) {
+    const top = loopWrap.getBoundingClientRect().top + scrollY;
+    const span = loopWrap.offsetHeight - innerHeight;
+    scrollTo({ top: top + span * (i + .5) / LOOP.length, behavior: calm ? 'auto' : 'smooth' });
+  } else setLoop(i);
+}));
+let loopAuto = null;
+const startLoopAuto = () => { if (!loopAuto && !calm) loopAuto = setInterval(() => setLoop((loopIdx + 1) % LOOP.length), 2600); };
+const stopLoopAuto = () => { clearInterval(loopAuto); loopAuto = null; };
+
+/* ---------- workflows ---------- */
+let wf = 0, step = 0, timer = null, raf = 0, t0 = 0;
+const STEP_MS = 4200;
+const tabs = $('#wfTabs');
+tabs.innerHTML = WORKFLOWS.map((w, i) => `<button class="tab" role="tab" id="tab-${i}" aria-selected="${i === 0}" type="button">${esc(w.name)}</button>`).join('');
+const renderTerm = () => {
+  const w = WORKFLOWS[wf];
+  $('#termTitle').textContent = w.cmd;
+  const lines = w.steps.slice(0, step + 1).flatMap(([, , l], si) => l.map(([c, t], li) => {
+    const fresh = si === step;
+    return `<span class="${c}${fresh ? ' ln-in' : ''}" style="${fresh ? `animation-delay:${li * 0.12}s` : ''}">${esc(t) || ' '}</span>`;
+  }));
+  $('#termBody').innerHTML = lines.join('\n') + '\n<span class="caret"></span>';
+  const body = $('#termBody'); body.scrollTop = body.scrollHeight;
+};
+const renderWf = () => {
+  const w = WORKFLOWS[wf];
+  $$('.tab', tabs).forEach((b, i) => b.setAttribute('aria-selected', i === wf));
+  $('#wfSteps').innerHTML = w.steps.map(([t, d], i) => `<li class="${i === step ? 'on' : i < step ? 'done' : ''}" data-i="${i}"><i>${i < step ? '✓' : i + 1}</i><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('');
+  renderTerm();
+};
+const tick = now => {
+  const p = Math.min(1, (now - t0) / STEP_MS);
+  $('#termProg').style.transform = `scaleX(${p})`;
+  if (p >= 1) {
+    const w = WORKFLOWS[wf];
+    if (step < w.steps.length - 1) step++; else { wf = (wf + 1) % WORKFLOWS.length; step = 0; }
+    renderWf(); t0 = now;
+  }
+  raf = requestAnimationFrame(tick);
+};
+const play = () => { if (calm || raf) return; t0 = performance.now(); raf = requestAnimationFrame(tick); };
+const pause = () => { cancelAnimationFrame(raf); raf = 0; };
+tabs.addEventListener('click', e => {
+  const b = e.target.closest('.tab'); if (!b) return;
+  wf = $$('.tab', tabs).indexOf(b); step = 0; renderWf(); t0 = performance.now();
+});
+$('#wfSteps').addEventListener('click', e => {
+  const li = e.target.closest('li'); if (!li) return;
+  step = +li.dataset.i; renderWf(); t0 = performance.now();
+});
+const wfBox = $('.wf');
+wfBox.addEventListener('pointerenter', pause);
+wfBox.addEventListener('pointerleave', () => { if (wfVisible) play(); });
+let wfVisible = false;
+renderWf();
+
+/* ---------- live architecture ---------- */
+const graph = $('#graph');
+const state = {};
+let sel = 'intent-router';
+const center = id => ({ x: COMPONENTS[id].x + W / 2, y: COMPONENTS[id].y + H / 2 });
+const edgePath = (a, b) => {
+  const p = center(a), q = center(b);
+  const y1 = p.y < q.y ? p.y + H / 2 : p.y - H / 2, y2 = p.y < q.y ? q.y - H / 2 : q.y + H / 2;
+  const my = (y1 + y2) / 2;
+  return `M${p.x} ${y1} C${p.x} ${my} ${q.x} ${my} ${q.x} ${y2}`;
+};
+const LABEL = { ok: 'verified', edit: 'agent editing', bad: 'violation', prop: 'proposed', idle: 'unchanged', ghost: 'not mapped' };
+const drawGraph = () => {
+  const bad = state.badEdge;
+  const edges = EDGES.map(([a, b]) => {
+    const hidden = (a === 'billing' || b === 'billing') && state.billing === 'hidden';
+    return hidden ? '' : `<path class="g-edge${a === 'billing' ? ' prop' : ''}" d="${edgePath(a, b)}" marker-end="url(#ah)"/>`;
+  }).join('');
+  const badEdge = bad ? `<path class="g-edge bad" d="${edgePath('intent-router', 'llm-gateway')}" marker-end="url(#ahb)"/><text class="g-elabel" x="${(center('intent-router').x + center('llm-gateway').x) / 2 + 40}" y="${(center('intent-router').y + center('llm-gateway').y) / 2 - 6}">UNBENT-001</text>` : '';
+  const nodes = Object.entries(COMPONENTS).map(([id, c]) => {
+    const st = state[id] || 'ok';
+    const cls = [st === 'hidden' ? 'hidden' : st, id === 'billing' ? 'prop' : '', id === sel ? 'sel' : ''].join(' ');
+    const meta = id === 'billing' ? `proposed · ${LABEL[st] || ''}` : LABEL[st];
+    return `<g class="g-node ${cls}" data-id="${id}" tabindex="0" role="button" aria-label="${id}, ${meta}">
+      <rect class="pulse" x="${c.x}" y="${c.y}" width="${W}" height="${H}" rx="14"/>
+      <rect class="box" x="${c.x}" y="${c.y}" width="${W}" height="${H}" rx="14"/>
+      <text x="${c.x + 18}" y="${c.y + 27}">${id}</text>
+      <text class="meta" x="${c.x + 18}" y="${c.y + 46}">${meta}</text>
+    </g>`;
+  }).join('');
+  const ghost = `<g class="g-node ghost"><rect class="box" x="40" y="340" width="${W}" height="${H}" rx="14"/><text x="58" y="367">scripts/</text><text class="meta" x="58" y="386">3 files · not mapped</text></g>`;
+  graph.innerHTML = `<defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#3f6f62"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ff6f59"/></marker>
+  </defs>${edges}${badEdge}${ghost}${nodes}`;
+  inspect();
+};
+const yamlHtml = y => esc(y).split('\n').map(l => {
+  if (/^\s*#/.test(l)) return `<span class="cm">${l}</span>`;
+  return l.replace(/^(\s*-?\s*)([a-z_0-9]+)(:)(.*)$/i, (_, a, k, c, v) => `${a}<span class="y">${k}</span>${c}<span class="v">${v}</span>`);
+}).join('\n');
+const inspect = () => {
+  const c = COMPONENTS[sel], st = state[sel] || 'ok';
+  $('#inspTitle').textContent = sel;
+  const chip = $('#inspState');
+  chip.className = 'chip ' + (st === 'hidden' ? 'prop' : st);
+  chip.textContent = sel === 'billing' ? 'proposed' + (st === 'ok' ? ' · verified' : '') : LABEL[st];
+  $('#inspDesc').textContent = c.desc;
+  $('#inspYaml').innerHTML = yamlHtml(c.yaml);
+};
+const feed = $('#feed');
+const log = (t, msg) => { feed.insertAdjacentHTML('afterbegin', `<li><em>${t}</em><span>${esc(msg)}</span></li>`); };
+graph.addEventListener('click', e => { const g = e.target.closest('.g-node[data-id]'); if (g) { sel = g.dataset.id; drawGraph(); } });
+graph.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.id) { e.preventDefault(); sel = e.target.dataset.id; drawGraph(); } });
+
+const SCRIPT = [
+  [0, () => { Object.keys(COMPONENTS).forEach(k => state[k] = 'ok'); state.billing = 'hidden'; state.badEdge = false; feed.innerHTML = ''; log('10:42:01', 'Claude Code session started'); }],
+  [900, () => { state['intent-router'] = 'edit'; sel = 'intent-router'; log('10:42:03', 'claude edits src/router/router.py'); }],
+  [2300, () => { state['intent-router'] = 'bad'; state.badEdge = true; log('10:42:04', 'UNBENT-001 intent-router → llm-gateway, sent back to agent'); }],
+  [4100, () => { state['intent-router'] = 'edit'; state.badEdge = false; log('10:42:09', 'claude removes the llm-gateway import'); }],
+  [5400, () => { state['intent-router'] = 'ok'; log('10:42:12', 'intent-router verified · evidence accepted'); }],
+  [6600, () => { state.billing = 'edit'; sel = 'billing'; log('10:42:20', 'claude writes src/billing/export.py'); }],
+  [7900, () => { log('10:42:22', 'propose_component billing (may use agent-registry)'); }],
+  [9100, () => { state.billing = 'ok'; log('10:42:26', 'billing verified · awaiting your review'); }]
+];
+let timers = [];
+const replay = () => {
+  timers.forEach(clearTimeout); timers = [];
+  if (calm) { SCRIPT.forEach(([, f]) => f()); drawGraph(); return; }
+  SCRIPT.forEach(([t, f]) => timers.push(setTimeout(() => { f(); drawGraph(); }, t)));
+};
+$('#replay').addEventListener('click', replay);
+SCRIPT.forEach(([, f]) => f());
+sel = 'intent-router';
+drawGraph();
+
+/* ---------- features + install ---------- */
+$('#cards').innerHTML = FEATURES.map(([t, d, ic]) => `<article class="card rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic}"/></svg><h3>${t}</h3><p>${d}</p></article>`).join('');
+$$('.card').forEach(c => c.addEventListener('pointermove', e => {
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--cx', `${e.clientX - r.left}px`); c.style.setProperty('--cy', `${e.clientY - r.top}px`);
+}));
+$('#install').innerHTML = INSTALL.map(([t, d, cmd], i) => `<li><b>${t}</b><p>${d}</p>${cmd ? `<div class="cmd"><code id="cmd-${i}">${esc(cmd)}</code><button class="copy" type="button" data-for="cmd-${i}">Copy</button></div>` : ''}</li>`).join('');
+$('#install').addEventListener('click', async e => {
+  const b = e.target.closest('.copy'); if (!b) return;
+  try { await navigator.clipboard.writeText($('#' + b.dataset.for).textContent); b.textContent = 'Copied'; b.classList.add('done'); }
+  catch { b.textContent = 'Select it'; }
+  setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1800);
+});
+
+/* ---------- reveal + section observers ---------- */
+$$('.head, .gate-grid > div:first-child, .dl, .with ul').forEach(el => el.classList.add('rv'));
+const revealer = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealer.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+$$('.rv').forEach(el => revealer.observe(el));
+
+const chat = $('#chat');
+$$('.m', chat).forEach((m, i) => m.style.setProperty('--i', i));
+const sectionWatch = new IntersectionObserver(es => es.forEach(e => {
+  const t = e.target;
+  if (t === chat && e.isIntersecting) { chat.classList.remove('play'); void chat.offsetWidth; chat.classList.add('play'); }
+  if (t.id === 'workflows') { wfVisible = e.isIntersecting; wfVisible ? play() : pause(); }
+  if (t.id === 'live' && e.isIntersecting && !t.dataset.played) { t.dataset.played = 1; replay(); }
+  if (t.id === 'loop' && !pinned()) e.isIntersecting ? startLoopAuto() : stopLoopAuto();
+}), { threshold: .25 });
+[chat, $('#workflows'), $('#live'), $('#loop')].forEach(el => sectionWatch.observe(el));
+
+const navLinks = $$('.links a');
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+['loop', 'workflows', 'live', 'gate'].forEach(id => spy.observe($('#' + id)));
+
+/* ---------- scroll + pointer parallax ---------- */
+const nav = $('#nav'), bar = $('#progress'), stage = $('#stage');
+const depthEls = $$('[data-depth]');
+let ticking = false;
+const onScroll = () => {
+  ticking = false;
+  const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+  nav.classList.toggle('scrolled', y > 40);
+  if (calm) return;
+  depthEls.forEach(el => { el.style.transform = `translate3d(0, ${y * parseFloat(el.dataset.depth)}px, 0)`; });
+  stage.style.transform = `translate3d(0, ${Math.min(y, 900) * 0.08}px, 0)`;
+  if (pinned()) {
+    const r = loopWrap.getBoundingClientRect();
+    const span = loopWrap.offsetHeight - innerHeight;
+    const p = Math.min(.999, Math.max(0, -r.top / span));
+    setLoop(Math.floor(p * LOOP.length));
+  }
+  const cr = chat.getBoundingClientRect();
+  chat.style.setProperty('--tilt', ((cr.top + cr.height / 2 - innerHeight / 2) / innerHeight * -8).toFixed(2));
+};
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+addEventListener('resize', onScroll);
+onScroll();
+
+if (!calm && matchMedia('(pointer: fine)').matches) {
+  const hero = $('#hero');
+  hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+    hero.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+  });
+  hero.addEventListener('pointerleave', () => { hero.style.setProperty('--mx', 0); hero.style.setProperty('--my', 0); });
+}
+
+/* ---------- download availability ---------- */
+const dl = $('#dlBtn');
+fetch(dl.getAttribute('href'), { method: 'HEAD' }).then(r => { if (!r.ok) throw 0; }).catch(() => {
+  if (location.protocol === 'file:') return;
+  dl.insertAdjacentHTML('afterend', '<p class="note" style="flex-basis:100%;margin:0">The package isn’t published on this server yet. Run <code>npm run site</code> to add it.</p>');
+});
+}
