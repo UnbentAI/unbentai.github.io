@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:08.010
+Now a real feature, front end to back end: reading status and star ratings, for the Shelf app from the first video.
+
+2
+00:00:10.900 --> 00:00:18.330
+Here's the app today, with five books. You can add them and remove them, but you can't track what you're reading, or what you thought of it.
+
+3
+00:00:25.100 --> 00:00:35.010
+The feature touches all four components. So first, we design the change in the contracts: new fields, new functions, and the rules for status and rating.
+
+4
+00:00:39.000 --> 00:00:45.880
+Unbent sees design additions, not loosened rules, so no approval is needed. The new parts show as planned.
+
+5
+00:00:51.400 --> 00:01:01.410
+Next, a plan: this change may touch these four components, and nothing else. Once a person approves it, any edit outside the plan is refused before it happens.
+
+6
+00:01:04.900 --> 00:01:14.830
+Then one prompt, for the whole feature, backend and frontend. This time, Claude uses Unbent's MCP tools directly, starting with the approved plan.
+
+7
+00:01:20.600 --> 00:01:26.110
+It studies the existing code and tests, then lays out the work, component by component.
+
+8
+00:01:32.500 --> 00:01:41.300
+The model first, then storage, the API, and the web app. Every edit passes through Unbent's hooks, checked against the contracts, and the plan.
+
+9
+00:01:46.600 --> 00:01:49.360
+Then the tests are updated, and they all pass.
+
+10
+00:01:57.100 --> 00:02:03.380
+Evidence for each component goes in through Unbent, and it's accepted only because verification passed.
+
+11
+00:02:06.400 --> 00:02:08.990
+Four and a half minutes, for about ninety cents.
+
+12
+00:02:13.000 --> 00:02:18.510
+Thirteen files changed, front end and back end, and every one of them inside the plan.
+
+13
+00:02:26.300 --> 00:02:36.890
+Zero violations. The new frontend functions are built exactly as designed. Forty-four tests pass, every component is verified, and the plan is closed.
+
+14
+00:02:42.000 --> 00:02:45.630
+The architecture: the same shape, fully built, and verified.
+
+15
+00:02:49.000 --> 00:02:57.140
+And now, the output. Same app, same data. We mark two books as read, rate them, and set one to reading, through the new API.
+
+16
+00:03:02.800 --> 00:03:06.840
+Status on every book, star ratings, and filter tabs with counts.
+
+17
+00:03:13.300 --> 00:03:17.720
+Designed in the contracts. Built inside a plan. Verified, and shipped.

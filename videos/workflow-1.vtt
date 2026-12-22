@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:08.650
+This is Unbent. We'll design a brand-new app as architecture contracts, then let Claude Code build the whole thing, inside them.
+
+2
+00:00:10.900 --> 00:00:17.030
+An empty repository, and four contracts: catalog, storage, an API, and a web frontend.
+
+3
+00:00:17.300 --> 00:00:24.520
+Each contract says what a component may depend on, its rules, and its design, right down to function signatures.
+
+4
+00:00:25.300 --> 00:00:32.630
+And here's a boundary that matters. The frontend may never import backend code. It talks to the API over HTTP.
+
+5
+00:00:33.000 --> 00:00:40.920
+Unbent reads the design. Nothing exists yet, so everything shows as planned: four dashed components, zero percent built.
+
+6
+00:00:44.600 --> 00:00:54.830
+Next, connect Claude Code. One command adds Unbent's MCP server, plus hooks that check every edit, and won't let Claude finish without verified evidence.
+
+7
+00:00:57.800 --> 00:01:04.700
+Now, one prompt. Claude Code reads the contracts, then gets to work. This is the real session, sped up.
+
+8
+00:01:13.300 --> 00:01:20.450
+And here, Unbent's hook catches something: a constructor built differently from the design. Claude fixes it on the spot.
+
+9
+00:01:22.200 --> 00:01:25.710
+Then tests for every component. All twenty-five pass.
+
+10
+00:01:30.000 --> 00:01:38.180
+Claude runs Unbent's own verification for each component. One wrong argument, a quick correction, and every check passes.
+
+11
+00:01:38.700 --> 00:01:45.130
+Evidence is recorded only after Unbent's verification passed, so every claim is backed by a real check.
+
+12
+00:01:45.400 --> 00:01:48.910
+The whole build took under three minutes, for less than fifty cents.
+
+13
+00:01:51.900 --> 00:02:01.830
+Now we check, rather than trust. Strict validation: zero violations. And the API, element by element, is built exactly as designed.
+
+14
+00:02:05.000 --> 00:02:10.830
+Twenty-five tests pass, and the evidence log shows verified claims for all four components.
+
+15
+00:02:12.400 --> 00:02:16.140
+Back on the diagram, every component is built, and verified.
+
+16
+00:02:19.400 --> 00:02:24.230
+Finally, let's run it. Start the server, and add three books through the API.
+
+17
+00:02:32.600 --> 00:02:37.020
+And there's Shelf, in the browser, exactly as the architecture described it.
+
+18
+00:02:43.100 --> 00:02:47.550
+Designed first. Built by Claude Code. Kept honest by Unbent.

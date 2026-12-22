@@ -481,6 +481,7 @@ fetch(dl.getAttribute('href'), { method: 'HEAD' }).then(r => { if (!r.ok) throw 
     if (!player.src.endsWith(`workflow-${i + 1}.mp4`)) {
       player.poster = `videos/workflow-${i + 1}.jpg`;
       player.src = `videos/workflow-${i + 1}.mp4`;
+      document.getElementById('vidTrack').src = `videos/workflow-${i + 1}.vtt`;
     }
     document.getElementById('vidTitle').textContent = v.title;
     document.getElementById('vidText').textContent = v.text;

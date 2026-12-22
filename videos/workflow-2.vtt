@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:07.880
+Most code already exists. So let's take a codebase with no contracts at all, and add a new component to it, safely.
+
+2
+00:00:10.900 --> 00:00:16.650
+A small help-desk service: tickets, storage, and an HTTP API. The tests pass.
+
+3
+00:00:17.000 --> 00:00:31.190
+First, map it. unbent architect has Claude Code read the code and write one contract per component, checked against the real imports. A hook stops it from changing any code. It passed in one cycle, in about a minute.
+
+4
+00:00:34.700 --> 00:00:42.520
+Here's the contract Claude wrote for the HTTP layer. It may use storage, nothing else, and it may never call a language model.
+
+5
+00:00:44.900 --> 00:00:52.400
+We review the contracts and accept them. Now they are the architecture, and the diagram shows exactly what depends on what.
+
+6
+00:00:59.700 --> 00:01:12.720
+Requesters should hear when their ticket changes. So we design a new notifications component first: two modules, one class, four functions, and it may only use tickets. Unbent shows it all as planned.
+
+7
+00:01:20.800 --> 00:01:32.750
+Now Claude Code builds it, as a governed task. It can only touch this one component, and after every cycle, Unbent checks scope, rules, design and tests. It passed in a single cycle.
+
+8
+00:01:38.900 --> 00:01:40.760
+Built exactly as designed.
+
+9
+00:01:43.400 --> 00:01:52.240
+But what if an agent breaks the rules? Say it tries to make storage send notifications directly. Unbent refuses the edit before it's written.
+
+10
+00:01:54.100 --> 00:02:04.280
+To wire it in, the API needs permission to use notifications. That's one line, but it loosens the architecture, so Unbent flags it, and the check fails.
+
+11
+00:02:07.800 --> 00:02:12.390
+An owner approves it, and the approval is recorded. Now the check passes.
+
+12
+00:02:17.000 --> 00:02:22.620
+A second governed task wires notifications into the API. Again, one cycle.
+
+13
+00:02:30.100 --> 00:02:36.980
+Strict validation and all eleven tests pass, and the diagram shows the new component, right where it belongs.
+
+14
+00:02:45.000 --> 00:02:52.790
+Start the service, open a ticket, and move it along. Every status change sends a notification. The new component, at work.
+
+15
+00:03:00.400 --> 00:03:04.480
+Mapped, designed, built and approved. All inside the architecture.
