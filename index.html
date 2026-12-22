@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unbent — keep AI agents inside your architecture</title>
-<meta name="description" content="Unbent turns your architecture into contracts that Claude Code and Codex must follow: checked on every edit, verified before the agent finishes, and drawn live as it works. VS Code extension, CLI and MCP server.">
+<meta name="description" content="Unbent turns your architecture into contracts that Claude Code, GitHub Copilot and Codex must follow: checked on every edit, verified before the agent finishes, and drawn live as it works. VS Code extension, CLI and MCP server.">
 <meta name="theme-color" content="#031a17">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +25,7 @@
     <a href="#workflows">Workflows</a>
     <a href="#live">Live architecture</a>
     <a href="#gate">Evidence gate</a>
+    <a href="#cost">Benchmarks</a>
     <a href="docs.html">Docs</a>
   </nav>
   <a class="btn small" href="#download">Download</a>
@@ -37,15 +38,15 @@
   <div class="hero-copy">
     <p class="kicker"><span class="dot"></span> VS Code extension · CLI · MCP server</p>
     <h1>Keep AI agents inside your architecture.</h1>
-    <p class="lede">Unbent turns your architecture into contracts that Claude Code and Codex have to follow. Every edit is checked, nothing is finished until it is verified, and the diagram redraws itself while the agent works.</p>
+    <p class="lede">Unbent turns your architecture into contracts that Claude Code, GitHub Copilot and Codex have to follow. Agents get only the access a task needs, a write that breaks the architecture is refused before it lands, nothing is finished until it is verified, and every step goes into a signed ledger.</p>
     <div class="cta">
       <a class="btn" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg>Download for VS Code</a>
       <a class="btn ghost" href="#workflows">See the workflows</a>
     </div>
     <ul class="facts">
-      <li><b>11</b><span>MCP tools for agents</span></li>
-      <li><b>3</b><span>Claude Code hooks</span></li>
-      <li><b>11</b><span>architecture rules</span></li>
+      <li><b>15</b><span>MCP tools for agents</span></li>
+      <li><b>3</b><span>agents with edit hooks</span></li>
+      <li><b>16</b><span>architecture rules</span></li>
     </ul>
   </div>
 
@@ -118,7 +119,8 @@
   <p>Works alongside the agents you already use</p>
   <ul>
     <li><b>Claude Code</b><span>MCP + hooks</span></li>
-    <li><b>Codex</b><span>MCP + governed runs</span></li>
+    <li><b>GitHub Copilot</b><span>MCP + hooks</span></li>
+    <li><b>Codex</b><span>MCP + hooks in governed runs</span></li>
     <li><b>Any MCP client</b><span>stdio server</span></li>
     <li><b>VS Code</b><span>Problems panel, tree, diagram</span></li>
     <li><b>CI</b><span>unbent validate --strict</span></li>
@@ -161,7 +163,7 @@
 <section class="workflows band" id="workflows">
   <div class="head">
     <p class="eyebrow">Workflows</p>
-    <h2>Five ways teams put agents to work under contract.</h2>
+    <h2>Eight ways teams put agents to work under contract.</h2>
   </div>
   <div class="tabs" role="tablist" id="wfTabs"></div>
   <div class="wf">
@@ -181,7 +183,7 @@
       <p class="eyebrow">Live architecture</p>
       <h2>The diagram is the system, and it keeps up with your agents.</h2>
     </div>
-    <p class="sub">Every component is a contract. When an agent edits, verifies or adds code, the diagram shows it as it happens. Pick a component to read its contract, or replay an agent session.</p>
+    <p class="sub">Every component is a contract. When an agent edits, verifies or adds code, the diagram shows it as it happens. In VS Code you go from the system down to functions, review agent plans on the diagram, replay its history and follow parallel agents live. Here, pick a component to read its contract, or replay an agent session.</p>
   </div>
   <div class="explorer">
     <div class="canvas">
@@ -208,9 +210,10 @@
       <h2>“Done” is a claim. Unbent asks for proof.</h2>
       <p class="sub">An agent can't say it has finished until Unbent's own verification has passed since its last change, and it has submitted evidence for every component it touched. New code nobody owns has to be proposed into the architecture first.</p>
       <ul class="ticks">
-        <li><b>Stop hook</b> sends Claude Code back to work, up to three times, with the exact steps missing.</li>
+        <li><b>Stop hook</b> sends Claude Code, Copilot or Codex back to work, up to three times, with the exact steps missing.</li>
         <li><b>submit_evidence</b> is refused without a fresh, passing verification.</li>
-        <li><b>Governed runs</b> loop until the gate passes, for Claude Code and Codex alike.</li>
+        <li><b>Governed runs</b> loop until the gate passes, for all three agents; each fix round continues the agent's own session.</li>
+        <li><b>A signed ledger</b>: every record is hash-chained and can be Ed25519-signed, so <code>unbent evidence verify</code> finds any edit, and <code>unbent compliance</code> exports it for SOC 2, ISO/IEC 42001 and EU AI Act reviews.</li>
       </ul>
     </div>
     <div class="chat" id="chat">
@@ -225,6 +228,24 @@
         <p class="m ai">Verified and recorded. Finished.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- COST / BENCHMARK -->
+<section class="cost band" id="cost">
+  <p class="eyebrow">Measured, not promised</p>
+  <h2>Governance at close to the cost of none.</h2>
+  <p class="sub">Unbent's checks run on your machine for free. What it adds to the agent's prompt is kept small: only the design a task needs, the fixed part first so it comes from the cache, fix rounds that continue the agent's session, one call to finish, and problems caught at edit time. 54 benchmark runs on Unbent 1.2.0, three tasks, three runs each:</p>
+  <div class="bench rv" role="region" aria-label="Benchmark results" tabindex="0">
+    <table>
+      <thead><tr><th>Agent</th><th>Passed hidden tests</th><th>Files changed outside the task</th><th>Cost per run</th></tr></thead>
+      <tbody>
+        <tr><td><b>Claude Code</b></td><td>9/9 → <b>9/9</b></td><td>0.33 → <b class="ok">0</b></td><td>$0.103 → <b>$0.104</b></td></tr>
+        <tr><td><b>GitHub Copilot</b></td><td>9/9 → <b>9/9</b></td><td>0.67 → <b class="ok">0</b></td><td>0.35 → <b>0.42</b> AI credits</td></tr>
+        <tr><td><b>Codex</b></td><td>9/9 → <b>9/9</b></td><td>0.67 → <b class="ok">0</b></td><td>tokens only: +45% uncached input</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Without Unbent → with Unbent. Means per run. Claude Code's extra cost went from +42% (1.1.0) to +1% (1.2.0). Three runs per cell: read it as a direction, not a decimal. <a href="docs/benchmarks.md">Full report</a> · <a href="docs.html#agents-keeping-agent-cost-down">How it keeps cost down</a></p>
   </div>
 </section>
 
@@ -244,10 +265,10 @@
         <img src="mark.svg" alt="" width="64" height="64">
         <div class="dl-meta">
           <b>Unbent for VS Code</b>
-          <span>Version 1.0.1 · 769 KB · .vsix</span>
+          <span>Version 1.2.0 · 858 KB · .vsix</span>
           <span>VS Code 1.90 or later · Node 20 for the CLI</span>
         </div>
-        <a class="btn" id="dlBtn" href="downloads/unbent-1.0.1.vsix" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg>Download .vsix</a>
+        <a class="btn" id="dlBtn" href="downloads/unbent-1.2.0.vsix" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg>Download .vsix</a>
       </div>
     </div>
     <ol class="install" id="install"></ol>

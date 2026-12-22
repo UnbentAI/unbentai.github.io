@@ -11,13 +11,14 @@ const RULES = [
   ['UNBENT-004', 'e', 'Unknown dependency'], ['UNBENT-005', 'e', 'Dependency cycle'], ['UNBENT-006', 'w', 'Missing implementation path'],
   ['UNBENT-010', 'e', 'Invalid contract'], ['UNBENT-030', 'i', 'Unused permission'], ['UNBENT-031', 'i', 'Code with no contract'],
   ['UNBENT-032', 'w', 'Interface type not in code'], ['UNBENT-033', 'i', 'Planned, not built yet'], ['UNBENT-034', 'w', 'Built differently from the design'],
-  ['UNBENT-040', 'i', 'Proposed by an agent']
+  ['UNBENT-040', 'i', 'Proposed by an agent'], ['UNBENT-050', 'e', 'Undeclared call at runtime'], ['UNBENT-051', 'e', 'LLM call at runtime where forbidden'],
+  ['UNBENT-052', 'w', 'p95 latency over budget']
 ];
 
 const LOOP = [
   ['Contract', 'Each component gets a .unbent.yaml contract: allowed dependencies, constraints such as “no LLM calls”, interfaces and the checks that prove it works.', 'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5'],
   ['Context', 'Before an agent touches code, Unbent compiles the contracts down to exactly what this task needs and hands them over through MCP.', 'M4 6h16M4 12h10M4 18h7'],
-  ['Edit', 'Claude Code or Codex writes the code. Contracts stay read-only for the agent, so it can’t quietly widen its own permissions.', 'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3'],
+  ['Edit', 'Claude Code, GitHub Copilot or Codex writes the code. Contracts stay read-only for the agent, so it can’t quietly widen its own permissions.', 'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3'],
   ['Check', 'Every edit is checked against the architecture. Violations land in the Problems panel and go straight back to the agent.', 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z'],
   ['Verify', 'The contract’s own checks run (schemas, dependencies, tests, latency budgets) and the result is timestamped.', 'M5 12.5 10 17 19 7'],
   ['Evidence', 'The agent submits what it changed. The claim is accepted only if Unbent’s verification passed after the last change.', 'M6 3h12v18l-6-4-6 4z']
@@ -84,6 +85,41 @@ const WORKFLOWS = [
         [['d', 'claude › run_verification billing'], ['o', '✓ passed · 2 checks'], ['d', 'claude › submit_evidence billing'], ['o', '✓ evidence accepted']]],
       ['Diagram updates', 'billing appears, dashed and verified, with a one-click accept.',
         [['p', '$ unbent diagram --watch --out architecture.html'], ['o', '↻ billing · proposed by agent · verified']]]
+    ]
+  },
+  {
+    name: 'Agent plans', cmd: 'unbent plan propose',
+    steps: [
+      ['The agent asks first', 'Before it edits, the agent declares the components it will change and any new dependency it needs.',
+        [['d', 'claude › propose_plan'], ['', '  task          Route refund requests to the refunds agent'], ['', '  components    intent-router, agent-registry'], ['', '  dependencies  intent-router → policy-engine'], ['w', '⏸ plan-20261222-28f5e3 awaiting approval: code edits are refused until then']]],
+      ['You review it on the diagram', 'The scope is ringed, everything else dimmed, the new dependency drawn dashed. Approve or reject in place.',
+        [['p', '$ unbent plan approve plan-20261222-28f5e3'], ['o', '✓ approved · intent-router may now use policy-engine (contract updated, recorded as evidence)']]],
+      ['Out of scope is refused before it is written', 'Least privilege, enforced at write time by the PreToolUse hook.',
+        [['d', 'claude › Edit src/llm/client.py'], ['e', 'blocked › src/llm/client.py is outside the approved plan (intent-router, agent-registry)']]],
+      ['So is a violation', 'The hook checks the content the edit would produce, not the file after the fact.',
+        [['d', 'claude › Edit src/router/router.py'], ['e', 'blocked › this edit adds UNBENT-001: intent-router → llm-gateway is not allowed'], ['o', 'claude › Edit src/router/router.py  (rewritten through policy-engine) ✓']]]
+    ]
+  },
+  {
+    name: 'Parallel agents', cmd: 'unbent parallel',
+    steps: [
+      ['One agent per component', 'Each part runs as a governed task in its own git worktree, limited to its component.',
+        [['p', '$ unbent parallel refunds.yaml --engine claude'], ['d', 'base 4e1c09a2; 3 part(s), up to 3 at once'], ['d', '[intent-router] cycle 1/3: running claude (governed)…'], ['d', '[agent-registry] cycle 1/3: running claude (governed)…'], ['d', '[policy-engine] cycle 1/3: running claude (governed)…']]],
+      ['Followed live', 'The explorer shows one lane per agent: its cycle, files changed and pass or fail.',
+        [['o', '[agent-registry] passed: 1 file(s) changed'], ['w', '[policy-engine] cycle 1: not yet (1 violation)'], ['o', '[policy-engine] passed in 2 cycles'], ['o', '[intent-router] passed: 2 file(s) changed']]],
+      ['Merged, then checked together', 'Passing parts are merged and the merged tree is verified as a whole.',
+        [['o', '[agent-registry] merged'], ['o', '[policy-engine] merged'], ['o', '[intent-router] merged'], ['o', 'PASSED · 0 violations in the merged tree'], ['d', 'Recorded .unbent/runs/parallel-20261222T020000.json']]]
+    ]
+  },
+  {
+    name: 'Runtime check', cmd: 'unbent runtime record',
+    steps: [
+      ['Record what really runs', 'A zero-setup Python tracer, or your OpenTelemetry traces. No code changes.',
+        [['p', '$ unbent runtime record -- uv run pytest -q'], ['d', '42 passed in 3.1s'], ['', 'Recorded 1,204 calls between components']]],
+      ['Find what the imports hide', 'Calls the contracts do not allow, LLM calls where they are forbidden, latency over budget.',
+        [['e', 'src/router/router.py:9 ERROR UNBENT-050'], ['', '  intent-router called llm-gateway 2 time(s) at runtime; its contract does not allow it.'], ['o', 'p95 latency: intent-router 41 ms (budget 100 ms)']]],
+      ['Seen on the diagram', 'Undeclared calls are drawn in red; each component shows its p95 latency as a colour scale.',
+        [['p', '$ unbent verify intent-router --only runtime_conformance'], ['e', '✗ runtime_conformance (1 undeclared call)']]]
     ]
   },
   {
@@ -163,20 +199,27 @@ const W = 180, H = 62;
 
 const INSTALL = [
   ['Download the package', 'Use the button on this page. It holds the extension, the CLI and the MCP server.', null],
-  ['Install it in VS Code', 'Or use Extensions › … › Install from VSIX.', 'code --install-extension unbent-1.0.1.vsix'],
+  ['Install it in VS Code', 'Or use Extensions › … › Install from VSIX.', 'code --install-extension unbent-1.2.0.vsix'],
   ['Start the architecture', 'Design from scratch, draft from code, or map with an agent: all three are in the Unbent view.', null],
   ['Connect your agents', 'Run “Connect Coding Agents (MCP)”. Claude Code also gets the edit and Stop hooks.', null],
-  ['Explore and build', 'Run “Show Architecture”: drill into classes and functions, design, generate code, and watch your agents work.', null]
+  ['Explore and build', 'Run “Show Architecture”: switch between system, modules, classes and functions, design, generate code, and watch your agents work.', null],
+  ['Not sure what next?', 'One screen with where things stand and the commands to run next.', 'unbent status']
 ];
 
 const FEATURES = [
+  ['Least privilege for agents', 'Agents declare a plan; you approve it on the diagram. Writes outside it are refused before they land.', 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM9 12l2 2 4-4'],
+  ['Prevented, not reported', 'An edit that would add a forbidden dependency or LLM call is refused before it is written.', 'M12 8v5M12 16.5v.5M10.3 3.8 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z'],
+  ['Parallel agents', 'One agent per component, each in its own worktree, merged and checked together. Follow them live.', 'M4 6h16M4 12h16M4 18h16M8 4v4M14 10v4M10 16v4'],
+  ['Runtime conformance', 'Traces show the calls imports hide: undeclared calls, LLM calls, p95 latency over budget.', 'M3 12h4l3-8 4 16 3-8h4'],
+  ['Architecture explorer', 'System, modules, classes and functions, with links between them, docstrings, history and a minimap.', 'M3 12h4M17 12h4M12 3v4M12 17v4M8 8l8 8M16 8l-8 8'],
   ['Design to functions', 'Design modules, classes and method signatures, then generate the skeletons or have an agent build them.', 'M4 4h6v6H4zM14 4h6v6h-6zM9 14h6v6H9zM7 10v2h10v-2M12 12v2'],
-  ['Architecture explorer', 'Drill from the system to a method. See what is planned, built or built differently, live.', 'M3 12h4M17 12h4M12 3v4M12 17v4M8 8l8 8M16 8l-8 8'],
-  ['Contracts as code', 'Readable YAML next to your source, with a JSON schema and validation as you type.', 'M7 3h7l4 4v14H7zM14 3v4h4'],
-  ['Problems panel', 'Violations look like compiler errors, with quick fixes that suppress with a reason or change the contract.', 'M12 8v5M12 16.5v.5M10.3 3.8 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z'],
-  ['Context compiler', 'Agents get the contracts this task needs, not the whole repository’s rules.', 'M4 6h16M4 12h10M4 18h7'],
-  ['Drift detection', 'Unused permissions, unmapped folders and interfaces that no longer exist in code.', 'M3 12h4l3-8 4 16 3-8h4'],
-  ['Evidence ledger', 'Who changed what, what was verified and when, kept in your repository.', 'M6 3h12v18l-6-4-6 4z'],
+  ['Contract governance', 'Loosening a contract needs an approval from one of its owners, bound to its exact content.', 'M7 3h7l4 4v14H7zM14 3v4h4M10 13l2 2 3-3'],
+  ['Signed evidence ledger', 'Hash-chained and Ed25519-signed: who changed what, what was verified and when, tamper-evident.', 'M6 3h12v18l-6-4-6 4z'],
+  ['Compliance export', 'Ledger, plans and approvals mapped to SOC 2, ISO/IEC 42001 and EU AI Act controls, with gaps named.', 'M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4'],
+  ['Context compiler', 'Agents get the contracts and the part of the design this task needs, not the whole repository’s rules.', 'M4 6h16M4 12h10M4 18h7'],
+  ['Three agents', 'Claude Code, GitHub Copilot and Codex: the same MCP tools, the same edit hooks, the same evidence gate. Multi-file patches are checked file by file.', 'M4 7h16M4 12h16M4 17h16M8 4v6M16 14v6'],
+  ['Governance at no extra cost', 'Checks run locally for free. Prompts carry only what the task needs, fix rounds resume the agent’s session, and problems are caught at edit time.', 'M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6'],
+  ['Problems panel', 'Violations look like compiler errors, with quick fixes that suppress with a reason or change the contract.', 'M4 5h16v14H4zM8 9h8M8 13h5'],
   ['Benchmarks', 'Compare governed and ungoverned agent runs on hidden tests, cost and violations.', 'M4 20V10M10 20V4M16 20v-7M22 20H2']
 ];
 

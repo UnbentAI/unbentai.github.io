@@ -15,7 +15,8 @@ You need:
 - **Node.js 18 or later on your `PATH`.** The MCP server and the Claude Code hooks run with `node`. Check with `node --version`.
 - **A coding agent, for the agent features:**
   - **Claude Code:** the `claude` command, installed and signed in. Check with `claude --version`.
-  - **Codex:** the `codex` command, installed and signed in.
+  - **Codex:** the `codex` command, installed and signed in. If you only have the Codex VS Code extension, Unbent uses the `codex` it ships with.
+  - **GitHub Copilot CLI:** the `copilot` command (`npm install -g @github/copilot`), signed in.
 
   Validation, the Problems panel and the diagram work without an agent.
 - **Python, TypeScript or JavaScript code.** Those are the languages whose imports Unbent reads. Contracts for other languages load, but their imports aren't checked.
@@ -31,7 +32,7 @@ git switch -c adopt-unbent
 Install **Unbent** from the VS Code Marketplace (publisher *UnbentAI*). You can also download the `.vsix` from the website and run:
 
 ```bash
-code --install-extension unbent-1.0.1.vsix
+code --install-extension unbent-1.2.0.vsix
 ```
 
 Open your repository's folder in VS Code (**File › Open Folder…**). Unbent uses the first folder of a multi-root workspace, so open the repository itself, not a parent folder.
@@ -55,7 +56,7 @@ Run **Unbent: Map Architecture with an Agent…** (from the Unbent view or the C
 
 1. The architecture diagram opens, and a terminal panel shows the run.
 2. Unbent gives the agent an overview of the folders, a draft built from the real imports, and the contract format.
-3. The agent writes one contract per component into `architecture/`. With Claude Code, a hook blocks any edit that isn't a new contract, so **your code is not touched**. Codex has no hooks, so Unbent reports any code change Codex makes as a failure instead.
+3. The agent writes one contract per component into `architecture/`. With Claude Code, Copilot and Codex, a hook blocks any edit that isn't a new contract, so **your code is not touched**. A change made another way (a shell command) is still caught when Unbent checks the result, and reported as a failure.
 4. Unbent checks the result and sends problems back to the agent, up to 3 rounds:
    - every source folder is covered;
    - allowed dependencies match what the code really imports;
@@ -143,6 +144,7 @@ Run **Unbent: Connect Coding Agents (MCP)** and pick what to set up:
 | --- | --- |
 | **Claude Code** | Adds an `unbent` MCP server to `.mcp.json` in the repository. Claude Code asks you to approve it the first time it starts there. |
 | **Claude Code: check every edit, require evidence** | Adds two hooks to `.claude/settings.local.json`. One checks every edit; the other stops Claude from finishing without verified evidence. |
+| **GitHub Copilot CLI: check every edit, require evidence** | Writes `.github/hooks/unbent.json`: the same checks for Copilot CLI. Copilot reads the MCP server from the `.mcp.json` above, once you trust the folder. |
 | **Codex** | Copies a `[mcp_servers.unbent]` block to your clipboard. Paste it into `~/.codex/config.toml` and restart Codex. |
 
 Both files contain absolute paths to the extension on this machine:

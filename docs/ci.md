@@ -35,6 +35,29 @@ jobs:
 
 `unbent validate` exits 1 on any error. With `--strict` it also fails on warnings, such as UNBENT-032 drift. `--format json` gives machine-readable output.
 
+## Contract governance
+
+An agent that cannot satisfy a contract could loosen it, through a shell command the hooks do not see.
+Add this step so CI catches it:
+
+```yaml
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }          # the base branch must be available
+      - name: No contract loosened without an owner's approval
+        run: node tools/unbent.js contracts check --base origin/${{ github.base_ref }}
+```
+
+It classifies every contract change since the base as loosening, tightening or neutral, and fails on a
+loosening that no owner approved. An owner approves the contract as it now is:
+
+```bash
+unbent contracts approve payments --by alice --note "LLM summaries, reviewed in ARCH-31"
+git add .unbent-approvals.jsonl
+```
+
+The approval is bound to the contract's exact content: change it again and it needs a new approval.
+`--require-signed` accepts only approvals signed by a key in `.unbent/trusted-keys/` (see `unbent keygen`).
+
 ## Run component checks in CI
 
 To also run a component's checks:

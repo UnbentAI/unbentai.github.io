@@ -15,6 +15,12 @@
 | UNBENT-033 | info | A module, class, function or method in the designed `structure` is not built yet | `unbent scaffold <id> --write`, build it with an agent, or remove it from the design |
 | UNBENT-034 | warning | Design drift: code is built with another signature (parameters, types, return type, base class) than its design | Change the code, or update the design |
 | UNBENT-040 | info | A component was proposed by an agent and is awaiting review | Check its dependencies and constraints, then accept it |
+| UNBENT-050 | error | Runtime: a component called another component its contract does not allow (seen in a recorded trace) | Remove the call (often dependency injection, a registry or a dynamic import), or allow the dependency |
+| UNBENT-051 | error | Runtime: a component whose contract forbids LLM calls reached an LLM API (by host or `gen_ai.*` span attributes) | Route the call through the component that may call LLMs |
+| UNBENT-052 | warning | Runtime: p95 latency of calls into a component is above its `constraints.p95_latency_ms` | Make it faster, or raise the budget (an owner must approve that) |
+
+UNBENT-050 to 052 come from runtime traces in `.unbent/runtime/` (`unbent runtime record -- <command>`, or
+`unbent runtime import <otlp.json>`). Without traces they never fire.
 
 Codes are stable; CI configuration and suppressions refer to them.
 

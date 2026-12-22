@@ -124,6 +124,7 @@ and are told to build planned parts with the exact names and signatures.
 | `contract_validation` | No Unbent errors of any kind for the component |
 | `drift_check` | No UNBENT-030, 031, 032 or 034 warnings for the component |
 | `design_implemented` | Everything in the designed `structure` exists in code with its designed signature: no UNBENT-033 or 034 |
+| `runtime_conformance` | Recorded runtime traces show no UNBENT-050, 051 or 052 for the component |
 
 Any other name needs a `run` command. A name with no command is reported as `skipped`, and the
 verification result is then `incomplete`, never `passed`.
@@ -131,6 +132,27 @@ verification result is then `incomplete`, never `passed`.
 Commands run through the shell from the workspace root, with `UNBENT_COMPONENT` and `UNBENT_ROOT`
 set. Default timeout: 300 s. They come from the repository, so they have the same trust level as
 `package.json` scripts or a Makefile.
+
+## Owners
+
+```yaml
+component:
+  id: payments
+  owners: [alice, bob]
+```
+
+`owners` names the people who may approve **loosening** the contract: a new allowed dependency, an LLM
+permission, a dropped or changed verification check, a bigger latency budget, a moved implementation
+path, or removing the component. `unbent contracts check` fails on any loosening since the base branch
+that no owner approved (see [CI](ci.md#contract-governance)). Without `owners`, anyone may approve.
+Tightening never needs approval.
+
+## Docstrings
+
+Unbent reads each class, function and method's documentation: the Python docstring, or the JSDoc
+comment above a TypeScript or JavaScript declaration, and a module's own docstring. The explorer shows it
+in the inspector and on hover; `unbent structure --adopt` copies its first paragraph into the design's
+`description`.
 
 ## How imports are resolved
 

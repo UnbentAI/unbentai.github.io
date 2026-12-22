@@ -34,18 +34,19 @@ alias unbent='node "$(ls -d ~/.vscode/extensions/unbentai.unbent-* | sort -V | t
 | `unbent validate [dir] [--format text\|json] [--strict]` | Check contracts and code. Exits 1 on errors, and with `--strict` also on warnings. |
 | `unbent context <component> [dir] [--task "<text>"]` | Print the compiled task context for a component. |
 | `unbent verify <component> [dir] [--only a,b] [--format text\|json]` | Run the component's checks and record the result as evidence. |
-| `unbent task <component> "<description>" [dir] --engine claude\|codex\|cmd:<command>` | Run a governed task. Options: `--cycles 3`, `--timeout 1200` (seconds), `--model m`, `--allow-tools Bash`, `--ungoverned`. |
-| `unbent architect [dir] --engine claude\|codex\|cmd:<command>` | Have an agent map the repository into proposed contracts. Options: `--cycles 3`, `--timeout 1800`, `--model m`, `--verify` (also run the test commands it wrote). |
+| `unbent task <component> "<description>" [dir] --engine claude\|codex\|copilot\|cmd:<command>` | Run a governed task. Options: `--cycles 3`, `--timeout 1200` (seconds), `--model m`, `--allow-tools Bash`, `--ungoverned`. |
+| `unbent architect [dir] --engine claude\|codex\|copilot\|cmd:<command>` | Have an agent map the repository into proposed contracts. Options: `--cycles 3`, `--timeout 1800`, `--model m`, `--verify` (also run the test commands it wrote). |
 | `unbent propose <folder> [dir] [--id x] [--type t] [--description "..."]` | Add code no component covers to the architecture, as a proposed component. |
 | `unbent accept <component...>\|--all [dir]` | Accept proposed components. |
-| `unbent structure <component> [dir] [--format text\|json] [--adopt [--only keys]]` | Show the designed and built structure of a component. `--adopt` copies code that is not in the design into the contract. |
+| `unbent structure <component> [dir] [--format text\|json] [--adopt [--only keys]]` | Show the designed and built structure of a component. `--adopt` copies code that is not in the design into the contract. A designed element built with another signature takes the code's signature only when you name it: `--adopt --only <key>`. |
 | `unbent scaffold <component> [dir] [--only keys] [--write]` | Generate code skeletons for the planned parts of the design. Dry run unless `--write`. Never changes existing code. |
 | `unbent diagram [dir] [--format html\|mermaid] [--out file] [--watch]` | Draw the architecture. `--watch` redraws on every change. An HTML page reloads itself in the browser. |
 | `unbent import [dir] [--write]` | Propose contracts for uncovered folders. Dry run unless `--write`. |
-| `unbent submit <component> [dir] --summary "<text>" --files a,b [--tests "..."] [--task t]` | Record an agent's evidence. Refused unless Unbent's verification passed after the last change. |
+| `unbent submit <component> [dir] --summary "<text>" --files a,b [--tests "..."] [--task t]` | Record an agent's evidence. Runs Unbent's verification first if nothing has verified the last change; refused unless it passed. |
 | `unbent evidence [component] [dir] [--limit 20]` | Show recent evidence records. |
 | `unbent mcp [dir]` | Run the MCP server over stdio. |
 | `unbent hook claude-pre-edit\|claude-post-edit\|claude-stop` | The Claude Code hook handlers. They read the hook's JSON on stdin. |
+| `unbent hook copilot-pre-edit\|copilot-post-edit\|copilot-stop` | The GitHub Copilot CLI hook handlers. They also read apply_patch patches that change several files. |
 
 `[dir]` defaults to the current folder.
 
@@ -64,7 +65,7 @@ The MCP server gives agents these tools. The [agents guide](agents.md) explains 
 | `get_policy` | Constraints and rationale, and which are enforced or only declared |
 | `calculate_impact` | The components that depend on the changed ones, directly or indirectly |
 | `run_verification` | Run a contract's checks; recorded as evidence from Unbent |
-| `submit_evidence` | Record the agent's claim. Refused without a fresh, passing verification |
+| `submit_evidence` | Record the agent's claim. Runs the verification first when none is fresh; refused unless it passes |
 | `propose_component` | Add uncovered code to the architecture as a proposed component |
 | `get_evidence` | Read the evidence ledger |
 
@@ -78,6 +79,7 @@ The MCP server gives agents these tools. The [agents guide](agents.md) explains 
 | `.unbent/sessions/` | Claude Code hooks | Files each session changed | No |
 | `.mcp.json` | Connect Coding Agents | The `unbent` MCP server for Claude Code, with paths on this machine | Usually no |
 | `.claude/settings.local.json` | Connect Coding Agents | The Claude Code hooks, with paths on this machine | No (per-machine by design) |
+| `.github/hooks/unbent.json` | Connect Coding Agents | The GitHub Copilot CLI hooks, with paths on this machine | Usually not: it holds paths for this machine |
 | `~/.codex/config.toml` | You (pasted) | The `unbent` MCP server for Codex | Not in the repository |
 | `.unbentignore` | You | Folders that aren't part of the architecture | Yes |
 
@@ -89,6 +91,7 @@ Contracts can live anywhere in the workspace; `architecture/` is the convention.
 | --- | --- | --- |
 | `UNBENT_CLAUDE_BIN` | Governed tasks, architect | Path to the `claude` command, if it isn't on `PATH` |
 | `UNBENT_CODEX_BIN` | Governed tasks, architect | Path to the `codex` command, if it isn't on `PATH` |
+| `UNBENT_COPILOT_BIN` | Governed tasks, architect | Path to the `copilot` command, if it isn't on `PATH` |
 | `UNBENT_ALLOW_CONTRACT_EDITS` | Claude Code pre-edit hook | Set to `1` to let an agent edit existing contracts. They are read-only for agents by default. |
 | `UNBENT_COMPONENT`, `UNBENT_ROOT` | Verification commands | Set for each `run:` command: the component id and the workspace root |
 | `UNBENT_PROMPT`, `UNBENT_GOVERNED` | `--engine cmd:<command>` | The prompt, and `1` or `0` for governed, for a custom agent command |
