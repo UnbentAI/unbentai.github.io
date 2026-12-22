@@ -417,7 +417,7 @@ const navLinks = $$('.links a');
 const spy = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
 }), { rootMargin: '-45% 0px -50% 0px' });
-['loop', 'workflows', 'live', 'gate'].forEach(id => spy.observe($('#' + id)));
+['loop', 'workflows', 'videos', 'live', 'gate'].forEach(id => spy.observe($('#' + id)));
 
 /* ---------- scroll + pointer parallax ---------- */
 const nav = $('#nav'), bar = $('#progress'), stage = $('#stage');
@@ -461,3 +461,32 @@ fetch(dl.getAttribute('href'), { method: 'HEAD' }).then(r => { if (!r.ok) throw 
   dl.insertAdjacentHTML('afterend', '<p class="note" style="flex-basis:100%;margin:0">The package isn’t published on this server yet. Run <code>npm run site</code> to add it.</p>');
 });
 }
+
+// Workflow videos: real Claude Code + Unbent runs.
+(() => {
+  const VIDEOS = [
+    { title: 'From architecture to code', text: 'Four contracts for a new reading-list app, then one prompt. Claude Code builds every component as designed while Unbent checks each edit, and the app runs at the end.',
+      facts: ['Design drift caught by a hook and fixed (UNBENT-034)', '25/25 tests pass, 0 violations', 'Verified evidence for all 4 components', '2m 40s of agent time, $0.48'] },
+    { title: 'Add a component to an existing codebase', text: 'A help-desk service with no contracts. Claude Code maps it, a new notifications component is designed and built as a governed task, and wiring it in needs an owner to approve the loosened contract.',
+      facts: ['Mapped into contracts in 66 s', 'Rule-breaking edit refused before it was written', 'Loosening flagged until an owner approved it', '2 governed tasks, each passed in 1 cycle'] },
+    { title: 'A full-stack feature', text: 'Reading status and star ratings for the app from video 1: designed in the contracts, built across backend and frontend inside an approved plan, then shown running.',
+      facts: ['13 files across 4 components, all inside the plan', 'New API: PATCH /api/books/:id and ?status= filter', '44/44 tests pass, every component verified', '4m 34s of agent time, $0.90'] },
+  ];
+  const player = document.getElementById('vidPlayer');
+  if (!player) return;
+  const tabs = [...document.querySelectorAll('#vidTabs .tab')];
+  const show = (i, play) => {
+    const v = VIDEOS[i];
+    tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
+    if (!player.src.endsWith(`workflow-${i + 1}.mp4`)) {
+      player.poster = `videos/workflow-${i + 1}.jpg`;
+      player.src = `videos/workflow-${i + 1}.mp4`;
+    }
+    document.getElementById('vidTitle').textContent = v.title;
+    document.getElementById('vidText').textContent = v.text;
+    document.getElementById('vidFacts').replaceChildren(...v.facts.map((f) => Object.assign(document.createElement('li'), { textContent: f })));
+    if (play) player.play().catch(() => {});
+  };
+  tabs.forEach((t, i) => t.addEventListener('click', () => show(i, true)));
+  show(0, false);
+})();

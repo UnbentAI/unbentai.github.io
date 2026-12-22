@@ -23,6 +23,7 @@
   <nav class="links" aria-label="Sections">
     <a href="#loop">How it works</a>
     <a href="#workflows">Workflows</a>
+    <a href="#videos">Videos</a>
     <a href="#live">Live architecture</a>
     <a href="#gate">Evidence gate</a>
     <a href="#cost">Benchmarks</a>
@@ -173,7 +174,29 @@
       <pre id="termBody"></pre>
     </div>
   </div>
-  <p class="note">The terminal sessions are illustrations based on the example project in the repository.</p>
+  <p class="note">The terminal sessions are illustrations based on the example project in the repository. For real recorded runs, see the <a href="#videos">videos</a> below.</p>
+</section>
+
+<!-- VIDEOS -->
+<section class="videos band" id="videos">
+  <div class="head">
+    <p class="eyebrow">See it work</p>
+    <h2>Three real runs, start to finish.</h2>
+    <p class="sub">Claude Code with Unbent's hooks and MCP server, recorded as it ran and sped up. Every command, edit and check in them really happened.</p>
+  </div>
+  <div class="tabs" role="tablist" id="vidTabs">
+    <button class="tab" role="tab" aria-selected="true" data-vid="0" type="button">1 · From architecture to code</button>
+    <button class="tab" role="tab" aria-selected="false" data-vid="1" type="button">2 · Add a component to an existing codebase</button>
+    <button class="tab" role="tab" aria-selected="false" data-vid="2" type="button">3 · A full-stack feature</button>
+  </div>
+  <div class="vid">
+    <video id="vidPlayer" controls preload="metadata" playsinline poster="videos/workflow-1.jpg" src="videos/workflow-1.mp4"></video>
+    <div class="vid-info">
+      <h3 id="vidTitle"></h3>
+      <p id="vidText"></p>
+      <ul class="vid-facts" id="vidFacts"></ul>
+    </div>
+  </div>
 </section>
 
 <!-- LIVE ARCHITECTURE -->
