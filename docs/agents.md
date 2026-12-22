@@ -37,16 +37,24 @@ violation go away.
 
 ## 2. Hooks: Claude Code is checked after each edit and cannot finish unverified
 
-Pick **Claude Code: check every edit, require evidence** in the same command. It adds two hooks to
+Pick **Claude Code: check every edit, require evidence** in the same command. It adds three hooks to
 `.claude/settings.local.json`:
 
+- `SessionStart`: records the working tree as the session starts (in git: HEAD and the files that
+  already differed from it). At the end, every file that changed since then counts as the session's,
+  including files written by shell commands, code generators or `git checkout`, which no edit hook sees.
+  Your own uncommitted changes from before the session are not counted.
 - `PostToolUse`: after every Edit or Write, the hook validates the file. If the edit introduced a
   violation, Claude gets the message back straight away (exit code 2) and fixes it in the same session.
   It also records which files the session changed, in `.unbent/sessions/`.
 - `Stop`: when Claude tries to finish, the hook runs the evidence gate (below) for every component the
   session changed. If evidence is missing, stale or incomplete, Claude is sent back with the exact steps.
   After 3 refusals it is let go, so a check it cannot fix never traps it, and you get a message
-  that the session ended without verified evidence.
+  that the session ended without verified evidence. That end is also written to the evidence ledger
+  (`session-unverified`); it shows in the activity panel and as a gap in `unbent compliance`.
+
+The hooks guard the session. What reaches your main branch is checked again in CI with `unbent gate`
+(see [CI](ci.md)), which re-verifies the final code and trusts nothing a session recorded.
 
 Instructions in a prompt are advice that an agent can skip. These hooks are enforcement. In a live
 test with no Unbent instructions at all, Claude said "Done", the Stop hook refused, and Claude ran
@@ -94,6 +102,11 @@ What happens:
 5. The run is written to `.unbent/runs/<task>.json` and appended to the evidence ledger.
 
 Use `--allow-tools Bash` if the agent should be able to run commands (e.g. tests) under Claude Code.
+
+`--max-cost <usd>` and `--max-tokens <n>` set a budget: once the engine has reported that much use, no
+further correction cycle starts, and the report says why it stopped (`budgetExceeded`). With
+`unbent parallel` the budget applies to each part. Engines that report no cost or tokens are only
+limited by `--cycles`.
 Use `--model` to pick a model.
 
 ## 4. Let an agent map the architecture
@@ -241,8 +254,11 @@ parts:
 `unbent parallel parts.yaml --engine claude` (or **Unbent: Run Agents in Parallel…**) starts one governed
 agent per part, at the same time, each in its own git worktree of the current working tree and limited to
 its component by an approved plan. Parts must name different components whose paths do not overlap, so
-their patches cannot conflict. Parts that pass are merged into your working tree; then Unbent checks the
-merged result as a whole (architecture errors, and each changed component's verification). Nothing is
+their patches cannot conflict. Parts that pass are combined in a separate integration worktree, and
+Unbent checks the combination there (architecture errors, and the full verification of each changed
+component). Only if all of it passes is the combined change applied to your working tree, after
+`git apply --check`. If anything fails, or a verification is only incomplete, your working tree is left
+exactly as it was and the combined patch is saved in `.unbent/runs/parallel-<id>.patch`. Nothing is
 committed. `--concurrency n` limits how many run at once; `--keep` keeps the worktrees.
 
 **Unbent: Show Architecture** follows the run live: one lane per agent with its state, correction cycle,
@@ -263,6 +279,11 @@ From then on, analysis reports UNBENT-050 to 052 (see [rules](rules.md)), agents
 `get_runtime_behaviour`, the explorer draws undeclared runtime calls, and the `runtime_conformance`
 check can gate verification. `unbent runtime check` prints the summary.
 
+Each recording or import is stamped with the code it observed (every component's source digest).
+`runtime_conformance` only uses traces of the component's current code: change the code and the check is
+`insufficient` until you record again. An import vouches that its traces come from the code as it is
+now. A p95 budget is judged only with at least `p95_min_samples` timed calls (default 20).
+
 ## Evidence
 
 `.unbent/evidence/<component>.jsonl` is an append-only log. Each record has a timestamp, the git commit, the
@@ -279,9 +300,14 @@ claim stores the id of that verification run, so every claim in the ledger point
 
 Work on a component counts as done only when, for each component whose files changed:
 
-1. a Unbent verification run started after the last change, and passed;
-2. an agent claim was recorded after the last change (and so is bound to a passing run);
+1. Unbent ran the component's **full** verification (every check its contract requires) on exactly the
+   current code and contract, and it passed. Each run records a digest of the component's files and the
+   contract's hash; any change, by an edit tool, a shell command or a person, makes it stale;
+2. an agent claim is bound to that verification run;
 3. the claim's `files_changed` lists every file that actually changed.
+
+A run with `--only` (or the MCP tool's `checks`) is a partial diagnostic. It is recorded, but never
+counts as evidence, and a run that executes no check is `incomplete`, never `passed`.
 
 The Claude Code Stop hook and the governed task runner both enforce this. Agents without MCP tools can
 satisfy it from a shell: `unbent verify <component>`, then
@@ -296,6 +322,14 @@ Each record carries `prev`, the hash of the record before it in the same file, a
 of its own content. Editing, deleting, inserting or reordering a line breaks the chain, and
 `unbent evidence verify` (**Unbent: Verify Evidence Ledger**) says where. Records from before 1.1 are
 accepted at the start of a file.
+
+A chain cannot show a cut: removing the last records of a file, or the whole file, leaves a valid chain.
+`unbent evidence checkpoint` records every ledger file's record count and last hash in
+`.unbent-checkpoints.jsonl`, signed when you have a key. Commit it. From then on `evidence verify` (and
+`unbent gate`) also reports records removed or rewritten since the checkpoint, and deleted ledger files.
+To protect the checkpoint itself, add `--anchor <folder>` or set `UNBENT_CHECKPOINT_ANCHOR` to a folder
+outside the repository (a separate disk, a synced folder, a CI artifact store): a copy goes there, and
+verification reads it too. Checkpoint at the end of each session or CI run.
 
 `unbent keygen` creates an Ed25519 key outside the repository (`~/.config/unbent/signing-key.pem`, or
 `$UNBENT_SIGNING_KEY`) and puts its public half in `.unbent/trusted-keys/`. From then on records and

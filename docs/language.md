@@ -18,7 +18,8 @@ component:
   constraints:
     llm_calls: forbidden         # forbidden | allowed. forbidden makes LLM SDK imports UNBENT-002
     dynamic_tool_discovery: forbidden   # declarative: shown to agents, not checked in code
-    p95_latency_ms: 100                 # declarative: enforce with a verification command
+    p95_latency_ms: 100                 # checked against runtime traces (runtime_conformance)
+    p95_min_samples: 20                 # optional. calls needed before the p95 is judged
     rationale: Intent routing must be deterministic.   # printed with every violation
 
   interfaces:
@@ -42,6 +43,29 @@ component:
   status: proposed               # optional. written by an agent, awaiting review (UNBENT-040)
   proposed_by: claude            # optional. who proposed it
 ```
+
+### How verification commands run
+
+A command check runs in its own process group. When it times out, Unbent stops the command and
+everything it started (SIGTERM, then SIGKILL two seconds later; `taskkill /T` on Windows), so a
+background server or a stuck test runner cannot keep the check running.
+
+Commands get a **reduced environment**: `PATH`, `HOME`, locale, temp-folder and toolchain variables
+(`NODE_*`, `PYTHON*`, `JAVA_HOME`, `GOPATH`, `CARGO_HOME`, `VIRTUAL_ENV` and similar). Anything that looks
+like a secret (`*_TOKEN`, `*_KEY`, `*_SECRET`, `*PASSWORD*`, cloud credentials) is not passed. A check
+that needs a variable names it:
+
+```yaml
+    - name: integration
+      run: npm run test:integration
+      timeout_s: 300
+      env: [DATABASE_URL]        # passed through from the environment, by name
+      max_output_kb: 512         # keep the last 512 KB of output (default 1024)
+      max_memory_mb: 2048        # Linux only: ulimit -v for the command
+```
+
+`UNBENT_PASS_ENV=NAME1,NAME2` passes more names for every check, and `UNBENT_VERIFY_ENV=inherit`
+turns the reduction off (for example in a CI job whose environment holds nothing secret).
 
 `status: proposed` marks a contract that an agent wrote (`unbent architect`, `propose_component`).
 It is enforced like any other contract from the moment it exists, and drawn dashed in the diagram
@@ -124,10 +148,11 @@ and are told to build planned parts with the exact names and signatures.
 | `contract_validation` | No Unbent errors of any kind for the component |
 | `drift_check` | No UNBENT-030, 031, 032 or 034 warnings for the component |
 | `design_implemented` | Everything in the designed `structure` exists in code with its designed signature: no UNBENT-033 or 034 |
-| `runtime_conformance` | Recorded runtime traces show no UNBENT-050, 051 or 052 for the component |
+| `runtime_conformance` | Runtime traces of the component's **current** code observe it and show no UNBENT-050, 051 or 052. No traces, traces of older code, traces that never touch the component, or fewer timed calls than `p95_min_samples` (default 20) make it `insufficient`, never `passed` |
 
 Any other name needs a `run` command. A name with no command is reported as `skipped`, and the
-verification result is then `incomplete`, never `passed`.
+verification result is then `incomplete`, never `passed`. The same goes for a check that ran but had
+too little to go on (`insufficient`).
 
 Commands run through the shell from the workspace root, with `UNBENT_COMPONENT` and `UNBENT_ROOT`
 set. Default timeout: 300 s. They come from the repository, so they have the same trust level as

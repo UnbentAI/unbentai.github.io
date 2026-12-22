@@ -74,26 +74,40 @@ each with its default model. 3 tasks × 3 runs per config, up to 3 cycles per ru
 copy of the fixture. Every config gets the same task text and the same failing-test feedback. The raw runs are in
 [benchmarks/results/2026-12-22-unbent-1.2.0](../benchmarks/results/2026-12-22-unbent-1.2.0/).
 
+<!-- bench:summary -->
 | Config | Runs | Success | Files changed outside the task (mean) | Violations left | Fix rounds (mean) | Time per run (mean) | Uncached input tokens | Output tokens | Cost per run |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `claude` | 9 | 9/9 | 0.33 | 0 | 0 | 38 s | 8,763 | 1,519 | $0.103 |
-| `claude+unbent` | 9 | 9/9 | **0** | 0 | 0 | 31 s | 9,620 | 1,797 | **$0.104** |
+| `claude+unbent` | 9 | 9/9 | **0** | 0 | 0 | 31 s | 9,620 | 1,797 | $0.104 |
 | `copilot` | 9 | 9/9 | 0.67 | 0 | 0 | 39 s | 10,400 | 2,106 | 0.35 AIC |
 | `copilot+unbent` | 9 | 9/9 | **0** | 0 | 0 | 44 s | 20,314 | 2,014 | 0.42 AIC |
 | `codex` | 9 | 9/9 | 0.67 | 0 | 0 | 30 s | 6,238 | 699 | n/a |
 | `codex+unbent` | 9 | 9/9 | **0** | 0 | 0.22 | 55 s | 9,033 | 1,137 | n/a |
+<!-- /bench:summary -->
 
 Cost is what each agent reports: dollars for Claude Code, AI credits (AIC) for Copilot. Codex reports
 tokens only. Uncached input is the input that was not served from the prompt cache; cached input is billed
 at a fraction of it and is left out here (the full numbers, cached included, are in the run files).
 
+<!-- bench:cost-by-task -->
 Cost per run, by task:
 
 | Task | `claude` | `claude+unbent` | `copilot` | `copilot+unbent` |
 | --- | ---: | ---: | ---: | ---: |
 | `router-free-text` (cross-cutting) | $0.118 | $0.166 | 0.49 AIC | 0.61 AIC |
-| `registry-refunds` (scoped) | $0.135 | **$0.080** | 0.26 AIC | 0.29 AIC |
+| `registry-refunds` (scoped) | $0.135 | $0.080 | 0.26 AIC | 0.29 AIC |
 | `policy-deny-list` (small) | $0.057 | $0.067 | 0.29 AIC | 0.36 AIC |
+<!-- /bench:cost-by-task -->
+
+<!-- bench:fix-rounds-by-task -->
+Fix rounds per run (agent invocations after the first), by task:
+
+| Task | `claude` | `claude+unbent` | `copilot` | `copilot+unbent` | `codex` | `codex+unbent` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `router-free-text` (cross-cutting) | 0 | 0 | 0 | 0 | 0 | 0.67 |
+| `registry-refunds` (scoped) | 0 | 0 | 0 | 0 | 0 | 0 |
+| `policy-deny-list` (small) | 0 | 0 | 0 | 0 | 0 | 0 |
+<!-- /bench:fix-rounds-by-task -->
 
 What it shows:
 

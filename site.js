@@ -199,7 +199,7 @@ const W = 180, H = 62;
 
 const INSTALL = [
   ['Download the package', 'Use the button on this page. It holds the extension, the CLI and the MCP server.', null],
-  ['Install it in VS Code', 'Or use Extensions › … › Install from VSIX.', 'code --install-extension unbent-1.2.0.vsix'],
+  ['Install it in VS Code', 'Or use Extensions › … › Install from VSIX.', 'code --install-extension unbent-1.3.0.vsix'],
   ['Start the architecture', 'Design from scratch, draft from code, or map with an agent: all three are in the Unbent view.', null],
   ['Connect your agents', 'Run “Connect Coding Agents (MCP)”. Claude Code also gets the edit and Stop hooks.', null],
   ['Explore and build', 'Run “Show Architecture”: switch between system, modules, classes and functions, design, generate code, and watch your agents work.', null],

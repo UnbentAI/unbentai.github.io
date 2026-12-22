@@ -34,7 +34,7 @@ alias unbent='node "$(ls -d ~/.vscode/extensions/unbentai.unbent-* | sort -V | t
 | `unbent validate [dir] [--format text\|json] [--strict]` | Check contracts and code. Exits 1 on errors, and with `--strict` also on warnings. |
 | `unbent context <component> [dir] [--task "<text>"]` | Print the compiled task context for a component. |
 | `unbent verify <component> [dir] [--only a,b] [--format text\|json]` | Run the component's checks and record the result as evidence. |
-| `unbent task <component> "<description>" [dir] --engine claude\|codex\|copilot\|cmd:<command>` | Run a governed task. Options: `--cycles 3`, `--timeout 1200` (seconds), `--model m`, `--allow-tools Bash`, `--ungoverned`. |
+| `unbent task <component> "<description>" [dir] --engine claude\|codex\|copilot\|cmd:<command>` | Run a governed task. Options: `--cycles 3`, `--timeout 1200` (seconds), `--model m`, `--allow-tools Bash`, `--ungoverned`, `--require-design`, `--max-cost <usd>`, `--max-tokens <n>`. |
 | `unbent architect [dir] --engine claude\|codex\|copilot\|cmd:<command>` | Have an agent map the repository into proposed contracts. Options: `--cycles 3`, `--timeout 1800`, `--model m`, `--verify` (also run the test commands it wrote). |
 | `unbent propose <folder> [dir] [--id x] [--type t] [--description "..."]` | Add code no component covers to the architecture, as a proposed component. |
 | `unbent accept <component...>\|--all [dir]` | Accept proposed components. |
@@ -44,8 +44,11 @@ alias unbent='node "$(ls -d ~/.vscode/extensions/unbentai.unbent-* | sort -V | t
 | `unbent import [dir] [--write]` | Propose contracts for uncovered folders. Dry run unless `--write`. |
 | `unbent submit <component> [dir] --summary "<text>" --files a,b [--tests "..."] [--task t]` | Record an agent's evidence. Runs Unbent's verification first if nothing has verified the last change; refused unless it passed. |
 | `unbent evidence [component] [dir] [--limit 20]` | Show recent evidence records. |
+| `unbent evidence verify [dir] [--require-signed] [--anchor <folder>]` | Check the ledger's hash chain, signatures, and that nothing checkpointed was removed or rewritten. |
+| `unbent evidence checkpoint [dir] [--anchor <folder>]` | Record each ledger file's record count and last hash in `.unbent-checkpoints.jsonl` (commit it), signed if you have a key; `--anchor` also writes a copy outside the repository. |
+| `unbent gate [dir] --base <ref> [--require-signed] [--json]` | The final check for a branch or release: full verification of every component changed since `<ref>`, run now, plus `contracts check` and the ledger chain. Trusts no earlier record. See [CI](ci.md). |
 | `unbent mcp [dir]` | Run the MCP server over stdio. |
-| `unbent hook claude-pre-edit\|claude-post-edit\|claude-stop` | The Claude Code hook handlers. They read the hook's JSON on stdin. |
+| `unbent hook session-start\|claude-pre-edit\|claude-post-edit\|claude-stop` | The Claude Code hook handlers. They read the hook's JSON on stdin. |
 | `unbent hook copilot-pre-edit\|copilot-post-edit\|copilot-stop` | The GitHub Copilot CLI hook handlers. They also read apply_patch patches that change several files. |
 
 `[dir]` defaults to the current folder.

@@ -56,7 +56,46 @@ git add .unbent-approvals.jsonl
 ```
 
 The approval is bound to the contract's exact content: change it again and it needs a new approval.
-`--require-signed` accepts only approvals signed by a key in `.unbent/trusted-keys/` (see `unbent keygen`).
+
+**Who may approve comes from the baseline**, not from the change. The owners are read from the contract
+as it was at `--base`, so a change that rewrites `owners:` cannot appoint its own approver. A new
+component uses the owners it is created with.
+
+**Signed approvals are bound to people.** Each owner creates a key and registers it under their name:
+
+```bash
+unbent keygen --as alice          # private key in ~/.config/unbent, public key + owner in .unbent/trusted-keys/
+git add .unbent/trusted-keys && git commit -m "Trust alice's key"
+```
+
+Keys and owners also count from the baseline: a key added in the same change is not trusted yet. A
+signature must verify, and the key must belong to the approver named in the approval. With
+`--require-signed`, unsigned approvals and approvers with no registered key do not count.
+
+## The release gate
+
+Hooks guard an agent's session; the gate checks the result. `unbent gate` is the one command a
+pull request or release needs:
+
+```yaml
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Unbent gate
+        run: node tools/unbent.js gate . --base origin/${{ github.base_ref }}
+```
+
+From git it works out every file that changed since the merge base with `--base` (commits, staged and
+unstaged changes, new files), and then:
+
+1. runs the **full** verification of every component those files belong to, itself, now (no earlier
+   verification or claim counts);
+2. fails on component code that belongs to no component;
+3. runs `contracts check` against the base (owners and trusted keys as of the base);
+4. checks the evidence ledger's chain (with `--require-signed`, every record must be signed by a
+   trusted key).
+
+It exits 1 on any problem and lists them; `--json` prints the full report. It also records
+its result in the ledger.
 
 ## Run component checks in CI
 

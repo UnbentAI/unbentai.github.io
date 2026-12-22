@@ -30,15 +30,15 @@
 </header>
 
 <div class="docs-hero band">
-  <p class="eyebrow">Documentation · Unbent 1.2.0</p>
+  <p class="eyebrow">Documentation · Unbent 1.3.0</p>
   <h1>Everything you need to put agents under contract.</h1>
   <p class="sub">Start with <a href="#getting-started">Getting started</a> to bring an existing codebase under Unbent in about 30 minutes, then use the rest as reference.</p>
   <div class="quick">
     <a class="qcard" href="#getting-started"><i>01</i><b>Getting started</b><span>12 sections</span></a>
     <a class="qcard" href="#language"><i>02</i><b>Component language</b><span>7 sections</span></a>
-    <a class="qcard" href="#rules"><i>03</i><b>Rules</b><span>2 sections</span></a>
+    <a class="qcard" href="#rules"><i>03</i><b>Rules</b><span>3 sections</span></a>
     <a class="qcard" href="#agents"><i>04</i><b>Working with agents</b><span>11 sections</span></a>
-    <a class="qcard" href="#ci"><i>05</i><b>CI gate</b><span>4 sections</span></a>
+    <a class="qcard" href="#ci"><i>05</i><b>CI gate</b><span>5 sections</span></a>
     <a class="qcard" href="#reference"><i>06</i><b>Reference</b><span>7 sections</span></a>
   </div>
 </div>
@@ -50,9 +50,9 @@
     <ul class="toc" id="toc">
 <li class="grp" data-doc="getting-started"><a class="doc-link" href="#getting-started"><i>01</i>Getting started</a><ul><li><a href="#getting-started-before-you-start">Before you start</a></li><li><a href="#getting-started-step-1-install-the-extension">Step 1. Install the extension</a></li><li><a href="#getting-started-step-2-map-the-codebase-into-contracts">Step 2. Map the codebase into contracts</a></li><li><a href="#getting-started-step-3-review-the-contracts">Step 3. Review the contracts</a></li><li><a href="#getting-started-step-4-deal-with-existing-violations">Step 4. Deal with existing violations</a></li><li><a href="#getting-started-step-5-connect-your-coding-agents">Step 5. Connect your coding agents</a></li><li><a href="#getting-started-step-6-work-as-usual">Step 6. Work as usual</a></li><li><a href="#getting-started-step-7-watch-the-architecture-live">Step 7. Watch the architecture live</a></li><li><a href="#getting-started-step-8-optional-let-unbent-run-the-agent">Step 8. Optional: let Unbent run the agent</a></li><li><a href="#getting-started-step-9-check-the-evidence">Step 9. Check the evidence</a></li><li><a href="#getting-started-step-10-make-it-stick-in-ci">Step 10. Make it stick in CI</a></li><li><a href="#getting-started-a-checklist-for-the-first-day">A checklist for the first day</a></li></ul></li>
 <li class="grp" data-doc="language"><a class="doc-link" href="#language"><i>02</i>Component language</a><ul><li><a href="#language-designing-the-structure">Designing the structure</a></li><li><a href="#language-what-is-enforced">What is enforced</a></li><li><a href="#language-built-in-verification-checks">Built-in verification checks</a></li><li><a href="#language-owners">Owners</a></li><li><a href="#language-docstrings">Docstrings</a></li><li><a href="#language-how-imports-are-resolved">How imports are resolved</a></li><li><a href="#language-excluding-folders">Excluding folders</a></li></ul></li>
-<li class="grp" data-doc="rules"><a class="doc-link" href="#rules"><i>03</i>Rules</a><ul><li><a href="#rules-suppressing-a-finding">Suppressing a finding</a></li><li><a href="#rules-quick-fixes-vs-code">Quick fixes (VS Code)</a></li></ul></li>
+<li class="grp" data-doc="rules"><a class="doc-link" href="#rules"><i>03</i>Rules</a><ul><li><a href="#rules-how-the-code-is-read">How the code is read</a></li><li><a href="#rules-suppressing-a-finding">Suppressing a finding</a></li><li><a href="#rules-quick-fixes-vs-code">Quick fixes (VS Code)</a></li></ul></li>
 <li class="grp" data-doc="agents"><a class="doc-link" href="#agents"><i>04</i>Working with agents</a><ul><li><a href="#agents-1-mcp-server-agents-can-ask">1. MCP server: agents can ask</a></li><li><a href="#agents-2-hooks-claude-code-is-checked-after-each-edit-and-cannot-finish-unverified">2. Hooks: Claude Code is checked after each edit and cannot finish unverified</a></li><li><a href="#agents-3-governed-tasks-unbent-runs-the-agent">3. Governed tasks: Unbent runs the agent</a></li><li><a href="#agents-4-let-an-agent-map-the-architecture">4. Let an agent map the architecture</a></li><li><a href="#agents-keeping-agent-cost-down">Keeping agent cost down</a></li><li><a href="#agents-5-keeping-the-architecture-current-as-agents-work">5. Keeping the architecture current as agents work</a></li><li><a href="#agents-6-the-architecture-explorer">6. The architecture explorer</a></li><li><a href="#agents-7-agent-plans-least-privilege-scoped-by-architecture">7. Agent plans: least privilege, scoped by architecture</a></li><li><a href="#agents-8-parallel-agents-one-per-component">8. Parallel agents, one per component</a></li><li><a href="#agents-9-runtime-conformance">9. Runtime conformance</a></li><li><a href="#agents-evidence">Evidence</a></li></ul></li>
-<li class="grp" data-doc="ci"><a class="doc-link" href="#ci"><i>05</i>CI gate</a><ul><li><a href="#ci-copy-the-command-line-into-your-repository">Copy the command line into your repository</a></li><li><a href="#ci-add-the-workflow">Add the workflow</a></li><li><a href="#ci-contract-governance">Contract governance</a></li><li><a href="#ci-run-component-checks-in-ci">Run component checks in CI</a></li></ul></li>
+<li class="grp" data-doc="ci"><a class="doc-link" href="#ci"><i>05</i>CI gate</a><ul><li><a href="#ci-copy-the-command-line-into-your-repository">Copy the command line into your repository</a></li><li><a href="#ci-add-the-workflow">Add the workflow</a></li><li><a href="#ci-contract-governance">Contract governance</a></li><li><a href="#ci-the-release-gate">The release gate</a></li><li><a href="#ci-run-component-checks-in-ci">Run component checks in CI</a></li></ul></li>
 <li class="grp" data-doc="reference"><a class="doc-link" href="#reference"><i>06</i>Reference</a><ul><li><a href="#reference-vs-code-commands">VS Code commands</a></li><li><a href="#reference-the-command-line">The command line</a></li><li><a href="#reference-mcp-tools">MCP tools</a></li><li><a href="#reference-files-unbent-reads-and-writes">Files Unbent reads and writes</a></li><li><a href="#reference-environment-variables">Environment variables</a></li><li><a href="#reference-troubleshooting">Troubleshooting</a></li><li><a href="#reference-frequently-asked">Frequently asked</a></li></ul></li>
     </ul>
   </aside>
@@ -88,7 +88,7 @@
 <div class="codeblock"><div class="cb-bar"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>git switch -c adopt-unbent</code></pre></div>
 <h2 id="getting-started-step-1-install-the-extension"><a class="anchor" href="#getting-started-step-1-install-the-extension" aria-label="Link to this section">#</a>Step 1. Install the extension</h2>
 <p>Install <strong>Unbent</strong> from the VS Code Marketplace (publisher <em>UnbentAI</em>). You can also download the <code>.vsix</code> from the website and run:</p>
-<div class="codeblock"><div class="cb-bar"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>code --install-extension unbent-1.2.0.vsix</code></pre></div>
+<div class="codeblock"><div class="cb-bar"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>code --install-extension unbent-1.3.0.vsix</code></pre></div>
 <p>Open your repository&#39;s folder in VS Code (<strong>File › Open Folder…</strong>). Unbent uses the first folder of a multi-root workspace, so open the repository itself, not a parent folder.</p>
 <p>A new <strong>Unbent</strong> icon appears in the activity bar. Click it. Because there are no contracts yet, the view offers three ways to start, covered in the next step.</p>
 <h2 id="getting-started-step-2-map-the-codebase-into-contracts"><a class="anchor" href="#getting-started-step-2-map-the-codebase-into-contracts" aria-label="Link to this section">#</a>Step 2. Map the codebase into contracts</h2>
@@ -269,7 +269,8 @@ git commit -m &quot;Add Unbent architecture contracts&quot;</code></pre></div>
   constraints:
     llm_calls: forbidden         # forbidden | allowed. forbidden makes LLM SDK imports UNBENT-002
     dynamic_tool_discovery: forbidden   # declarative: shown to agents, not checked in code
-    p95_latency_ms: 100                 # declarative: enforce with a verification command
+    p95_latency_ms: 100                 # checked against runtime traces (runtime_conformance)
+    p95_min_samples: 20                 # optional. calls needed before the p95 is judged
     rationale: Intent routing must be deterministic.   # printed with every violation
 
   interfaces:
@@ -292,6 +293,22 @@ git commit -m &quot;Add Unbent architecture contracts&quot;</code></pre></div>
 
   status: proposed               # optional. written by an agent, awaiting review (UNBENT-040)
   proposed_by: claude            # optional. who proposed it</code></pre></div>
+<h3 id="language-how-verification-commands-run"><a class="anchor" href="#language-how-verification-commands-run" aria-label="Link to this section">#</a>How verification commands run</h3>
+<p>A command check runs in its own process group. When it times out, Unbent stops the command and
+everything it started (SIGTERM, then SIGKILL two seconds later; <code>taskkill /T</code> on Windows), so a
+background server or a stuck test runner cannot keep the check running.</p>
+<p>Commands get a <strong>reduced environment</strong>: <code>PATH</code>, <code>HOME</code>, locale, temp-folder and toolchain variables
+(<code>NODE_*</code>, <code>PYTHON*</code>, <code>JAVA_HOME</code>, <code>GOPATH</code>, <code>CARGO_HOME</code>, <code>VIRTUAL_ENV</code> and similar). Anything that looks
+like a secret (<code>*_TOKEN</code>, <code>*_KEY</code>, <code>*_SECRET</code>, <code>*PASSWORD*</code>, cloud credentials) is not passed. A check
+that needs a variable names it:</p>
+<div class="codeblock"><div class="cb-bar"><span>yaml</span><button class="copy" type="button">Copy</button></div><pre><code>    - name: integration
+      run: npm run test:integration
+      timeout_s: 300
+      env: [DATABASE_URL]        # passed through from the environment, by name
+      max_output_kb: 512         # keep the last 512 KB of output (default 1024)
+      max_memory_mb: 2048        # Linux only: ulimit -v for the command</code></pre></div>
+<p><code>UNBENT_PASS_ENV=NAME1,NAME2</code> passes more names for every check, and <code>UNBENT_VERIFY_ENV=inherit</code>
+turns the reduction off (for example in a CI job whose environment holds nothing secret).</p>
 <p><code>status: proposed</code> marks a contract that an agent wrote (<code>unbent architect</code>, <code>propose_component</code>).
 It is enforced like any other contract from the moment it exists, and drawn dashed in the diagram
 until someone accepts it: <strong>Unbent: Accept Proposed Components…</strong>, the ✓ on the component, or
@@ -356,9 +373,10 @@ and are told to build planned parts with the exact names and signatures.</p>
 <tr><td><code>contract_validation</code></td><td>No Unbent errors of any kind for the component</td></tr>
 <tr><td><code>drift_check</code></td><td>No UNBENT-030, 031, 032 or 034 warnings for the component</td></tr>
 <tr><td><code>design_implemented</code></td><td>Everything in the designed <code>structure</code> exists in code with its designed signature: no UNBENT-033 or 034</td></tr>
-<tr><td><code>runtime_conformance</code></td><td>Recorded runtime traces show no UNBENT-050, 051 or 052 for the component</td></tr></tbody></table></div>
+<tr><td><code>runtime_conformance</code></td><td>Runtime traces of the component&#39;s <strong>current</strong> code observe it and show no UNBENT-050, 051 or 052. No traces, traces of older code, traces that never touch the component, or fewer timed calls than <code>p95_min_samples</code> (default 20) make it <code>insufficient</code>, never <code>passed</code></td></tr></tbody></table></div>
 <p>Any other name needs a <code>run</code> command. A name with no command is reported as <code>skipped</code>, and the
-verification result is then <code>incomplete</code>, never <code>passed</code>.</p>
+verification result is then <code>incomplete</code>, never <code>passed</code>. The same goes for a check that ran but had
+too little to go on (<code>insufficient</code>).</p>
 <p>Commands run through the shell from the workspace root, with <code>UNBENT_COMPONENT</code> and <code>UNBENT_ROOT</code>
 set. Default timeout: 300 s. They come from the repository, so they have the same trust level as
 <code>package.json</code> scripts or a Makefile.</p>
@@ -415,6 +433,15 @@ vendor/</code></pre></div>
 <p>UNBENT-050 to 052 come from runtime traces in <code>.unbent/runtime/</code> (<code>unbent runtime record -- &lt;command&gt;</code>, or
 <code>unbent runtime import &lt;otlp.json&gt;</code>). Without traces they never fire.</p>
 <p>Codes are stable; CI configuration and suppressions refer to them.</p>
+<h2 id="rules-how-the-code-is-read"><a class="anchor" href="#rules-how-the-code-is-read" aria-label="Link to this section">#</a>How the code is read</h2>
+<p>UNBENT-001 to 034 come from reading source files, not from a compiler. Imports (<code>import</code>, <code>from … import</code>,
+<code>require</code>, dynamic <code>import()</code> with a string literal) and declarations (classes, functions, methods and
+their signatures) are found with language-aware scanners for Python and JavaScript/TypeScript that skip
+comments and strings. They are not full parsers: there is no type checker, no language server and no
+Tree-sitter grammar behind them. Imports built at run time (<code>importlib</code>, a computed <code>require</code>, dependency
+injection, plugin registries) are invisible to them; record runtime traces for those (UNBENT-050).</p>
+<p>Results are cached by file content in each process (the MCP server, the editor, the CLI), so an unchanged
+file is read but not parsed again; any edit to a file parses it afresh.</p>
 <h2 id="rules-suppressing-a-finding"><a class="anchor" href="#rules-suppressing-a-finding" aria-label="Link to this section">#</a>Suppressing a finding</h2>
 <p>Put a comment on the offending line or the line above:</p>
 <div class="codeblock"><div class="cb-bar"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code>from src.llm.client import complete  # unbent-ignore: UNBENT-001 migration in progress, ARCH-12</code></pre></div>
@@ -462,17 +489,24 @@ Claude Code entry covers it too.</li>
 adding them, validate after editing, verify and submit evidence before finishing, and never edit contracts to make a
 violation go away.</p>
 <h2 id="agents-2-hooks-claude-code-is-checked-after-each-edit-and-cannot-finish-unverified"><a class="anchor" href="#agents-2-hooks-claude-code-is-checked-after-each-edit-and-cannot-finish-unverified" aria-label="Link to this section">#</a>2. Hooks: Claude Code is checked after each edit and cannot finish unverified</h2>
-<p>Pick <strong>Claude Code: check every edit, require evidence</strong> in the same command. It adds two hooks to
+<p>Pick <strong>Claude Code: check every edit, require evidence</strong> in the same command. It adds three hooks to
 <code>.claude/settings.local.json</code>:</p>
 <ul>
+<li><code>SessionStart</code>: records the working tree as the session starts (in git: HEAD and the files that
+already differed from it). At the end, every file that changed since then counts as the session&#39;s,
+including files written by shell commands, code generators or <code>git checkout</code>, which no edit hook sees.
+Your own uncommitted changes from before the session are not counted.</li>
 <li><code>PostToolUse</code>: after every Edit or Write, the hook validates the file. If the edit introduced a
 violation, Claude gets the message back straight away (exit code 2) and fixes it in the same session.
 It also records which files the session changed, in <code>.unbent/sessions/</code>.</li>
 <li><code>Stop</code>: when Claude tries to finish, the hook runs the evidence gate (below) for every component the
 session changed. If evidence is missing, stale or incomplete, Claude is sent back with the exact steps.
 After 3 refusals it is let go, so a check it cannot fix never traps it, and you get a message
-that the session ended without verified evidence.</li>
+that the session ended without verified evidence. That end is also written to the evidence ledger
+(<code>session-unverified</code>); it shows in the activity panel and as a gap in <code>unbent compliance</code>.</li>
 </ul>
+<p>The hooks guard the session. What reaches your main branch is checked again in CI with <code>unbent gate</code>
+(see <a href="#ci">CI</a>), which re-verifies the final code and trusts nothing a session recorded.</p>
 <p>Instructions in a prompt are advice that an agent can skip. These hooks are enforcement. In a live
 test with no Unbent instructions at all, Claude said &quot;Done&quot;, the Stop hook refused, and Claude ran
 <code>unbent verify</code> and <code>unbent submit</code> before it was allowed to finish.</p>
@@ -509,7 +543,11 @@ continues the agent&#39;s own session (<code>--resume</code> for Claude Code and
 Codex), so it gets only the problems, not the whole task again.</li>
 <li>The run is written to <code>.unbent/runs/&lt;task&gt;.json</code> and appended to the evidence ledger.</li>
 </ol>
-<p>Use <code>--allow-tools Bash</code> if the agent should be able to run commands (e.g. tests) under Claude Code.
+<p>Use <code>--allow-tools Bash</code> if the agent should be able to run commands (e.g. tests) under Claude Code.</p>
+<p><code>--max-cost &lt;usd&gt;</code> and <code>--max-tokens &lt;n&gt;</code> set a budget: once the engine has reported that much use, no
+further correction cycle starts, and the report says why it stopped (<code>budgetExceeded</code>). With
+<code>unbent parallel</code> the budget applies to each part. Engines that report no cost or tokens are only
+limited by <code>--cycles</code>.
 Use <code>--model</code> to pick a model.</p>
 <h2 id="agents-4-let-an-agent-map-the-architecture"><a class="anchor" href="#agents-4-let-an-agent-map-the-architecture" aria-label="Link to this section">#</a>4. Let an agent map the architecture</h2>
 <p>For a repository without contracts (or with only some), <strong>Unbent: Map Architecture with an Agent…</strong>
@@ -627,8 +665,11 @@ parts:
 <p><code>unbent parallel parts.yaml --engine claude</code> (or <strong>Unbent: Run Agents in Parallel…</strong>) starts one governed
 agent per part, at the same time, each in its own git worktree of the current working tree and limited to
 its component by an approved plan. Parts must name different components whose paths do not overlap, so
-their patches cannot conflict. Parts that pass are merged into your working tree; then Unbent checks the
-merged result as a whole (architecture errors, and each changed component&#39;s verification). Nothing is
+their patches cannot conflict. Parts that pass are combined in a separate integration worktree, and
+Unbent checks the combination there (architecture errors, and the full verification of each changed
+component). Only if all of it passes is the combined change applied to your working tree, after
+<code>git apply --check</code>. If anything fails, or a verification is only incomplete, your working tree is left
+exactly as it was and the combined patch is saved in <code>.unbent/runs/parallel-&lt;id&gt;.patch</code>. Nothing is
 committed. <code>--concurrency n</code> limits how many run at once; <code>--keep</code> keeps the worktrees.</p>
 <p><strong>Unbent: Show Architecture</strong> follows the run live: one lane per agent with its state, correction cycle,
 files changed so far and violations, and the components being worked on are outlined on the diagram.
@@ -644,6 +685,10 @@ spans as OTLP JSON and run <code>unbent runtime import &lt;file&gt;</code>. Span
 <p>From then on, analysis reports UNBENT-050 to 052 (see <a href="#rules">rules</a>), agents can call
 <code>get_runtime_behaviour</code>, the explorer draws undeclared runtime calls, and the <code>runtime_conformance</code>
 check can gate verification. <code>unbent runtime check</code> prints the summary.</p>
+<p>Each recording or import is stamped with the code it observed (every component&#39;s source digest).
+<code>runtime_conformance</code> only uses traces of the component&#39;s current code: change the code and the check is
+<code>insufficient</code> until you record again. An import vouches that its traces come from the code as it is
+now. A p95 budget is judged only with at least <code>p95_min_samples</code> timed calls (default 20).</p>
 <h2 id="agents-evidence"><a class="anchor" href="#agents-evidence" aria-label="Link to this section">#</a>Evidence</h2>
 <p><code>.unbent/evidence/&lt;component&gt;.jsonl</code> is an append-only log. Each record has a timestamp, the git commit, the
 contract hash and a <code>source</code>:</p>
@@ -657,10 +702,14 @@ claim stores the id of that verification run, so every claim in the ledger point
 <h3 id="agents-the-evidence-gate"><a class="anchor" href="#agents-the-evidence-gate" aria-label="Link to this section">#</a>The evidence gate</h3>
 <p>Work on a component counts as done only when, for each component whose files changed:</p>
 <ol>
-<li>a Unbent verification run started after the last change, and passed;</li>
-<li>an agent claim was recorded after the last change (and so is bound to a passing run);</li>
+<li>Unbent ran the component&#39;s <strong>full</strong> verification (every check its contract requires) on exactly the
+current code and contract, and it passed. Each run records a digest of the component&#39;s files and the
+contract&#39;s hash; any change, by an edit tool, a shell command or a person, makes it stale;</li>
+<li>an agent claim is bound to that verification run;</li>
 <li>the claim&#39;s <code>files_changed</code> lists every file that actually changed.</li>
 </ol>
+<p>A run with <code>--only</code> (or the MCP tool&#39;s <code>checks</code>) is a partial diagnostic. It is recorded, but never
+counts as evidence, and a run that executes no check is <code>incomplete</code>, never <code>passed</code>.</p>
 <p>The Claude Code Stop hook and the governed task runner both enforce this. Agents without MCP tools can
 satisfy it from a shell: <code>unbent verify &lt;component&gt;</code>, then
 <code>unbent submit &lt;component&gt; --summary &quot;…&quot; --files a,b --tests &quot;…&quot;</code>.</p>
@@ -671,6 +720,13 @@ satisfy it from a shell: <code>unbent verify &lt;component&gt;</code>, then
 of its own content. Editing, deleting, inserting or reordering a line breaks the chain, and
 <code>unbent evidence verify</code> (<strong>Unbent: Verify Evidence Ledger</strong>) says where. Records from before 1.1 are
 accepted at the start of a file.</p>
+<p>A chain cannot show a cut: removing the last records of a file, or the whole file, leaves a valid chain.
+<code>unbent evidence checkpoint</code> records every ledger file&#39;s record count and last hash in
+<code>.unbent-checkpoints.jsonl</code>, signed when you have a key. Commit it. From then on <code>evidence verify</code> (and
+<code>unbent gate</code>) also reports records removed or rewritten since the checkpoint, and deleted ledger files.
+To protect the checkpoint itself, add <code>--anchor &lt;folder&gt;</code> or set <code>UNBENT_CHECKPOINT_ANCHOR</code> to a folder
+outside the repository (a separate disk, a synced folder, a CI artifact store): a copy goes there, and
+verification reads it too. Checkpoint at the end of each session or CI run.</p>
 <p><code>unbent keygen</code> creates an Ed25519 key outside the repository (<code>~/.config/unbent/signing-key.pem</code>, or
 <code>$UNBENT_SIGNING_KEY</code>) and puts its public half in <code>.unbent/trusted-keys/</code>. From then on records and
 approvals written on that machine are signed; <code>unbent evidence verify --require-signed</code> also rejects
@@ -717,8 +773,35 @@ Add this step so CI catches it:</p>
 loosening that no owner approved. An owner approves the contract as it now is:</p>
 <div class="codeblock"><div class="cb-bar"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>unbent contracts approve payments --by alice --note &quot;LLM summaries, reviewed in ARCH-31&quot;
 git add .unbent-approvals.jsonl</code></pre></div>
-<p>The approval is bound to the contract&#39;s exact content: change it again and it needs a new approval.
-<code>--require-signed</code> accepts only approvals signed by a key in <code>.unbent/trusted-keys/</code> (see <code>unbent keygen</code>).</p>
+<p>The approval is bound to the contract&#39;s exact content: change it again and it needs a new approval.</p>
+<p><strong>Who may approve comes from the baseline</strong>, not from the change. The owners are read from the contract
+as it was at <code>--base</code>, so a change that rewrites <code>owners:</code> cannot appoint its own approver. A new
+component uses the owners it is created with.</p>
+<p><strong>Signed approvals are bound to people.</strong> Each owner creates a key and registers it under their name:</p>
+<div class="codeblock"><div class="cb-bar"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>unbent keygen --as alice          # private key in ~/.config/unbent, public key + owner in .unbent/trusted-keys/
+git add .unbent/trusted-keys &amp;&amp; git commit -m &quot;Trust alice's key&quot;</code></pre></div>
+<p>Keys and owners also count from the baseline: a key added in the same change is not trusted yet. A
+signature must verify, and the key must belong to the approver named in the approval. With
+<code>--require-signed</code>, unsigned approvals and approvers with no registered key do not count.</p>
+<h2 id="ci-the-release-gate"><a class="anchor" href="#ci-the-release-gate" aria-label="Link to this section">#</a>The release gate</h2>
+<p>Hooks guard an agent&#39;s session; the gate checks the result. <code>unbent gate</code> is the one command a
+pull request or release needs:</p>
+<div class="codeblock"><div class="cb-bar"><span>yaml</span><button class="copy" type="button">Copy</button></div><pre><code>      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Unbent gate
+        run: node tools/unbent.js gate . --base origin/${{ github.base_ref }}</code></pre></div>
+<p>From git it works out every file that changed since the merge base with <code>--base</code> (commits, staged and
+unstaged changes, new files), and then:</p>
+<ol>
+<li>runs the <strong>full</strong> verification of every component those files belong to, itself, now (no earlier
+verification or claim counts);</li>
+<li>fails on component code that belongs to no component;</li>
+<li>runs <code>contracts check</code> against the base (owners and trusted keys as of the base);</li>
+<li>checks the evidence ledger&#39;s chain (with <code>--require-signed</code>, every record must be signed by a
+trusted key).</li>
+</ol>
+<p>It exits 1 on any problem and lists them; <code>--json</code> prints the full report. It also records
+its result in the ledger.</p>
 <h2 id="ci-run-component-checks-in-ci"><a class="anchor" href="#ci-run-component-checks-in-ci" aria-label="Link to this section">#</a>Run component checks in CI</h2>
 <p>To also run a component&#39;s checks:</p>
 <div class="codeblock"><div class="cb-bar"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>node tools/unbent.js verify intent-router .   # exits 1 if any check fails</code></pre></div>
@@ -748,7 +831,7 @@ alias unbent='node &quot;$(ls -d ~/.vscode/extensions/unbentai.unbent-* | sort -
 <div class="tbl"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>unbent validate [dir] [--format text|json] [--strict]</code></td><td>Check contracts and code. Exits 1 on errors, and with <code>--strict</code> also on warnings.</td></tr>
 <tr><td><code>unbent context &lt;component&gt; [dir] [--task &quot;&lt;text&gt;&quot;]</code></td><td>Print the compiled task context for a component.</td></tr>
 <tr><td><code>unbent verify &lt;component&gt; [dir] [--only a,b] [--format text|json]</code></td><td>Run the component&#39;s checks and record the result as evidence.</td></tr>
-<tr><td><code>unbent task &lt;component&gt; &quot;&lt;description&gt;&quot; [dir] --engine claude|codex|copilot|cmd:&lt;command&gt;</code></td><td>Run a governed task. Options: <code>--cycles 3</code>, <code>--timeout 1200</code> (seconds), <code>--model m</code>, <code>--allow-tools Bash</code>, <code>--ungoverned</code>.</td></tr>
+<tr><td><code>unbent task &lt;component&gt; &quot;&lt;description&gt;&quot; [dir] --engine claude|codex|copilot|cmd:&lt;command&gt;</code></td><td>Run a governed task. Options: <code>--cycles 3</code>, <code>--timeout 1200</code> (seconds), <code>--model m</code>, <code>--allow-tools Bash</code>, <code>--ungoverned</code>, <code>--require-design</code>, <code>--max-cost &lt;usd&gt;</code>, <code>--max-tokens &lt;n&gt;</code>.</td></tr>
 <tr><td><code>unbent architect [dir] --engine claude|codex|copilot|cmd:&lt;command&gt;</code></td><td>Have an agent map the repository into proposed contracts. Options: <code>--cycles 3</code>, <code>--timeout 1800</code>, <code>--model m</code>, <code>--verify</code> (also run the test commands it wrote).</td></tr>
 <tr><td><code>unbent propose &lt;folder&gt; [dir] [--id x] [--type t] [--description &quot;...&quot;]</code></td><td>Add code no component covers to the architecture, as a proposed component.</td></tr>
 <tr><td><code>unbent accept &lt;component...&gt;|--all [dir]</code></td><td>Accept proposed components.</td></tr>
@@ -758,8 +841,11 @@ alias unbent='node &quot;$(ls -d ~/.vscode/extensions/unbentai.unbent-* | sort -
 <tr><td><code>unbent import [dir] [--write]</code></td><td>Propose contracts for uncovered folders. Dry run unless <code>--write</code>.</td></tr>
 <tr><td><code>unbent submit &lt;component&gt; [dir] --summary &quot;&lt;text&gt;&quot; --files a,b [--tests &quot;...&quot;] [--task t]</code></td><td>Record an agent&#39;s evidence. Runs Unbent&#39;s verification first if nothing has verified the last change; refused unless it passed.</td></tr>
 <tr><td><code>unbent evidence [component] [dir] [--limit 20]</code></td><td>Show recent evidence records.</td></tr>
+<tr><td><code>unbent evidence verify [dir] [--require-signed] [--anchor &lt;folder&gt;]</code></td><td>Check the ledger&#39;s hash chain, signatures, and that nothing checkpointed was removed or rewritten.</td></tr>
+<tr><td><code>unbent evidence checkpoint [dir] [--anchor &lt;folder&gt;]</code></td><td>Record each ledger file&#39;s record count and last hash in <code>.unbent-checkpoints.jsonl</code> (commit it), signed if you have a key; <code>--anchor</code> also writes a copy outside the repository.</td></tr>
+<tr><td><code>unbent gate [dir] --base &lt;ref&gt; [--require-signed] [--json]</code></td><td>The final check for a branch or release: full verification of every component changed since <code>&lt;ref&gt;</code>, run now, plus <code>contracts check</code> and the ledger chain. Trusts no earlier record. See <a href="#ci">CI</a>.</td></tr>
 <tr><td><code>unbent mcp [dir]</code></td><td>Run the MCP server over stdio.</td></tr>
-<tr><td><code>unbent hook claude-pre-edit|claude-post-edit|claude-stop</code></td><td>The Claude Code hook handlers. They read the hook&#39;s JSON on stdin.</td></tr>
+<tr><td><code>unbent hook session-start|claude-pre-edit|claude-post-edit|claude-stop</code></td><td>The Claude Code hook handlers. They read the hook&#39;s JSON on stdin.</td></tr>
 <tr><td><code>unbent hook copilot-pre-edit|copilot-post-edit|copilot-stop</code></td><td>The GitHub Copilot CLI hook handlers. They also read apply_patch patches that change several files.</td></tr></tbody></table></div>
 <p><code>[dir]</code> defaults to the current folder.</p>
 <h2 id="reference-mcp-tools"><a class="anchor" href="#reference-mcp-tools" aria-label="Link to this section">#</a>MCP tools</h2>

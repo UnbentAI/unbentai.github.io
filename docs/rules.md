@@ -24,6 +24,18 @@ UNBENT-050 to 052 come from runtime traces in `.unbent/runtime/` (`unbent runtim
 
 Codes are stable; CI configuration and suppressions refer to them.
 
+## How the code is read
+
+UNBENT-001 to 034 come from reading source files, not from a compiler. Imports (`import`, `from … import`,
+`require`, dynamic `import()` with a string literal) and declarations (classes, functions, methods and
+their signatures) are found with language-aware scanners for Python and JavaScript/TypeScript that skip
+comments and strings. They are not full parsers: there is no type checker, no language server and no
+Tree-sitter grammar behind them. Imports built at run time (`importlib`, a computed `require`, dependency
+injection, plugin registries) are invisible to them; record runtime traces for those (UNBENT-050).
+
+Results are cached by file content in each process (the MCP server, the editor, the CLI), so an unchanged
+file is read but not parsed again; any edit to a file parses it afresh.
+
 ## Suppressing a finding
 
 Put a comment on the offending line or the line above:
