@@ -330,11 +330,14 @@ s.ok{background:var(--lime)}s.bad{background:var(--coral);box-shadow:0 0 10px va
 
 /* cost / benchmark */
 .cost .sub{margin-bottom:28px}
+.cost .bench+.sub{margin-top:44px}
 .bench{overflow-x:auto;border:1px solid var(--line);border-radius:20px;background:rgba(230,245,200,.025);padding:8px 8px 4px}
 .bench table{width:100%;border-collapse:collapse;min-width:620px;font-size:15px}
 .bench th{text-align:left;color:var(--dim);font-weight:500;padding:14px 18px;border-bottom:1px solid var(--line)}
 .bench td{padding:16px 18px;border-bottom:1px solid var(--line);color:var(--mute)}
 .bench tr:last-child td{border-bottom:0}
+.bench.fit table{min-width:0}
+@media (max-width:600px){.bench.fit th,.bench.fit td{padding:14px 8px}}
 .bench td b{color:var(--ink);font-weight:600}
 .bench td b.ok{color:var(--lime)}
 .bench .note{margin:10px 18px 14px;color:var(--dim);font-size:13.5px}

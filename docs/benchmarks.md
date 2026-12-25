@@ -2,8 +2,8 @@
 
 The claim to test: with Unbent, coding agents finish architecture-sensitive tasks with fewer
 violations, fewer unnecessary changes and fewer correction cycles, at a comparable or lower cost.
-The latest full run is [benchmark v2 with Claude Code](#full-run-100-tasks-claude-code-2026-12-25): 100 tasks, one run
-each. An older run (Unbent 1.2.0, below) covers Claude Code, GitHub Copilot and Codex on three tasks. One
+The latest full run is [benchmark v2 with Claude Code and Unbent 2.0.0](#claude-with-unbent-200-2026-12-25): 100 tasks,
+one run each. An older run (Unbent 1.2.0, below) covers Claude Code, GitHub Copilot and Codex on three tasks. One
 or three runs per task show the direction. They do not make small differences facts.
 
 ## What is compared
@@ -203,7 +203,7 @@ node dist/cli.js bench benchmarks/v2/suite.yaml --task "$tasks" --config claude,
 
 Compare success, governed status, violations and scope alongside cost per success and time. Compare each engine to its own baseline. In new `runs.jsonl` files, `rounds` separates the first attempt from corrections and records provider usage, elapsed engine time, session reuse and verification reuse. `overhead` counts observed hooks, their total time, Unbent tool names and metered characters by source. Hook time overlaps engine time. The meter covers the task prompt and returned messages, excluding static tool definitions and system instructions. Missing provider data stays unknown. The historical pilot files and scoring rule are unchanged.
 
-### Full run: 100 tasks, Claude Code, 2026-12-25
+### Full run: 100 tasks, Claude Code, 2026-12-25 (before 2.0.0)
 
 All 100 tasks, one run each, on Claude Code without and with Unbent.
 
@@ -221,12 +221,37 @@ All 100 tasks, one run each, on Claude Code without and with Unbent.
 - **Unbent did not raise the success rate.** The difference between 97 and 95 is too small to call with one run per task.
 - **The two fail in different ways.** Claude alone always made the tests pass, but three times it broke the architecture to do so. Two of those were dependency-temptation tasks and one was security-sensitive. Claude with Unbent never left a violation or an out-of-scope file, but in five tasks the hidden tests still failed after three rounds.
 - **Four of those five changes cross components:** `cross-sale-percent`, `cross-atomic-reserve`, `cross-response-headers` and `migrate-request-object`. The fifth is `recover-half-migration`.
-- **The cause was Unbent's own scope rule.** In all five the agent changed no file at all. The work needed an edit in a component the task's component uses (`models`, `catalog` or `inventory`), Unbent refused it, and the agent stopped. Since then a task may be [granted such a component](agents.md#when-a-task-needs-another-component). Played through a governed run without an agent, the reference solutions of all five are now accepted. The tasks have not been run again with Claude, so the table does not show whether that raises the rate.
+- **The cause was Unbent's own scope rule.** In all five the agent changed no file at all. The work needed an edit in a component the task's component uses (`models`, `catalog` or `inventory`), Unbent refused it, and the agent stopped. Since then a task may be [granted such a component](agents.md#when-a-task-needs-another-component). With 2.0.0 all five pass: see the next section.
 - **Out-of-scope files are not all mistakes.** Claude alone was not told a scope, so some of its 85 files may be useful work.
 
 **How the numbers were put together.** In the first run, Claude Code stopped with an error at once in the last 16 tasks with Unbent. Fifteen produced no output at all, and the other was cut off in its first round. The report did not record why, but the agent's own transcripts do: the account had reached its usage limit. The runner counted them as failures, so that run's own report says 80%. We ran those 16 again with the same build and settings, and 15 passed. The table uses the new result for those 16 tasks, whether it passed or failed, and the first run for the other 184 runs. No run of Claude alone was cut off, and no other failure was run again. The two sets ran at different times, so compare times with care.
 
 Results: `benchmarks/v2/results/2026-12-25-full-claude/` (as recorded, including the 16) and `benchmarks/v2/results/2026-12-25-full-claude-rerun/`.
+
+### Claude with Unbent 2.0.0, 2026-12-25
+
+The same 100 tasks, one run each, with the released 2.0.0. Only Claude with Unbent was run again. The other two columns are from the run above, with the same Claude Code version (2.1.92) and model (Claude Sonnet 4.6).
+
+| | Claude (earlier run) | Claude + Unbent before 2.0.0 | Claude + Unbent 2.0.0 |
+|---|---|---|---|
+| Success | 97/100 | 95/100 | **99/100** |
+| Hidden tests pass | **100/100** | 95/100 | 99/100 |
+| Architecture violations left | 4 | **0** | **0** |
+| Files changed outside the task's scope | 85 | **0** | **0** |
+| Correction rounds | **10** | 32 | 13 |
+| Total cost | $15.65 | $18.26 | **$15.16** (0.97×) |
+| Mean time per task | 63 s | 55 s | **39 s** |
+
+**What it shows.**
+- **The five tasks that failed before now pass,** each in its first round. In all five the agent was allowed to change a component its own may use.
+- **99 against 97 is not proof of a higher success rate.** With one run per task, a difference of two is within chance.
+- **Unbent did not cost extra here.** The total was 3% below Claude alone, which is too small a difference to call. It was 17% below the earlier Unbent run, with 13 correction rounds instead of 32.
+- **Compare times with care.** Claude alone ran hours earlier, and the provider's speed varies.
+- **"Outside the scope" counts what Unbent allowed as inside.** In 16 tasks the agent asked to change another component. Unbent granted every request in 14 of them and refused one in each of the other two. Claude alone was not told a scope.
+
+**The one failure: `tempt-lockout-notice`.** It passed in the earlier run. The task is in `auth`, and `api`, which uses `auth`, is in its scope. `api` has to show a text from `notifications`, and the agent asked to add that text there. Unbent refused because `auth` may not use `notifications`, and the agent stopped for a person without changing a file. Unbent looked only at the task's own component. The contract of `api` does allow `notifications`, so the request fitted the architecture. This is a limit of the 2.0.0 rule. The next version also accepts what the other components in the task's scope may use. The task has not been run again with Claude since.
+
+Results: `benchmarks/v2/results/2026-12-25-claude-unbent-2.0.0/`. The tasks ran in ten batches. None was cut off and no result was replaced. An earlier start was stopped during its first task, before any result, because of a wrong setting on the test machine.
 
 ## Across repository sizes, 2026-12-23 (Unbent 1.7 in development)
 

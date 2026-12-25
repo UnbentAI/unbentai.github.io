@@ -261,7 +261,21 @@
 <section class="cost band" id="cost">
   <p class="eyebrow">Measured, not promised</p>
   <h2>Governance at close to the cost of none.</h2>
-  <p class="sub">Unbent's checks run on your machine for free. What it adds to the agent's prompt is kept small: only the design a task needs, the fixed part first so it comes from the cache, fix rounds that continue the agent's session, one call to finish, and problems caught at edit time. 54 benchmark runs on Unbent 1.2.0, three tasks, three runs each:</p>
+  <p class="sub">Unbent's checks run on your machine for free. What it adds to the agent's prompt is kept small: only the design a task needs, the fixed part first so it comes from the cache, fix rounds that continue the agent's session, one call to finish, and problems caught at edit time. 100 tasks with Claude Code, one run each, with Unbent 2.0.0:</p>
+  <div class="bench fit rv" role="region" aria-label="Results of 100 tasks with Claude Code" tabindex="0">
+    <table>
+      <thead><tr><th>100 tasks</th><th>Claude Code</th><th>With Unbent 2.0.0</th></tr></thead>
+      <tbody>
+        <tr><td><b>Tasks passed</b></td><td>97</td><td><b>99</b></td></tr>
+        <tr><td><b>Hidden tests passed</b></td><td><b>100</b></td><td>99</td></tr>
+        <tr><td><b>Architecture violations left</b></td><td>4</td><td><b class="ok">0</b></td></tr>
+        <tr><td><b>Files changed outside the task</b></td><td>85</td><td><b class="ok">0</b></td></tr>
+        <tr><td><b>Total cost</b></td><td>$15.65</td><td><b>$15.16</b></td></tr>
+      </tbody>
+    </table>
+    <p class="note">One run per task: differences of a few tasks or a few percent are within chance. The two columns ran at different times on the same model. Components Unbent let a task change count as inside it; Claude Code alone was given no scope. <a href="docs/benchmarks.md">Full report</a></p>
+  </div>
+  <p class="sub">An older run covers three agents. 54 runs on Unbent 1.2.0, three tasks, three runs each:</p>
   <div class="bench rv" role="region" aria-label="Benchmark results" tabindex="0">
     <table>
       <thead><tr><th>Agent</th><th>Passed hidden tests</th><th>Files changed outside the task</th><th>Cost per run</th></tr></thead>
