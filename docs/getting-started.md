@@ -7,6 +7,36 @@ This guide takes a repository that already exists, with no contracts yet, and pu
 
 Plan for about 30 minutes, most of it spent reviewing the contracts. That review is the part that matters.
 
+**New to Unbent?** Run **Unbent: Get Started (Walkthrough)** for a guided tour. **Unbent: Open an
+Example Project…** (or `unbent example tutorial-shop ~/unbent-tutorial`) copies a small project with
+one deliberate violation to find, understand and fix; its README walks through each step.
+
+## The five-minute version
+
+In VS Code, run **Unbent: Set Up This Repository…** (or click **Set Up This Repository** in the Unbent
+view). On the command line, run `unbent init`. Either way, Unbent:
+
+1. detects the languages, frameworks and coding agents installed;
+2. asks how strict to be (**Observe**, **Assist** or **Strict**, below; change it any time with
+   **Unbent: Change Mode** or `unbent mode`);
+3. drafts a contract per source folder, as proposals to review;
+4. connects the agents (Claude Code and GitHub Copilot are configured in the repository; for Codex it
+   gives the block for your `~/.codex/config.toml`);
+5. runs the first analysis and shows what it found.
+
+| Mode | What it does |
+| --- | --- |
+| Observe | Records what agents do and what would have been refused; refuses nothing. For a first look. |
+| Assist | Refuses contract violations and holds the session until evidence is in. The default. |
+| Strict | Also refuses risky commands, accepts nothing incomplete and merges nothing partial. |
+
+**Unbent: Health Check** (`unbent doctor`) checks the setup at any time: Node, git, the parsers, the
+policy, the contracts, the agents' configuration (a path left behind by an upgrade, an agent installed
+but not connected), the ledger, interrupted runs and missing verification tools. Each problem comes
+with how to fix it.
+
+The rest of this guide does the same steps by hand, with the review each one deserves.
+
 ## Before you start
 
 You need:
@@ -32,10 +62,10 @@ git switch -c adopt-unbent
 Install **Unbent** from the VS Code Marketplace (publisher *UnbentAI*). You can also download the `.vsix` from the website and run:
 
 ```bash
-code --install-extension unbent-1.3.0.vsix
+code --install-extension unbent-1.5.0.vsix
 ```
 
-Open your repository's folder in VS Code (**File › Open Folder…**). Unbent uses the first folder of a multi-root workspace, so open the repository itself, not a parent folder.
+Open your repository's folder in VS Code (**File › Open Folder…**). Open the repository itself, not a parent folder. In a multi-root workspace each folder is analyzed on its own, and commands that act on one folder ask which.
 
 A new **Unbent** icon appears in the activity bar. Click it. Because there are no contracts yet, the view offers three ways to start, covered in the next step.
 
@@ -86,7 +116,16 @@ Now design its inside, down to functions. In the explorer:
 
 The design lives in the contract's `structure`. See [designing the structure](language.md#designing-the-structure). The same works for code that exists: drill into any mapped component, and *Add to design* (or *Adopt code into the design*) turns what's there into the design to build on.
 
-You can mix all three. Map the repository with an agent, then design new components, or extend existing ones, in the explorer.
+### Option D: start from a pattern
+
+Run **Unbent: New Architecture from a Pattern…** (or `unbent template apply <name>`) and pick one: layered,
+clean, hexagonal, modular monolith, event-driven, LLM gateway, RAG pipeline, intent routing, agent harness
+or multi-agent orchestration. Unbent writes one editable contract per component, with the allowed
+dependencies, the entry points and LLM calls limited to a gateway. Each pattern passes the design check
+(`unbent design`) as written, so you can rename, cut and extend it, then build it under plans.
+`unbent template list` describes them; `--dry-run` prints the contracts without writing them.
+
+You can mix them all. Map the repository with an agent, then design new components, or extend existing ones, in the explorer.
 
 ## Step 3. Review the contracts
 

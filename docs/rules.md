@@ -6,7 +6,7 @@
 | UNBENT-002 | error | An LLM SDK is imported while `constraints.llm_calls: forbidden` | Call the component that is allowed to use LLMs |
 | UNBENT-003 | error | Two contracts share an id | Rename one |
 | UNBENT-004 | error | `dependencies.allowed` names an unknown component | Fix the id or add the contract |
-| UNBENT-005 | error | Dependency cycle, or a component allowing itself | Break the cycle |
+| UNBENT-005 | error | Dependency cycle, or a component allowing itself. One finding per group of components that depend on each other, naming the shortest cycle and, for a larger group, every member | Break the cycle |
 | UNBENT-006 | warning | `implementation.path` does not exist | Fix the path |
 | UNBENT-010 | error | YAML syntax error or invalid field | See the message |
 | UNBENT-030 | info | Drift: an allowed dependency is never used | Remove the permission, or keep it if it is planned |
@@ -18,20 +18,55 @@
 | UNBENT-050 | error | Runtime: a component called another component its contract does not allow (seen in a recorded trace) | Remove the call (often dependency injection, a registry or a dynamic import), or allow the dependency |
 | UNBENT-051 | error | Runtime: a component whose contract forbids LLM calls reached an LLM API (by host or `gen_ai.*` span attributes) | Route the call through the component that may call LLMs |
 | UNBENT-052 | warning | Runtime: p95 latency of calls into a component is above its `constraints.p95_latency_ms` | Make it faster, or raise the budget (an owner must approve that) |
+| UNBENT-070 | error | API contract: a request, response, error or event type, or a schema's `$ref`, is not defined in the component's `api.schemas`, or names another component's schema that it may not use | Define the schema, or allow the dependency |
+| UNBENT-071 | warning | API contract: an event is consumed that no component publishes | Publish it somewhere, or stop consuming it |
+| UNBENT-072 | error | API contract: an operation name, or an HTTP method and path, is declared twice | Rename or merge them |
+| UNBENT-080 | warning | A decision record names a component that doesn't exist | Fix the name, or mark the decision superseded |
+| UNBENT-081 | warning | A contract's `decisions` lists an id no decision record has | Add the record, or fix the id |
+| UNBENT-082 | warning | `.unbent-requirements.yaml` is unreadable, or a requirement names an unknown component or a `verified_by` check that isn't `component:check` with a check that component declares | Fix the name or add the check |
+| UNBENT-100 | warning | An external dependency is not in `.unbent-lock.json`, or its pin changed since the lock was written | `unbent remote update`, then commit the lock |
+| UNBENT-101 | error | An external dependency names a component its repository does not publish | Fix the name, or ask the provider to publish it |
+| UNBENT-102 | error | An external component's version does not satisfy the pinned range | Change the range, or pin another version |
+| UNBENT-103 | error | An external component does not offer an operation, event, schema or designed element listed in `uses` | Adapt to the provider's change, or pin an older version |
+| UNBENT-090 | error | A flow has a component call another that its contract may not use | Allow the dependency, or change the flow |
+| UNBENT-091 | warning | A flow step is malformed, names a participant that is neither a component nor one of the flow's actors, or calls an operation the component's `api` doesn't have | Fix the step, add the actor or the operation |
+| UNBENT-092 | warning | A state machine has a malformed transition, a state it can't reach, a non-final dead end, a state not in its `states` list, or one event leading to two states | Fix the transitions, or mark the state final |
+| UNBENT-061 | warning | Coupling: a component uses (in its contract or its code) more components than the policy's `architecture.max_fan_out` | Split it, or go through fewer components |
 
 UNBENT-050 to 052 come from runtime traces in `.unbent/runtime/` (`unbent runtime record -- <command>`, or
 `unbent runtime import <otlp.json>`). Without traces they never fire.
+
+UNBENT-061 fires only when `.unbent-policy.yaml` sets `architecture.max_fan_out`. `unbent metrics` shows fan-in,
+fan-out, instability, blast radius, unused dependencies, orphans and hotspots for every component.
 
 Codes are stable; CI configuration and suppressions refer to them.
 
 ## How the code is read
 
-UNBENT-001 to 034 come from reading source files, not from a compiler. Imports (`import`, `from … import`,
-`require`, dynamic `import()` with a string literal) and declarations (classes, functions, methods and
-their signatures) are found with language-aware scanners for Python and JavaScript/TypeScript that skip
-comments and strings. They are not full parsers: there is no type checker, no language server and no
-Tree-sitter grammar behind them. Imports built at run time (`importlib`, a computed `require`, dependency
-injection, plugin registries) are invisible to them; record runtime traces for those (UNBENT-050).
+UNBENT-001 to 034 come from reading source files, not from a compiler or type checker.
+
+**Imports** are read with Tree-sitter parsers for Python, TypeScript and JavaScript (WebAssembly builds:
+nothing native to install). Comments, strings and JSX text are never mistaken for imports. Unbent reads:
+
+- `import`, `from … import` (including multi-line), and `importlib.import_module("…")` or `__import__("…")`
+  with a literal name;
+- `import`, `export … from`, `require("…")`, `import("…")` and `import x = require("…")`;
+- type-only imports (`import type`, `export type … from`, Python imports under `if TYPE_CHECKING:`). These
+  are still dependencies: a type couples one component to another;
+- `tsconfig.json` or `jsconfig.json` `paths` and `baseUrl` (following `extends`), and packages of the
+  workspace itself (npm, yarn and pnpm workspaces), so `@app/billing` resolves to the component it names.
+
+Imports whose name is built at run time (a computed `require`, `import_module(name)`, dependency injection,
+plugin registries) are invisible to any static reader; record runtime traces for those (UNBENT-050).
+
+**Declarations** (classes, interfaces, functions, methods and their signatures, for the design checks
+UNBENT-032 to 034) come from the same syntax trees. Signatures are the source text, with whitespace
+collapsed, so a design reads as the code is written. Python definitions under `if`, `try` or `with` count at
+their level; functions defined inside functions do not.
+
+If the parsers cannot load, or with `UNBENT_PARSER=scan`, the scanners used before 1.5 read both. They can
+mistake an import written in a comment or string for a real one, and can lose declarations that follow a
+one-line arrow function.
 
 Results are cached by file content in each process (the MCP server, the editor, the CLI), so an unchanged
 file is read but not parsed again; any edit to a file parses it afresh.

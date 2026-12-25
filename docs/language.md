@@ -150,6 +150,13 @@ and are told to build planned parts with the exact names and signatures.
 | `design_implemented` | Everything in the designed `structure` exists in code with its designed signature: no UNBENT-033 or 034 |
 | `runtime_conformance` | Runtime traces of the component's **current** code observe it and show no UNBENT-050, 051 or 052. No traces, traces of older code, traces that never touch the component, or fewer timed calls than `p95_min_samples` (default 20) make it `insufficient`, never `passed` |
 
+| `quality_gates` | The contract's `quality:` gates are met by what the other checks measured (added automatically; see [Engineering assurance](assurance.md)) |
+
+Tool names (`ruff`, `eslint`, `tsc`, `semgrep`, `gitleaks`, `osv_scan`, `trivy`, `pytest`, `vitest`,
+`node_test`, `sbom`) run that tool on the component and read its report; a tool that is not installed is
+`insufficient`. See [Engineering assurance](assurance.md), which also covers `quality:` and
+`security.classification`.
+
 Any other name needs a `run` command. A name with no command is reported as `skipped`, and the
 verification result is then `incomplete`, never `passed`. The same goes for a check that ran but had
 too little to go on (`insufficient`).
@@ -172,6 +179,144 @@ path, or removing the component. `unbent contracts check` fails on any loosening
 that no owner approved (see [CI](ci.md#contract-governance)). Without `owners`, anyone may approve.
 Tightening never needs approval.
 
+## API contracts
+
+`api` describes what a component offers and listens to: operations (optionally HTTP), the events it
+publishes and consumes, and the schemas they use, as JSON Schema.
+
+```yaml
+component:
+  id: orders
+  dependencies:
+    allowed: [catalog]
+  api:
+    operations:
+      - name: create_order
+        method: POST
+        path: /orders
+        request: CreateOrder
+        response: Order
+        errors: [OutOfStock]
+      - name: list_orders
+        method: GET
+        path: /orders
+        response: Order[]
+    events:
+      publishes: [OrderCreated]
+      consumes: [catalog.PriceChanged]
+    schemas:
+      CreateOrder:
+        type: object
+        required: [items]
+        properties:
+          items: { type: array, items: { $ref: catalog.Item } }
+      Order: { type: object, properties: { id: { type: string } } }
+      OutOfStock: { type: object, properties: { sku: { type: string } } }
+      OrderCreated: { type: object, properties: { order: { $ref: Order } } }
+```
+
+A type is a schema name (`Order`), an array of one (`Order[]`), or another component's schema
+(`catalog.Item`), which is allowed only if this component may use that one. `$ref` inside a schema works
+the same way. Unbent checks that every type and reference resolves (UNBENT-070), that every consumed
+event has a publisher (UNBENT-071) and that no operation, or HTTP method and path, is declared twice
+(UNBENT-072). `unbent api orders --openapi` writes OpenAPI 3.1 for the HTTP operations, and
+`--json-schema` a JSON Schema (2020-12) bundle with every schema the component uses, other components'
+included. `unbent diff` marks API changes that break callers: a removed operation, event or field, a new
+required field, a changed type, method or path.
+
+## Flows and state machines
+
+```yaml
+component:
+  id: orders
+  dependencies:
+    allowed: [billing]
+  flows:
+    - name: place-order
+      description: A customer places an order and pays for it.
+      actors: [client]                    # participants that are not components
+      steps:
+        - "client -> orders: placeOrder(Order)"
+        - "orders -> billing: charge(Invoice)"
+        - "billing --> orders: Receipt"   # --> is a reply
+        - "orders --> client: Confirmation"
+  states:
+    - name: Order
+      initial: draft
+      final: [delivered, cancelled]
+      transitions:
+        - "draft -> placed: place"
+        - "placed -> paid: pay"
+        - "paid -> delivered: deliver"
+        - "placed -> cancelled: cancel"
+```
+
+A flow is a sequence diagram written as steps. A call between two components must be one the caller's
+contract allows (UNBENT-090); a participant must be a component or one of the flow's actors, and a
+call written `name(…)` to a component with an `api` must name one of its operations (UNBENT-091). A
+state machine's states must all be reachable from `initial`, a state with no way out must be `final`,
+and one event may not lead from a state to two places (UNBENT-092); list `states` to have transitions
+to anything else reported. Flows a component takes part in, and its state machines, go into the
+agent's task context. `unbent flow` lists them; `unbent flow orders place-order` draws one as Mermaid;
+`unbent document` includes them.
+
+## Decisions and requirements
+
+```yaml
+component:
+  id: orders
+  decisions: [ADR-0003]
+```
+
+Architecture decision records live as Markdown in `docs/adr/` (or `docs/decisions/`, `doc/adr/`, `adr/`,
+`decisions/`, `architecture/decisions/`). Front matter is read when present:
+
+```markdown
+---
+id: ADR-0003
+title: Orders publish events instead of calling billing
+status: accepted          # proposed | accepted | rejected | deprecated | superseded
+date: 2026-12-23
+components: [orders, billing]
+---
+```
+
+Records without front matter work too: the id comes from an `ADR-n:` heading or the number in the
+file name, the status from a `Status:` line or a `## Status` section, components from a `Components:`
+line. A decision is about a component when the record names it or the contract lists it. Accepted and
+proposed decisions go into the agent's task context, with the instruction to say so rather than work
+around one. `unbent adr new "Title" --component orders` starts a numbered record; `unbent adr` lists them.
+
+Requirements live in `.unbent-requirements.yaml` and point at the components that meet them and the
+verification checks that show it:
+
+```yaml
+requirements:
+  - id: REQ-12
+    title: An order is never charged twice
+    components: [orders, billing]
+    verified_by: [billing:tests]
+```
+
+`unbent trace` follows each requirement to its components' current verification: it is *met* when
+every component's current verification passed and every named check passed in it. `--strict` exits 1
+otherwise. UNBENT-080 to 082 report decisions, contracts and requirements that name what doesn't exist.
+
+## Entry points
+
+```yaml
+component:
+  id: cli
+  entry: true
+```
+
+`entry: true` marks a component that runs on its own: a CLI, a server, an app, an extension. Design
+checks (`unbent design`, plan approval) start from entry points: a component nothing that runs uses,
+directly or through others, is *unreachable*, and building it is wasted work. Frameworks' entry points
+are found without the field: Next.js routes and pages (`app/**/page.tsx`, `route.ts`, `pages/**`), Django
+(`urls.py`, `wsgi.py`, `asgi.py`, `manage.py`) and Python `__main__.py`. `entry: false` overrides that. With
+no entry points at all, reachability is not checked.
+
 ## Docstrings
 
 Unbent reads each class, function and method's documentation: the Python docstring, or the JSDoc
@@ -186,7 +331,9 @@ in the inspector and on hover; `unbent structure --adopt` copies its first parag
   its parent folders, up to the workspace root. Imports inside docstrings and comments are ignored.
 - **JavaScript/TypeScript:** `import … from`, `export … from`, `import()`, `require()`. Relative
   specifiers are internal; bare specifiers are packages.
-- Not resolved: `tsconfig` path aliases, Python namespace tricks (`importlib`, `__import__`), dynamic strings.
+- Resolved since 1.5: `tsconfig`/`jsconfig` `paths`, `baseUrl` and `extends`; npm, yarn and pnpm workspace packages;
+  `importlib.import_module` and `__import__` with a literal name. Not resolved: names built at run time
+  (record runtime traces for those, see [rules](rules.md)).
 - An implementation path nested inside another component's path belongs to the nested component.
 
 ## Excluding folders
@@ -200,4 +347,32 @@ benchmarks/fixtures/
 vendor/
 ```
 
-Unbent then reads no contracts from them, doesn't propose them as components, and doesn't report their code as uncovered, either as drift or in the evidence gate. Lines are folder paths, not glob patterns; `#` starts a comment.
+Unbent then reads no contracts from them, doesn't propose them as components, and doesn't report their code as uncovered, either as drift or in the evidence gate. `#` starts a comment.
+
+### Generated code and frameworks
+
+A line with `*` or `?` is a glob, relative to the root (`**` crosses folders, `*` does not). Matching
+files are also left out of the dependency checks, which suits generated code that imports whatever it
+needs. A line starting with `@` names a preset:
+
+| Preset | Leaves out |
+| --- | --- |
+| `@generated` | protobuf and gRPC stubs (`*_pb2.py`, `*_pb.js`, `*.pb.ts`), `*.generated.*`, `*.gen.ts`, `__generated__/` and `generated/` folders |
+| `@django` | `migrations/` folders |
+| `@nextjs` | `next-env.d.ts` and the `.next/` and `out/` build output |
+
+```gitignore
+# .unbentignore
+@generated
+@django
+**/fixtures/**
+```
+
+`unbent import` suggests the presets a repository looks like it needs (Django: `manage.py` or `apps.py`;
+Next.js: `next.config.*`; generators: generated files present), and writes them with `--write` when there
+is no `.unbentignore` yet. It never edits an existing one: `.unbentignore` is a protected file, and a
+change to it needs a policy owner's approval in the release gate, which also analyzes with the base
+branch's ignore file. An unknown preset leaves nothing out.
+
+A file an agent writes is checked even when its name matches: naming a file `x.generated.ts` does not
+get it past the checks. A changed file a component owns still needs evidence in the gate.

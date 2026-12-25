@@ -26,6 +26,21 @@ const LOOP = [
 
 const WORKFLOWS = [
   {
+    name: 'Mission', cmd: 'unbent mission run shop --isolate-agents',
+    steps: [
+      ['From a PRD to milestones', 'The requirements document becomes milestones and task graphs, approved by a person before anything runs.',
+        [['p', '$ unbent mission draft docs/prd/orders.md --out mission.yaml'], ['o', 'Wrote mission.yaml: 2 milestones, 3 tasks.'], ['p', '$ unbent mission start mission.yaml && unbent mission approve shop --by Ana'], ['o', 'Mission shop: approved, approved by Ana.']]],
+      ['Agents in isolated workers', 'Claude Code and Codex take the tasks as their dependencies pass, each in a sandbox that keeps contracts out of reach.',
+        [['p', '$ unbent mission run shop --isolate-agents'], ['d', '[store] claude › worker (sandbox-exec), contracts read-only'], ['d', '[api]   codex  › waits for store'], ['o', '✓ store passed · verification passed']]],
+      ['They talk instead of guessing', 'A question holds the mission until a person answers; findings reach every later task.',
+        [['w', 'api › request_clarification: Soft-delete orders?'], ['', 'Mission held: 1 open question.'], ['p', '$ unbent mission answer msg-3f2a "Yes, keep deleted_at."'], ['o', '✓ api passed']]],
+      ['Defects repaired by another agent', 'A failure is registered; a different agent repairs it and Unbent verifies the repair itself.',
+        [['e', 'def-91c0 test api: 2 tests failed'], ['p', '$ unbent defects repair def-91c0 --agents claude,codex'], ['o', "def-91c0: repaired — claude passed, Unbent's verification passed"]]],
+      ['Ready, then a draft PR', 'The readiness gate reads only the record; the pull request is a draft a person merges.',
+        [['p', '$ unbent mission report shop'], ['o', 'Ready to release. Mission completed.'], ['p', '$ unbent mission commit shop && unbent mission pr shop'], ['o', 'Draft pull request opened with the assurance report.']]]
+    ]
+  },
+  {
     name: 'Governed task', cmd: 'unbent task intent-router "Route free-text requests" --engine claude',
     steps: [
       ['Compile the context', 'The router’s contract, its allowed neighbours and its constraints become the agent’s brief.',
@@ -199,7 +214,7 @@ const W = 180, H = 62;
 
 const INSTALL = [
   ['Download the package', 'Use the button on this page. It holds the extension, the CLI and the MCP server.', null],
-  ['Install it in VS Code', 'Or use Extensions › … › Install from VSIX.', 'code --install-extension unbent-1.3.0.vsix'],
+  ['Install it in VS Code', 'Or use Extensions › … › Install from VSIX.', 'code --install-extension unbent-2.0.0.vsix'],
   ['Start the architecture', 'Design from scratch, draft from code, or map with an agent: all three are in the Unbent view.', null],
   ['Connect your agents', 'Run “Connect Coding Agents (MCP)”. Claude Code also gets the edit and Stop hooks.', null],
   ['Explore and build', 'Run “Show Architecture”: switch between system, modules, classes and functions, design, generate code, and watch your agents work.', null],
@@ -209,10 +224,18 @@ const INSTALL = [
 const FEATURES = [
   ['Least privilege for agents', 'Agents declare a plan; you approve it on the diagram. Writes outside it are refused before they land.', 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM9 12l2 2 4-4'],
   ['Prevented, not reported', 'An edit that would add a forbidden dependency or LLM call is refused before it is written.', 'M12 8v5M12 16.5v.5M10.3 3.8 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z'],
-  ['Parallel agents', 'One agent per component, each in its own worktree, merged and checked together. Follow them live.', 'M4 6h16M4 12h16M4 18h16M8 4v4M14 10v4M10 16v4'],
+  ['Missions from a PRD', 'A requirements document becomes milestones, each a persistent task graph. Agents message each other, ask instead of guessing, and share what they learn.', 'M4 4h16v4H4zM4 10h10v4H4zM4 16h6v4H4z'],
+  ['Mixed agents, one task graph', 'Claude Code, Codex and Copilot in parallel, routed by capability and budget. A crashed or stalled task is taken back and tried again.', 'M4 6h16M4 12h16M4 18h16M8 4v4M14 10v4M10 16v4'],
+  ['Isolated workers', 'Each agent runs in the operating system’s sandbox: it writes only its worktree, contracts and acceptance tests are read-only, and it sees only its own credentials. One command stops them all.', 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4'],
+  ['Repair and review', 'A failure becomes a defect another agent repairs, verified by Unbent itself. Reviewers are never authors, and failing checks outrank any reviewer.', 'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z'],
+  ['Flight recorder', 'One timeline of every edit, refusal, message, defect, repair and review, each linked to what caused it. Exports are redacted and tamper-evident.', 'M12 7v5l3 3M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z'],
+  ['Governed documentation', 'Documents are part of the contract: an invented endpoint, a doc left behind by an interface change, a failing example or a rewritten requirement blocks completion.', 'M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4'],
+  ['Mission Control', 'The task graph, messages, interventions and the record in one page, in the editor or the browser. A readiness gate decides when a mission becomes a draft pull request.', 'M3 4h18v12H3zM8 20h8M12 16v4'],
   ['Runtime conformance', 'Traces show the calls imports hide: undeclared calls, LLM calls, p95 latency over budget.', 'M3 12h4l3-8 4 16 3-8h4'],
   ['Architecture explorer', 'System, modules, classes and functions, with links between them, docstrings, history and a minimap.', 'M3 12h4M17 12h4M12 3v4M12 17v4M8 8l8 8M16 8l-8 8'],
   ['Design to functions', 'Design modules, classes and method signatures, then generate the skeletons or have an agent build them.', 'M4 4h6v6H4zM14 4h6v6h-6zM9 14h6v6H9zM7 10v2h10v-2M12 12v2'],
+  ['Governance Monitor', 'Every refusal is recorded with what came next: corrected, repeated, bypassed. First-pass compliance and recovery time, by category and agent.', 'M3 12h4l3-8 4 16 3-8h4M3 21h18'],
+  ['Policy modes', 'Observe, assist or strict. Protected files (CI, hook settings, the policy) need an owner, and agents cannot approve their own work.', 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM12 9v4M12 16v.5'],
   ['Contract governance', 'Loosening a contract needs an approval from one of its owners, bound to its exact content.', 'M7 3h7l4 4v14H7zM14 3v4h4M10 13l2 2 3-3'],
   ['Signed evidence ledger', 'Hash-chained and Ed25519-signed: who changed what, what was verified and when, tamper-evident.', 'M6 3h12v18l-6-4-6 4z'],
   ['Compliance export', 'Ledger, plans and approvals mapped to SOC 2, ISO/IEC 42001 and EU AI Act controls, with gaps named.', 'M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4'],
