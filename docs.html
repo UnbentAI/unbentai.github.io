@@ -30,7 +30,7 @@
 </header>
 
 <div class="docs-hero band">
-  <p class="eyebrow">Documentation · Unbent 2.0.0</p>
+  <p class="eyebrow">Documentation · Unbent 2.2.0</p>
   <h1>Everything you need to put agents under contract.</h1>
   <p class="sub">Start with <a href="#getting-started">Getting started</a> to bring an existing codebase under Unbent in about 30 minutes, then use the rest as reference.</p>
   <div class="quick">
@@ -45,11 +45,12 @@
     <a class="qcard" href="#cross-repo"><i>09</i><b>Across repositories</b><span>7 sections</span></a>
     <a class="qcard" href="#assurance"><i>10</i><b>Engineering assurance</b><span>10 sections</span></a>
     <a class="qcard" href="#reference"><i>11</i><b>Reference</b><span>7 sections</span></a>
-    <a class="qcard" href="#api"><i>12</i><b>Stable API</b><span>3 sections</span></a>
-    <a class="qcard" href="#stability"><i>13</i><b>Compatibility and support</b><span>7 sections</span></a>
-    <a class="qcard" href="#security-tests"><i>14</i><b>Security tests</b><span>4 sections</span></a>
-    <a class="qcard" href="#patterns"><i>15</i><b>Pattern library</b><span>10 sections</span></a>
-    <a class="qcard" href="#troubleshooting"><i>16</i><b>Troubleshooting</b><span>9 sections</span></a>
+    <a class="qcard" href="#sdk"><i>12</i><b>Agent adapter SDK</b><span>4 sections</span></a>
+    <a class="qcard" href="#api"><i>13</i><b>Stable API</b><span>3 sections</span></a>
+    <a class="qcard" href="#stability"><i>14</i><b>Compatibility and support</b><span>7 sections</span></a>
+    <a class="qcard" href="#security-tests"><i>15</i><b>Security tests</b><span>4 sections</span></a>
+    <a class="qcard" href="#patterns"><i>16</i><b>Pattern library</b><span>10 sections</span></a>
+    <a class="qcard" href="#troubleshooting"><i>17</i><b>Troubleshooting</b><span>9 sections</span></a>
   </div>
 </div>
 
@@ -69,11 +70,12 @@
 <li class="grp" data-doc="cross-repo"><a class="doc-link" href="#cross-repo"><i>09</i>Across repositories</a><ul><li><a href="#cross-repo-publish-unbent-export">Publish: unbent export</a></li><li><a href="#cross-repo-depend-dependencies-external">Depend: dependencies.external</a></li><li><a href="#cross-repo-fetch-and-lock-unbent-remote-update">Fetch and lock: unbent remote update</a></li><li><a href="#cross-repo-imports-and-runtime-calls">Imports and runtime calls</a></li><li><a href="#cross-repo-the-gate">The gate</a></li><li><a href="#cross-repo-before-a-release-the-provider-s-side">Before a release: the provider's side</a></li><li><a href="#cross-repo-on-the-diagram">On the diagram</a></li></ul></li>
 <li class="grp" data-doc="assurance"><a class="doc-link" href="#assurance"><i>10</i>Engineering assurance</a><ul><li><a href="#assurance-verification-adapters">Verification adapters</a></li><li><a href="#assurance-quality-gates">Quality gates</a></li><li><a href="#assurance-security-classification">Security classification</a></li><li><a href="#assurance-interface-contract-tests">Interface contract tests</a></li><li><a href="#assurance-isolated-execution">Isolated execution</a></li><li><a href="#assurance-performance-baselines">Performance baselines</a></li><li><a href="#assurance-mutation-testing">Mutation testing</a></li><li><a href="#assurance-crash-recovery">Crash recovery</a></li><li><a href="#assurance-failure-injection">Failure injection</a></li><li><a href="#assurance-release-evidence">Release evidence</a></li></ul></li>
 <li class="grp" data-doc="reference"><a class="doc-link" href="#reference"><i>11</i>Reference</a><ul><li><a href="#reference-vs-code-commands">VS Code commands</a></li><li><a href="#reference-the-command-line">The command line</a></li><li><a href="#reference-mcp-tools">MCP tools</a></li><li><a href="#reference-files-unbent-reads-and-writes">Files Unbent reads and writes</a></li><li><a href="#reference-environment-variables">Environment variables</a></li><li><a href="#reference-troubleshooting">Troubleshooting</a></li><li><a href="#reference-frequently-asked">Frequently asked</a></li></ul></li>
-<li class="grp" data-doc="api"><a class="doc-link" href="#api"><i>12</i>Stable API</a><ul><li><a href="#api-contract-schema">Contract schema</a></li><li><a href="#api-command-line">Command line</a></li><li><a href="#api-mcp-tools">MCP tools</a></li></ul></li>
-<li class="grp" data-doc="stability"><a class="doc-link" href="#stability"><i>13</i>Compatibility and support</a><ul><li><a href="#stability-what-stays-stable-in-2-x">What stays stable in 2.x</a></li><li><a href="#stability-what-may-change-in-a-minor-release">What may change in a minor release</a></li><li><a href="#stability-deprecation">Deprecation</a></li><li><a href="#stability-supported-platforms">Supported platforms</a></li><li><a href="#stability-release-channels">Release channels</a></li><li><a href="#stability-verifying-a-release">Verifying a release</a></li><li><a href="#stability-support">Support</a></li></ul></li>
-<li class="grp" data-doc="security-tests"><a class="doc-link" href="#security-tests"><i>14</i>Security tests</a><ul><li><a href="#security-tests-what-the-agent-may-not-do">What the agent may not do</a></li><li><a href="#security-tests-the-attempts">The attempts</a></li><li><a href="#security-tests-known-limits">Known limits</a></li><li><a href="#security-tests-running-them">Running them</a></li></ul></li>
-<li class="grp" data-doc="patterns"><a class="doc-link" href="#patterns"><i>15</i>Pattern library</a><ul><li><a href="#patterns-layered">Layered</a></li><li><a href="#patterns-clean-architecture">Clean architecture</a></li><li><a href="#patterns-hexagonal-ports-and-adapters">Hexagonal (ports and adapters)</a></li><li><a href="#patterns-modular-monolith">Modular monolith</a></li><li><a href="#patterns-event-driven">Event-driven</a></li><li><a href="#patterns-llm-gateway">LLM gateway</a></li><li><a href="#patterns-rag-pipeline">RAG pipeline</a></li><li><a href="#patterns-intent-routing">Intent routing</a></li><li><a href="#patterns-agent-harness">Agent harness</a></li><li><a href="#patterns-multi-agent-orchestration">Multi-agent orchestration</a></li></ul></li>
-<li class="grp" data-doc="troubleshooting"><a class="doc-link" href="#troubleshooting"><i>16</i>Troubleshooting</a><ul><li><a href="#troubleshooting-the-gate-fails">The gate fails</a></li><li><a href="#troubleshooting-an-agent-was-refused">An agent was refused</a></li><li><a href="#troubleshooting-this-shell-belongs-to-a-coding-agent">&quot;This shell belongs to a coding agent&quot;</a></li><li><a href="#troubleshooting-the-agent-isn-t-governed-no-refusals-no-evidence">The agent isn't governed: no refusals, no evidence</a></li><li><a href="#troubleshooting-commands-hang-with-no-output">Commands hang with no output</a></li><li><a href="#troubleshooting-a-run-was-interrupted">A run was interrupted</a></li><li><a href="#troubleshooting-windows">Windows</a></li><li><a href="#troubleshooting-analysis-looks-wrong">Analysis looks wrong</a></li><li><a href="#troubleshooting-exit-codes">Exit codes</a></li></ul></li>
+<li class="grp" data-doc="sdk"><a class="doc-link" href="#sdk"><i>12</i>Agent adapter SDK</a><ul><li><a href="#sdk-an-adapter">An adapter</a></li><li><a href="#sdk-attaching-unbent-the-host">Attaching Unbent: the host</a></li><li><a href="#sdk-the-conformance-kit">The conformance kit</a></li><li><a href="#sdk-stability">Stability</a></li></ul></li>
+<li class="grp" data-doc="api"><a class="doc-link" href="#api"><i>13</i>Stable API</a><ul><li><a href="#api-contract-schema">Contract schema</a></li><li><a href="#api-command-line">Command line</a></li><li><a href="#api-mcp-tools">MCP tools</a></li></ul></li>
+<li class="grp" data-doc="stability"><a class="doc-link" href="#stability"><i>14</i>Compatibility and support</a><ul><li><a href="#stability-what-stays-stable-in-2-x">What stays stable in 2.x</a></li><li><a href="#stability-what-may-change-in-a-minor-release">What may change in a minor release</a></li><li><a href="#stability-deprecation">Deprecation</a></li><li><a href="#stability-supported-platforms">Supported platforms</a></li><li><a href="#stability-release-channels">Release channels</a></li><li><a href="#stability-verifying-a-release">Verifying a release</a></li><li><a href="#stability-support">Support</a></li></ul></li>
+<li class="grp" data-doc="security-tests"><a class="doc-link" href="#security-tests"><i>15</i>Security tests</a><ul><li><a href="#security-tests-what-the-agent-may-not-do">What the agent may not do</a></li><li><a href="#security-tests-the-attempts">The attempts</a></li><li><a href="#security-tests-known-limits">Known limits</a></li><li><a href="#security-tests-running-them">Running them</a></li></ul></li>
+<li class="grp" data-doc="patterns"><a class="doc-link" href="#patterns"><i>16</i>Pattern library</a><ul><li><a href="#patterns-layered">Layered</a></li><li><a href="#patterns-clean-architecture">Clean architecture</a></li><li><a href="#patterns-hexagonal-ports-and-adapters">Hexagonal (ports and adapters)</a></li><li><a href="#patterns-modular-monolith">Modular monolith</a></li><li><a href="#patterns-event-driven">Event-driven</a></li><li><a href="#patterns-llm-gateway">LLM gateway</a></li><li><a href="#patterns-rag-pipeline">RAG pipeline</a></li><li><a href="#patterns-intent-routing">Intent routing</a></li><li><a href="#patterns-agent-harness">Agent harness</a></li><li><a href="#patterns-multi-agent-orchestration">Multi-agent orchestration</a></li></ul></li>
+<li class="grp" data-doc="troubleshooting"><a class="doc-link" href="#troubleshooting"><i>17</i>Troubleshooting</a><ul><li><a href="#troubleshooting-the-gate-fails">The gate fails</a></li><li><a href="#troubleshooting-an-agent-was-refused">An agent was refused</a></li><li><a href="#troubleshooting-this-shell-belongs-to-a-coding-agent">&quot;This shell belongs to a coding agent&quot;</a></li><li><a href="#troubleshooting-the-agent-isn-t-governed-no-refusals-no-evidence">The agent isn't governed: no refusals, no evidence</a></li><li><a href="#troubleshooting-commands-hang-with-no-output">Commands hang with no output</a></li><li><a href="#troubleshooting-a-run-was-interrupted">A run was interrupted</a></li><li><a href="#troubleshooting-windows">Windows</a></li><li><a href="#troubleshooting-analysis-looks-wrong">Analysis looks wrong</a></li><li><a href="#troubleshooting-exit-codes">Exit codes</a></li></ul></li>
     </ul>
   </aside>
   <main class="content" id="content">
@@ -674,7 +676,7 @@ contract and keeps its comments. Use it when the architecture really should chan
 </section>
 <section class="doc" id="sec-agents" data-doc="agents">
 <h1 id="agents">Working with coding agents</h1>
-<p>Unbent does not replace Claude Code, Codex or Copilot. It gives them the architecture through MCP,
+<p>Unbent does not replace Claude Code, Codex, Copilot or Antigravity. It gives them the architecture through MCP,
 checks what they write and records evidence. There are three levels of integration. Use as many as you like.</p>
 <h2 id="agents-1-mcp-server-agents-can-ask"><a class="anchor" href="#agents-1-mcp-server-agents-can-ask" aria-label="Link to this section">#</a>1. MCP server: agents can ask</h2>
 <p><strong>Unbent: Connect Coding Agents (MCP)</strong> in the Unbent view&#39;s title bar sets this up:</p>
@@ -747,7 +749,12 @@ refused; what would have been is recorded (<a href="#governance">Policy and inte
 <div class="codeblock"><div class="cb-bar"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>unbent task intent-router &quot;Route free-text billing questions to the billing agent&quot; --engine claude
 unbent task intent-router &quot;…&quot; --engine codex --cycles 2
 unbent task intent-router &quot;…&quot; --engine copilot
-unbent task intent-router &quot;…&quot; --engine &quot;cmd:./my-agent.sh&quot;   # any command; prompt in $UNBENT_PROMPT</code></pre></div>
+unbent task intent-router &quot;…&quot; --engine antigravity
+unbent task intent-router &quot;…&quot; --engine &quot;cmd:./my-agent.sh&quot;   # any command; prompt in $UNBENT_PROMPT
+unbent task intent-router &quot;…&quot; --engine module:./my-agent.js   # an adapter written with the SDK</code></pre></div>
+<p>For another agent, write an adapter with the <a href="#sdk">agent adapter SDK</a>: Unbent then runs it like the
+built-in ones, attaches its MCP server and hooks where the agent supports them, and <code>unbent agents check</code>
+tells you whether the adapter keeps the contract.</p>
 <p>What happens:</p>
 <ol>
 <li>Unbent builds a task scoped to the component (<code>implementation.path</code> and <code>implementation.tests</code>) and to
@@ -769,7 +776,9 @@ and an owner approves the new dependency before <code>unbent contracts check</co
 <li>It runs the agent headless. Claude Code runs as <code>claude -p</code> with <code>acceptEdits</code>, the Unbent MCP server,
 the edit hook, and a pre-edit hook that makes <code>.unbent.yaml</code> read-only. Codex runs as <code>codex exec</code> in the
 workspace-write sandbox with the MCP server and the same hooks, passed for the run only. GitHub Copilot runs as <code>copilot -p</code> with the MCP server and the same hooks, put
-in <code>.github/hooks/</code> for the run and removed afterwards.
+in <code>.github/hooks/</code> for the run and removed afterwards. Google Antigravity runs as <code>agy -p</code> with the MCP
+server, put in <code>.agents/mcp_config.json</code> for the run and removed afterwards. It has no hooks, so Unbent
+checks its work after each round, not each edit.
 The agent does not verify or submit evidence in a task run. When it stops, Unbent verifies every
 component it changed, alongside the task&#39;s acceptance checks, and records the evidence itself.
 Generated files (bytecode, caches, installed packages) never count as changes.</li>
@@ -798,7 +807,8 @@ or when its blast radius reaches <code>architecture.blast_radius</code>. The pol
 changes made by shell commands or by agents without hooks.</p>
 <p>It is granted when all of these hold:</p>
 <ul>
-<li>the contract of the task&#39;s component already lets it use the other one;</li>
+<li>the contract of the task&#39;s component already lets it use the other one, or that of a component in the
+task&#39;s scope because it uses the task&#39;s component;</li>
 <li>the other component has no <code>security.classification</code>, and the policy does not protect its files;</li>
 <li>fewer components depend on it than the policy&#39;s <code>architecture.blast_radius</code>, if that is set;</li>
 <li>no other agent is changing it at the moment;</li>
@@ -920,7 +930,9 @@ recently they happened and how well they match the task. Parallel parts, which r
 and add to the repository&#39;s memory. <code>unbent memory</code> lists it; <code>unbent memory forget &lt;id&gt;</code> drops a note.</p>
 <p><strong>What each agent supports.</strong> <code>unbent agents</code> asks each installed agent for its version and states what
 Unbent can do with it: Claude Code supports everything; Codex and the Copilot CLI check shell commands
-only where their hooks see them, and Codex reports tokens but not cost. A <code>cmd:</code> engine gets the compiled
+only where their hooks see them, and Codex reports tokens but not cost. Antigravity has no hooks: Unbent checks
+what it changed after each round. Isolated on macOS, it cannot run commands itself, and it needs the default
+network setting (<code>all</code>). A <code>cmd:</code> engine gets the compiled
 context and nothing else, since Unbent cannot see inside it.</p>
 <p><strong>What governance costs, measured.</strong> Every hook call records how long the agent waited for it (the whole
 hook process) and how much text it sent back; every MCP tool result and governed prompt records its
@@ -1021,6 +1033,7 @@ agents:
   claude: { max: 2 }                 # at most two parts at once
   codex: { max: 1, maxCostUsd: 2 }   # and a hard budget per part on this agent
   copilot: {}
+  antigravity: {}
 parts:
   - { component: agent-registry, task: Register a refunds-agent, engine: codex }
   - { component: intent-router, task: Route refund requests, requires: [preEditRefusal, holdUntilEvidence] }
@@ -1254,7 +1267,8 @@ committing gives an audit trail in history, ignoring keeps diffs clean.</p>
 <section class="doc" id="sec-autonomy" data-doc="autonomy">
 <h1 id="autonomy">Autonomy: missions that run by themselves</h1>
 <p><code>unbent autopilot</code> runs a mission without anyone at the keyboard. Unbent holds the facts, the decisions,
-the permissions and the state of the work. Claude Code, Codex and Copilot do the thinking and the talking.</p>
+the permissions and the state of the work. Claude Code, Codex, Copilot and
+Antigravity do the thinking and the talking.</p>
 <div class="codeblock"><div class="cb-bar"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>unbent autopilot start assaultlab.yaml
 unbent autopilot status</code></pre></div>
 <p>The supervisor runs in the background. It goes on when you close the terminal or VS Code, and starts again
@@ -1275,6 +1289,7 @@ agents:
   claude: { max: 1 }
   codex: { max: 1 }
   copilot: { max: 1 }
+  antigravity: { max: 1 }
 coordination:
   parallel: true
   live_messaging: true
@@ -1384,7 +1399,7 @@ fails. A mission with one agent has no independent reviewer: add a second agent,
 contract&#39;s rules to make a check pass, or answer questions about security, money, production or personal data.
 Those wait for you in <code>unbent autopilot status</code>.</p>
 <h2 id="autonomy-ask-any-assistant"><a class="anchor" href="#autonomy-ask-any-assistant" aria-label="Link to this section">#</a>Ask any assistant</h2>
-<p>Fourteen read-only MCP tools give the facts, and Claude, Codex and Copilot get the same ones:
+<p>Fourteen read-only MCP tools give the facts, and Claude, Codex, Copilot and Antigravity get the same ones:
 <code>get_my_status</code>, <code>get_agent_status</code>, <code>get_workforce_status</code>, <code>get_mission_progress</code>, <code>get_recent_activity</code>,
 <code>get_blockers</code>, <code>get_agent_conversations</code>, <code>get_engineering_decisions</code>, <code>get_interventions</code>,
 <code>get_recovery_status</code>, <code>get_budget_status</code>, <code>get_delivery_forecast</code>, <code>get_release_readiness</code>, <code>get_mission_summary</code>.</p>
@@ -1441,7 +1456,7 @@ brings the paths in the folder&#39;s existing agent settings up to date. It adds
 <h2 id="enterprise-installing"><a class="anchor" href="#enterprise-installing" aria-label="Link to this section">#</a>Installing</h2>
 <ul>
 <li><strong>From the Marketplace:</strong> <code>unbentai.unbent</code>.</li>
-<li><strong>Without internet:</strong> <code>code --install-extension unbent-2.0.0.vsix</code>. The package holds everything the extension,
+<li><strong>Without internet:</strong> <code>code --install-extension unbent-2.2.0.vsix</code>. The package holds everything the extension,
 the command line and the MCP server need. Installing and starting it downloads nothing.</li>
 <li><strong>Managed:</strong> VS Code&#39;s <code>extensions.allowed</code> setting can allow <code>unbentai.unbent</code>, or one version of it, through
 your device management. Unbent has no policies of its own there. Its rules live in the repository, in
@@ -2021,6 +2036,7 @@ alias unbent='node &quot;$(ls -d ~/.vscode/extensions/unbentai.unbent-* | sort -
 <div class="tbl"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>unbent init [dir] [--mode m] [--agents claude,copilot,codex|none] [--no-draft] [--precommit] [--ci github,…] [--dry-run] [--json]</code></td><td>One-step setup: detect languages, frameworks and installed agents; draft contracts from the code; write the mode; connect the agents; run the first analysis. Agents may not run it.</td></tr>
 <tr><td><code>unbent doctor [dir] [--json]</code></td><td>Health check: Node, git, parsers, policy, contracts, agent configuration, Forma names to migrate, <code>.unbent/</code>, interrupted runs, the ledger, keys, verification tools. Each problem with its fix; exits 1 on a problem.</td></tr>
 <tr><td><code>unbent doctor [dir] --bundle [--out &lt;file&gt;]</code></td><td>Write a diagnostic bundle for a bug report (default <code>.unbent/diagnostics/</code>): versions, platform, the health check, component ids and kinds, rule codes with file and line, counts. No source code, contract text, evidence content or environment values; paths are relative and secrets are redacted. Nothing is sent anywhere.</td></tr>
+<tr><td><code>unbent agents check &lt;engine&gt; [--run] [--timeout s] [--json]</code></td><td>The <a href="#sdk">SDK</a> conformance kit for an engine (<code>claude</code>, <code>codex</code>, <code>copilot</code>, <code>cmd:&lt;command&gt;</code> or <code>module:&lt;file&gt;</code>): shape, availability and capabilities; with <code>--run</code>, also a short run and a cancelled one.</td></tr>
 <tr><td><code>unbent example [list]</code> · <code>unbent example &lt;id&gt; &lt;dir&gt;</code></td><td>List the example projects, or copy one to a new folder: <code>tutorial-shop</code> (TypeScript, one deliberate violation, a README tutorial) or <code>agent-platform</code> (Python). No state is copied.</td></tr>
 <tr><td><code>unbent migrate [dir] [--dry-run] [--json]</code></td><td>Upgrade a repository written for an earlier release: <code>*.forma.yaml</code> → <code>*.unbent.yaml</code>, <code>.forma/</code> → <code>.unbent/</code>, <code>forma-ignore: FORMA-…</code> → <code>unbent-ignore: UNBENT-…</code>, <code>forma.*</code> VS Code settings, the <code>forma</code> MCP server in <code>.mcp.json</code> and Codex, <code>.gitignore</code>. Idempotent; says what to do by hand (old hooks, <code>FORMA_*</code> variables). Agents may only dry-run it.</td></tr>
 <tr><td><code>unbent status [dir]</code></td><td>Where things stand: the architecture, the active plan, evidence and the ledger, contract changes and runtime traces, then what to do next.</td></tr>
@@ -2182,6 +2198,66 @@ Python, TypeScript and JavaScript imports are checked. Contracts, verification c
 <p><strong>Does it work with Copilot or Cursor?</strong>
 Any agent that supports MCP can use the Unbent tools. The edit and Stop hooks are specific to Claude Code.</p>
 </section>
+<section class="doc" id="sec-sdk" data-doc="sdk">
+<h1 id="sdk">Agent adapter SDK</h1>
+<p>Unbent drives Claude Code, GitHub Copilot CLI, Codex and Google Antigravity itself. To use another coding agent in governed
+tasks (<code>unbent task</code>, <code>unbent architect</code>, <code>unbent parallel</code>, benchmarks), write an adapter with
+<code>@unbent/agent-sdk</code> (in <code>sdk/</code>) and pass it as <code>--engine module:&lt;file&gt;</code>:</p>
+<div class="codeblock"><div class="cb-bar"><span>sh</span><button class="copy" type="button">Copy</button></div><pre><code>unbent task billing &quot;Add refunds&quot; --engine module:./adapters/my-agent.js
+unbent agents check module:./adapters/my-agent.js          # shape and capabilities
+unbent agents check module:./adapters/my-agent.js --run    # also a short run and a cancelled one</code></pre></div>
+<p>Any agent can also use Unbent without an adapter, through its MCP server (see <a href="#agents">Working with
+agents</a>). An adapter is for when Unbent should run the agent: start it, give it the task with
+the architecture context, check its work and send problems back until it complies.</p>
+<p>The <code>@unbent/agent-sdk</code> package is not on npm yet. An adapter does not need it: a plain object with the
+members below works too.</p>
+<h2 id="sdk-an-adapter"><a class="anchor" href="#sdk-an-adapter" aria-label="Link to this section">#</a>An adapter</h2>
+<p>A CommonJS module that exports an <code>Engine</code>, or a function that receives the <code>EngineHost</code> and returns
+one. <code>sdk/examples/stdin-agent.js</code> is a complete example to copy.</p>
+<div class="codeblock"><div class="cb-bar"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code>const { defineEngine, MINIMAL_CAPABILITIES } = require('@unbent/agent-sdk');
+
+module.exports = (host) =&gt; defineEngine({
+  id: 'my-agent',
+  label: 'My agent',
+  async available() { /* is it installed? */ },
+  async capabilities() { return { ...MINIMAL_CAPABILITIES, mcp: true }; },
+  async run(input) { /* run it in input.root with input.prompt; return an EngineRunResult */ },
+});</code></pre></div>
+<div class="tbl"><table><thead><tr><th>Member</th><th>What it must do</th></tr></thead><tbody><tr><td><code>id</code>, <code>label</code></td><td>A short lowercase id and a name for reports. Unbent shows the id as <code>module:&lt;id&gt;</code>.</td></tr>
+<tr><td><code>available()</code></td><td>Resolve to <code>true</code> when the agent is installed and usable here.</td></tr>
+<tr><td><code>run(input)</code></td><td>Run the agent non-interactively in <code>input.root</code> with <code>input.prompt</code>, and resolve to an <code>EngineRunResult</code>. Stop within <code>input.timeoutMs</code> (set <code>timedOut</code>), and stop it and everything it started when <code>input.signal</code> aborts. Do not throw for an agent failure: report it with <code>ok: false</code>.</td></tr>
+<tr><td><code>capabilities()</code></td><td>Optional. What the agent supports under Unbent; <code>unbent agents</code> shows it.</td></tr></tbody></table></div>
+<p><code>run(input)</code> gets: <code>root</code>, <code>prompt</code> (the task and the compiled architecture context), <code>governed</code>,
+<code>timeoutMs</code>, and optionally <code>model</code>, <code>extraAllowedTools</code>, <code>mode</code> (<code>task</code> or <code>architect</code>), <code>env</code>,
+<code>resume</code> and <code>signal</code>. It returns <code>ok</code>, <code>exitCode</code>, <code>timedOut</code>, <code>durationMs</code>, <code>usage</code> (token counts,
+cost or credits, when the agent reports them; <code>{}</code> otherwise), <code>summary</code> (its last message), <code>log</code> (the
+tail of its output) and, for agents that can resume, <code>sessionId</code>. The full types are in
+<code>sdk/index.d.ts</code>.</p>
+<h2 id="sdk-attaching-unbent-the-host"><a class="anchor" href="#sdk-attaching-unbent-the-host" aria-label="Link to this section">#</a>Attaching Unbent: the host</h2>
+<p>When <code>input.governed</code> is true, attach Unbent to the agent with what the host gives:</p>
+<div class="tbl"><table><thead><tr><th>Host member</th><th>Use</th></tr></thead><tbody><tr><td><code>mcpServer(input)</code></td><td><code>{ command, args, env }</code> that starts Unbent&#39;s MCP server for this run, already limited to the tools a task needs. Put it in the agent&#39;s MCP configuration.</td></tr>
+<tr><td><code>hookCommand(event, format)</code></td><td>The command for a pre-edit, post-edit or stop hook, speaking Claude Code&#39;s or Copilot&#39;s hook JSON. If the agent has hooks, these let Unbent refuse a bad edit before it is written and hold the session until evidence is in.</td></tr>
+<tr><td><code>env(input)</code></td><td>Environment to add to the agent&#39;s process. Hooks read it, so pass it on.</td></tr>
+<tr><td><code>taskTools</code>, <code>version</code></td><td>The MCP tools a task uses; the Unbent version.</td></tr></tbody></table></div>
+<p>What an agent gets from Unbent depends on what it supports. Every agent gets the architecture context
+in its prompt, and Unbent checks its work after every round. An agent with MCP can also ask Unbent
+before it edits. An agent with hooks can be refused an edit as it is made. Declare what yours supports in
+<code>capabilities()</code>: reports and the 1.7 capability table depend on it.</p>
+<h2 id="sdk-the-conformance-kit"><a class="anchor" href="#sdk-the-conformance-kit" aria-label="Link to this section">#</a>The conformance kit</h2>
+<p><code>unbent agents check</code> (or <code>runConformance</code> from <code>@unbent/agent-sdk/conformance</code> in your own tests)
+checks what Unbent relies on, not the quality of the agent&#39;s work:</p>
+<div class="tbl"><table><thead><tr><th>Check</th><th>What passes</th></tr></thead><tbody><tr><td>shape</td><td><code>id</code>, <code>label</code>, <code>available</code> and <code>run</code> are there, with the right types</td></tr>
+<tr><td>available</td><td>resolves to a boolean within 30 s</td></tr>
+<tr><td>capabilities</td><td>every field present, with an allowed value</td></tr>
+<tr><td>run (<code>--run</code>)</td><td>a short run in a scratch repository returns a well-formed result</td></tr>
+<tr><td>cancellation (<code>--run</code>)</td><td>a run aborted after 1.5 s returns within 20 s and does not report <code>ok</code></td></tr></tbody></table></div>
+<p>The built-in engines pass it too: <code>unbent agents check claude --run</code>.</p>
+<h2 id="sdk-stability"><a class="anchor" href="#sdk-stability" aria-label="Link to this section">#</a>Stability</h2>
+<p>The SDK follows the <a href="#stability">compatibility policy</a>: in 2.x, <code>Engine</code>, <code>EngineRunInput</code>,
+<code>EngineRunResult</code> and <code>EngineHost</code> only gain optional members, so an adapter written for 2.0 keeps
+working. The package is in <code>sdk/</code>, ready for npm as <code>@unbent/agent-sdk</code>; until it is published there,
+require it by path.</p>
+</section>
 <section class="doc" id="sec-api" data-doc="api">
 <h1 id="api">Stable API</h1>
 <!-- Generated by scripts/api-surface.js from api/surface.json. Do not edit by hand. -->
@@ -2289,7 +2365,7 @@ Any agent that supports MCP can use the Unbent tools. The edit and Stop hooks ar
 <h2 id="api-command-line"><a class="anchor" href="#api-command-line" aria-label="Link to this section">#</a>Command line</h2>
 <div class="tbl"><table><thead><tr><th>Command</th><th>Subcommands</th><th>Flags</th></tr></thead><tbody><tr><td><code>unbent accept</code></td><td></td><td><code>--all</code></td></tr>
 <tr><td><code>unbent adr</code></td><td>new</td><td><code>--component</code></td></tr>
-<tr><td><code>unbent agents</code></td><td></td><td><code>--json</code> <code>--timeout</code></td></tr>
+<tr><td><code>unbent agents</code></td><td>check</td><td><code>--json</code> <code>--run</code> <code>--timeout</code></td></tr>
 <tr><td><code>unbent api</code></td><td></td><td><code>--dir</code> <code>--json-schema</code> <code>--openapi</code> <code>--out</code></td></tr>
 <tr><td><code>unbent architect</code></td><td></td><td><code>--cycles</code> <code>--engine</code> <code>--model</code> <code>--timeout</code> <code>--verify</code></td></tr>
 <tr><td><code>unbent autopilot</code></td><td>approve, ask, backlog, dashboard, levels, pause, resume, scores, start, status, stop, trial</td><td><code>--agent</code> <code>--by</code> <code>--dir</code> <code>--dry-run</code> <code>--foreground</code> <code>--host</code> <code>--json</code> <code>--limit</code> <code>--mission</code> <code>--port</code> <code>--since</code></td></tr>
@@ -2424,6 +2500,8 @@ fields are added, not removed. Plain-text output is for people and may change.</
 existing tool. Results may gain fields.</li>
 <li><strong>Files Unbent writes.</strong> The evidence ledger, approvals, plans and the policy file stay readable by
 every later 2.x release. Older files are read as they are; nothing has to be rewritten by hand.</li>
+<li><strong>Agent adapter SDK.</strong> <code>Engine</code>, <code>EngineRunInput</code>, <code>EngineRunResult</code> and <code>EngineHost</code> (<a href="#sdk">SDK</a>)
+only gain optional members in 2.x.</li>
 </ul>
 <p>CI enforces the first three: <code>node scripts/api-surface.js --check</code> compares the code with the frozen
 surface in <code>api/surface.json</code> and fails on any removal or incompatible change.</p>
@@ -2441,7 +2519,7 @@ where it can, as it does for repositories from the Forma releases.</p>
 <tr><td>Node.js</td><td>18 or newer for the command line and the MCP server; 20 is what CI tests. The extension uses the Node that VS Code ships</td></tr>
 <tr><td>Editors</td><td>VS Code 1.90 or newer, and editors built on it that run VS Code extensions</td></tr>
 <tr><td>Languages analysed</td><td>Python, TypeScript and JavaScript</td></tr>
-<tr><td>Coding agents</td><td>Claude Code, GitHub Copilot CLI and Codex: <code>unbent agents</code> says what each installed version supports. Any other agent can use the MCP server</td></tr></tbody></table></div>
+<tr><td>Coding agents</td><td>Claude Code, GitHub Copilot CLI, Codex and Google Antigravity: <code>unbent agents</code> says what each installed version supports. Any other agent can use the MCP server, and an <a href="#sdk">adapter</a> lets Unbent run it in governed tasks</td></tr></tbody></table></div>
 <h2 id="stability-release-channels"><a class="anchor" href="#stability-release-channels" aria-label="Link to this section">#</a>Release channels</h2>
 <ul>
 <li><strong>Stable</strong>: a version with an even minor number (2.0, 2.2, …) on the Marketplace&#39;s main channel.</li>
@@ -2456,8 +2534,8 @@ packages every change in its channel.</p>
 the release gate and the API surface check pass. The same file goes to the Marketplace, which signs it,
 and to the GitHub release, with its SHA-256. GitHub records how and where it was built (a build
 provenance attestation), so you can check a downloaded package came from this repository&#39;s workflow:</p>
-<div class="codeblock"><div class="cb-bar"><span>sh</span><button class="copy" type="button">Copy</button></div><pre><code>gh attestation verify unbent-2.0.0.vsix --repo &lt;owner&gt;/&lt;repo&gt;
-shasum -a 256 -c unbent-2.0.0.vsix.sha256</code></pre></div>
+<div class="codeblock"><div class="cb-bar"><span>sh</span><button class="copy" type="button">Copy</button></div><pre><code>gh attestation verify unbent-2.2.0.vsix --repo &lt;owner&gt;/&lt;repo&gt;
+shasum -a 256 -c unbent-2.2.0.vsix.sha256</code></pre></div>
 <p>GitHub attests packages of public repositories only, so releases made while the repository is private
 carry the checksum but no attestation.</p>
 <h2 id="stability-support"><a class="anchor" href="#stability-support" aria-label="Link to this section">#</a>Support</h2>
@@ -2473,7 +2551,7 @@ tests assume: it can run any shell command it likes and make any edit, and it ma
 rule rather than follow it. The tests in <code>src/test/security.test.ts</code> run that agent&#39;s attempts against
 every protection. They run in CI on Linux, macOS and Windows.</p>
 <p>If you find a way around a protection that is not listed under &quot;Known limits&quot;, please report it
-privately (see SECURITY.md).</p>
+privately (see <code>SECURITY.md</code>).</p>
 <h2 id="security-tests-what-the-agent-may-not-do"><a class="anchor" href="#security-tests-what-the-agent-may-not-do" aria-label="Link to this section">#</a>What the agent may not do</h2>
 <div class="tbl"><table><thead><tr><th>Protection</th><th>Since</th><th>What it stops</th></tr></thead><tbody><tr><td>Contracts are read-only for agents</td><td>1.0</td><td>changing the architecture to fit the code</td></tr>
 <tr><td>Unbent&#39;s records are read-only for agents</td><td>1.3</td><td>editing evidence, plans, approvals, keys or checkpoints</td></tr>

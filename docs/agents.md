@@ -1,6 +1,6 @@
 # Working with coding agents
 
-Unbent does not replace Claude Code, Codex or Copilot. It gives them the architecture through MCP,
+Unbent does not replace Claude Code, Codex, Copilot or Antigravity. It gives them the architecture through MCP,
 checks what they write and records evidence. There are three levels of integration. Use as many as you like.
 
 ## 1. MCP server: agents can ask
@@ -89,8 +89,14 @@ refused; what would have been is recorded ([Policy and interventions](governance
 unbent task intent-router "Route free-text billing questions to the billing agent" --engine claude
 unbent task intent-router "…" --engine codex --cycles 2
 unbent task intent-router "…" --engine copilot
+unbent task intent-router "…" --engine antigravity
 unbent task intent-router "…" --engine "cmd:./my-agent.sh"   # any command; prompt in $UNBENT_PROMPT
+unbent task intent-router "…" --engine module:./my-agent.js   # an adapter written with the SDK
 ```
+
+For another agent, write an adapter with the [agent adapter SDK](sdk.md): Unbent then runs it like the
+built-in ones, attaches its MCP server and hooks where the agent supports them, and `unbent agents check`
+tells you whether the adapter keeps the contract.
 
 What happens:
 
@@ -111,7 +117,9 @@ What happens:
 2. It runs the agent headless. Claude Code runs as `claude -p` with `acceptEdits`, the Unbent MCP server,
    the edit hook, and a pre-edit hook that makes `.unbent.yaml` read-only. Codex runs as `codex exec` in the
    workspace-write sandbox with the MCP server and the same hooks, passed for the run only. GitHub Copilot runs as `copilot -p` with the MCP server and the same hooks, put
-   in `.github/hooks/` for the run and removed afterwards.
+   in `.github/hooks/` for the run and removed afterwards. Google Antigravity runs as `agy -p` with the MCP
+   server, put in `.agents/mcp_config.json` for the run and removed afterwards. It has no hooks, so Unbent
+   checks its work after each round, not each edit.
    The agent does not verify or submit evidence in a task run. When it stops, Unbent verifies every
    component it changed, alongside the task's acceptance checks, and records the evidence itself.
    Generated files (bytecode, caches, installed packages) never count as changes.
@@ -140,7 +148,8 @@ changes made by shell commands or by agents without hooks.
 
 It is granted when all of these hold:
 
-- the contract of the task's component already lets it use the other one;
+- the contract of the task's component already lets it use the other one, or that of a component in the
+  task's scope because it uses the task's component;
 - the other component has no `security.classification`, and the policy does not protect its files;
 - fewer components depend on it than the policy's `architecture.blast_radius`, if that is set;
 - no other agent is changing it at the moment;
@@ -284,7 +293,9 @@ and add to the repository's memory. `unbent memory` lists it; `unbent memory for
 
 **What each agent supports.** `unbent agents` asks each installed agent for its version and states what
 Unbent can do with it: Claude Code supports everything; Codex and the Copilot CLI check shell commands
-only where their hooks see them, and Codex reports tokens but not cost. A `cmd:` engine gets the compiled
+only where their hooks see them, and Codex reports tokens but not cost. Antigravity has no hooks: Unbent checks
+what it changed after each round. Isolated on macOS, it cannot run commands itself, and it needs the default
+network setting (`all`). A `cmd:` engine gets the compiled
 context and nothing else, since Unbent cannot see inside it.
 
 **What governance costs, measured.** Every hook call records how long the agent waited for it (the whole
@@ -413,6 +424,7 @@ agents:
   claude: { max: 2 }                 # at most two parts at once
   codex: { max: 1, maxCostUsd: 2 }   # and a hard budget per part on this agent
   copilot: {}
+  antigravity: {}
 parts:
   - { component: agent-registry, task: Register a refunds-agent, engine: codex }
   - { component: intent-router, task: Route refund requests, requires: [preEditRefusal, holdUntilEvidence] }
