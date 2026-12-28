@@ -26,6 +26,7 @@
     <a href="#videos">Videos</a>
     <a href="#live">Live architecture</a>
     <a href="#gate">Evidence gate</a>
+    <a href="#studio">Chat</a>
     <a href="#cost">Benchmarks</a>
     <a href="docs.html">Docs</a>
   </nav>
@@ -37,7 +38,7 @@
 <!-- HERO -->
 <section class="hero band" id="hero">
   <div class="hero-copy">
-    <p class="kicker"><span class="dot"></span> VS Code extension · CLI · MCP server · 2.2: four agents, one mission</p>
+    <p class="kicker"><span class="dot"></span> VS Code extension · CLI · MCP server · 2.4: talk to your architecture</p>
     <h1>Keep AI agents inside your architecture.</h1>
     <p class="lede">Unbent turns your architecture into contracts that Claude Code, GitHub Copilot, Codex and Google Antigravity have to follow. Agents get only the access a task needs, a change that breaks the architecture is refused, nothing is finished until it is verified, and every step goes into a signed ledger. Version 2.0 takes it from one agent to whole missions: several agents on a task graph, each in an isolated worker, repairing each other’s defects and reviewing each other’s work, from a requirements document to a draft pull request.</p>
     <div class="cta">
@@ -258,6 +259,37 @@
   </div>
 </section>
 
+<!-- STUDIO CHAT -->
+<section class="gate band" id="studio">
+  <div class="gate-grid">
+    <div>
+      <p class="eyebrow">New in 2.4 · Studio chat</p>
+      <h2>Talk to your architecture. Your assistants answer.</h2>
+      <p class="sub">One chat for questions, ideas and architecture. Ask the whole system, or type <code>@payments</code> to ask one component. Unbent gives the assistants the facts and keeps the decisions.</p>
+      <ul class="ticks">
+        <li><b>Every reply shows who answered:</b> Claude Code, Codex, GitHub Copilot, Antigravity or a model of your own, for the whole system or one component.</li>
+        <li><b>Changes by agreement.</b> An assistant can propose components and dependencies. You see what they would break, and nothing is written until you press Accept.</li>
+        <li><b>When one runs out, another takes over</b> with the conversation so far, and the chat shows the hand-over.</li>
+        <li><b>A dashboard in the chat:</b> mission progress, what waits for you, and runs, tokens and cost for each assistant.</li>
+        <li><b><code>/</code> commands, several chats at once and a team room</b> where every message between assistants, missions and you is visible.</li>
+        <li><b>Your own models and APIs:</b> Ollama, LM Studio, vLLM, any OpenAI-compatible server, or an API key kept in the system keychain.</li>
+      </ul>
+    </div>
+    <div class="chat" id="studioChat">
+      <div class="chat-bar"><span class="av">U</span><b>Unbent Studio</b><em>agent-platform</em></div>
+      <div class="msgs">
+        <p class="m you">@intent-router Why can't you call the LLM gateway?</p>
+        <p class="m ai"><b>Claude Code · intent-router</b><br>My contract forbids LLM calls: intent routing must be deterministic. I may use agent-registry and policy-engine only.</p>
+        <p class="m stop"><span>Hand-over · Unbent</span>Claude Code reached its usage limit. Codex continues with the conversation so far.</p>
+        <p class="m you">I want an audit log. Where does it belong?</p>
+        <p class="m ai"><b>Codex · whole system</b><br>A new <code>audit-log</code> component, used by <code>policy-engine</code>. No contract forbids it, and nothing else breaks.</p>
+        <p class="m tool"><span>Proposal</span> policy-engine → audit-log <em class="okc">Accept</em></p>
+        <p class="m tool"><span>/verify</span> policy-engine <em class="okc">passed · 2 checks</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- COST / BENCHMARK -->
 <section class="cost band" id="cost">
   <p class="eyebrow">Measured, not promised</p>
@@ -308,10 +340,10 @@
         <img src="mark.svg" alt="" width="64" height="64">
         <div class="dl-meta">
           <b>Unbent for VS Code</b>
-          <span>Version 2.2.0 · 1.9 MB · .vsix</span>
+          <span>Version 2.4.0 · 1.9 MB · .vsix</span>
           <span>VS Code 1.90 or later · Node 20 for the CLI</span>
         </div>
-        <a class="btn" id="dlBtn" href="downloads/unbent-2.2.0.vsix" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg>Download .vsix</a>
+        <a class="btn" id="dlBtn" href="downloads/unbent-2.4.0.vsix" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/></svg>Download .vsix</a>
       </div>
     </div>
     <ol class="install" id="install"></ol>

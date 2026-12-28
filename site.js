@@ -214,14 +214,16 @@ const W = 180, H = 62;
 
 const INSTALL = [
   ['Download the package', 'Use the button on this page. It holds the extension, the CLI and the MCP server.', null],
-  ['Install it in VS Code', 'Or use Extensions › … › Install from VSIX.', 'code --install-extension unbent-2.2.0.vsix'],
+  ['Install it in VS Code', 'Or use Extensions › … › Install from VSIX.', 'code --install-extension unbent-2.4.0.vsix'],
   ['Start the architecture', 'Design from scratch, draft from code, or map with an agent: all three are in the Unbent view.', null],
   ['Connect your agents', 'Run “Connect Coding Agents (MCP)”. Claude Code also gets the edit and Stop hooks.', null],
   ['Explore and build', 'Run “Show Architecture”: switch between system, modules, classes and functions, design, generate code, and watch your agents work.', null],
+  ['Ask your architecture', 'Run “Open Chat”, ask the whole system or @ a component, and type / for commands.', null],
   ['Not sure what next?', 'One screen with where things stand and the commands to run next.', 'unbent status']
 ];
 
 const FEATURES = [
+  ['Talk to your architecture', 'One chat for questions, ideas and architecture. Every reply shows which assistant answered; when one runs out, another takes over. Changes are written only when you accept them.', 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5'],
   ['Least privilege for agents', 'Agents declare a plan; you approve it on the diagram. Writes outside it are refused before they land.', 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM9 12l2 2 4-4'],
   ['Prevented, not reported', 'An edit that would add a forbidden dependency or LLM call is refused before it is written.', 'M12 8v5M12 16.5v.5M10.3 3.8 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z'],
   ['Missions from a PRD', 'A requirements document becomes milestones, each a persistent task graph. Agents message each other, ask instead of guessing, and share what they learn.', 'M4 4h16v4H4zM4 10h10v4H4zM4 16h6v4H4z'],
@@ -425,22 +427,22 @@ $$('.head, .gate-grid > div:first-child, .dl, .with ul').forEach(el => el.classL
 const revealer = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealer.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
 $$('.rv').forEach(el => revealer.observe(el));
 
-const chat = $('#chat');
-$$('.m', chat).forEach((m, i) => m.style.setProperty('--i', i));
+const chats = $$('.chat');
+chats.forEach(c => $$('.m', c).forEach((m, i) => m.style.setProperty('--i', i)));
 const sectionWatch = new IntersectionObserver(es => es.forEach(e => {
   const t = e.target;
-  if (t === chat && e.isIntersecting) { chat.classList.remove('play'); void chat.offsetWidth; chat.classList.add('play'); }
+  if (chats.includes(t) && e.isIntersecting) { t.classList.remove('play'); void t.offsetWidth; t.classList.add('play'); }
   if (t.id === 'workflows') { wfVisible = e.isIntersecting; wfVisible ? play() : pause(); }
   if (t.id === 'live' && e.isIntersecting && !t.dataset.played) { t.dataset.played = 1; replay(); }
   if (t.id === 'loop' && !pinned()) e.isIntersecting ? startLoopAuto() : stopLoopAuto();
 }), { threshold: .25 });
-[chat, $('#workflows'), $('#live'), $('#loop')].forEach(el => sectionWatch.observe(el));
+[...chats, $('#workflows'), $('#live'), $('#loop')].forEach(el => sectionWatch.observe(el));
 
 const navLinks = $$('.links a');
 const spy = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
 }), { rootMargin: '-45% 0px -50% 0px' });
-['loop', 'workflows', 'videos', 'live', 'gate'].forEach(id => spy.observe($('#' + id)));
+['loop', 'workflows', 'videos', 'live', 'gate', 'studio'].forEach(id => spy.observe($('#' + id)));
 
 /* ---------- scroll + pointer parallax ---------- */
 const nav = $('#nav'), bar = $('#progress'), stage = $('#stage');

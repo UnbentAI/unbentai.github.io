@@ -219,6 +219,8 @@ Run **Unbent: Show Architecture** and keep it open beside your editor or termina
 
 You get a notification whenever an agent proposes a component.
 
+**Ask about it in the chat.** Run **Unbent: Open Chat**, or select a component in the architecture view and choose **Chat about it**. Ask about the whole system, or type `@payments` to ask one component. Every reply says which assistant answered. If an assistant proposes a change to the architecture, nothing is written until you press Accept. Type `/` for commands such as `/validate` and `/verify payments`. See [Chat](chat.md).
+
 ## Step 8. Optional: let Unbent run the agent
 
 For a well-defined change, **Unbent: Run Governed Task…** (or ▶ on a component) runs the agent for you:

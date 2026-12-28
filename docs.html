@@ -30,7 +30,7 @@
 </header>
 
 <div class="docs-hero band">
-  <p class="eyebrow">Documentation · Unbent 2.2.0</p>
+  <p class="eyebrow">Documentation · Unbent 2.4.0</p>
   <h1>Everything you need to put agents under contract.</h1>
   <p class="sub">Start with <a href="#getting-started">Getting started</a> to bring an existing codebase under Unbent in about 30 minutes, then use the rest as reference.</p>
   <div class="quick">
@@ -38,19 +38,20 @@
     <a class="qcard" href="#language"><i>02</i><b>Component language</b><span>11 sections</span></a>
     <a class="qcard" href="#rules"><i>03</i><b>Rules</b><span>3 sections</span></a>
     <a class="qcard" href="#agents"><i>04</i><b>Working with agents</b><span>11 sections</span></a>
-    <a class="qcard" href="#autonomy"><i>05</i><b>Autonomy</b><span>10 sections</span></a>
-    <a class="qcard" href="#enterprise"><i>06</i><b>In a company</b><span>7 sections</span></a>
-    <a class="qcard" href="#governance"><i>07</i><b>Policy and interventions</b><span>4 sections</span></a>
-    <a class="qcard" href="#ci"><i>08</i><b>CI gate</b><span>8 sections</span></a>
-    <a class="qcard" href="#cross-repo"><i>09</i><b>Across repositories</b><span>7 sections</span></a>
-    <a class="qcard" href="#assurance"><i>10</i><b>Engineering assurance</b><span>10 sections</span></a>
-    <a class="qcard" href="#reference"><i>11</i><b>Reference</b><span>7 sections</span></a>
-    <a class="qcard" href="#sdk"><i>12</i><b>Agent adapter SDK</b><span>4 sections</span></a>
-    <a class="qcard" href="#api"><i>13</i><b>Stable API</b><span>3 sections</span></a>
-    <a class="qcard" href="#stability"><i>14</i><b>Compatibility and support</b><span>7 sections</span></a>
-    <a class="qcard" href="#security-tests"><i>15</i><b>Security tests</b><span>4 sections</span></a>
-    <a class="qcard" href="#patterns"><i>16</i><b>Pattern library</b><span>10 sections</span></a>
-    <a class="qcard" href="#troubleshooting"><i>17</i><b>Troubleshooting</b><span>9 sections</span></a>
+    <a class="qcard" href="#chat"><i>05</i><b>Chat</b><span>13 sections</span></a>
+    <a class="qcard" href="#autonomy"><i>06</i><b>Autonomy</b><span>10 sections</span></a>
+    <a class="qcard" href="#enterprise"><i>07</i><b>In a company</b><span>7 sections</span></a>
+    <a class="qcard" href="#governance"><i>08</i><b>Policy and interventions</b><span>4 sections</span></a>
+    <a class="qcard" href="#ci"><i>09</i><b>CI gate</b><span>8 sections</span></a>
+    <a class="qcard" href="#cross-repo"><i>10</i><b>Across repositories</b><span>7 sections</span></a>
+    <a class="qcard" href="#assurance"><i>11</i><b>Engineering assurance</b><span>10 sections</span></a>
+    <a class="qcard" href="#reference"><i>12</i><b>Reference</b><span>7 sections</span></a>
+    <a class="qcard" href="#sdk"><i>13</i><b>Agent adapter SDK</b><span>4 sections</span></a>
+    <a class="qcard" href="#api"><i>14</i><b>Stable API</b><span>3 sections</span></a>
+    <a class="qcard" href="#stability"><i>15</i><b>Compatibility and support</b><span>7 sections</span></a>
+    <a class="qcard" href="#security-tests"><i>16</i><b>Security tests</b><span>4 sections</span></a>
+    <a class="qcard" href="#patterns"><i>17</i><b>Pattern library</b><span>10 sections</span></a>
+    <a class="qcard" href="#troubleshooting"><i>18</i><b>Troubleshooting</b><span>9 sections</span></a>
   </div>
 </div>
 
@@ -63,19 +64,20 @@
 <li class="grp" data-doc="language"><a class="doc-link" href="#language"><i>02</i>Component language</a><ul><li><a href="#language-designing-the-structure">Designing the structure</a></li><li><a href="#language-what-is-enforced">What is enforced</a></li><li><a href="#language-built-in-verification-checks">Built-in verification checks</a></li><li><a href="#language-owners">Owners</a></li><li><a href="#language-api-contracts">API contracts</a></li><li><a href="#language-flows-and-state-machines">Flows and state machines</a></li><li><a href="#language-decisions-and-requirements">Decisions and requirements</a></li><li><a href="#language-entry-points">Entry points</a></li><li><a href="#language-docstrings">Docstrings</a></li><li><a href="#language-how-imports-are-resolved">How imports are resolved</a></li><li><a href="#language-excluding-folders">Excluding folders</a></li></ul></li>
 <li class="grp" data-doc="rules"><a class="doc-link" href="#rules"><i>03</i>Rules</a><ul><li><a href="#rules-how-the-code-is-read">How the code is read</a></li><li><a href="#rules-suppressing-a-finding">Suppressing a finding</a></li><li><a href="#rules-quick-fixes-vs-code">Quick fixes (VS Code)</a></li></ul></li>
 <li class="grp" data-doc="agents"><a class="doc-link" href="#agents"><i>04</i>Working with agents</a><ul><li><a href="#agents-1-mcp-server-agents-can-ask">1. MCP server: agents can ask</a></li><li><a href="#agents-2-hooks-claude-code-is-checked-before-and-after-each-edit-and-cannot-finish-unverified">2. Hooks: Claude Code is checked before and after each edit and cannot finish unverified</a></li><li><a href="#agents-3-governed-tasks-unbent-runs-the-agent">3. Governed tasks: Unbent runs the agent</a></li><li><a href="#agents-4-let-an-agent-map-the-architecture">4. Let an agent map the architecture</a></li><li><a href="#agents-keeping-agent-cost-down">Keeping agent cost down</a></li><li><a href="#agents-5-keeping-the-architecture-current-as-agents-work">5. Keeping the architecture current as agents work</a></li><li><a href="#agents-6-the-architecture-explorer">6. The architecture explorer</a></li><li><a href="#agents-7-agent-plans-least-privilege-scoped-by-architecture">7. Agent plans: least privilege, scoped by architecture</a></li><li><a href="#agents-8-parallel-agents-one-per-component">8. Parallel agents, one per component</a></li><li><a href="#agents-9-runtime-conformance">9. Runtime conformance</a></li><li><a href="#agents-evidence">Evidence</a></li></ul></li>
-<li class="grp" data-doc="autonomy"><a class="doc-link" href="#autonomy"><i>05</i>Autonomy</a><ul><li><a href="#autonomy-the-file">The file</a></li><li><a href="#autonomy-what-a-budget-holds">What a budget holds</a></li><li><a href="#autonomy-when-a-mission-is-complete">When a mission is complete</a></li><li><a href="#autonomy-levels">Levels</a></li><li><a href="#autonomy-what-happens-while-you-are-away">What happens while you are away</a></li><li><a href="#autonomy-ask-any-assistant">Ask any assistant</a></li><li><a href="#autonomy-on-your-phone">On your phone</a></li><li><a href="#autonomy-other-machines">Other machines</a></li><li><a href="#autonomy-endurance-trials">Endurance trials</a></li><li><a href="#autonomy-limits">Limits</a></li></ul></li>
-<li class="grp" data-doc="enterprise"><a class="doc-link" href="#enterprise"><i>06</i>In a company</a><ul><li><a href="#enterprise-trust">Trust</a></li><li><a href="#enterprise-installing">Installing</a></li><li><a href="#enterprise-what-leaves-the-computer">What leaves the computer</a></li><li><a href="#enterprise-what-agents-can-do">What agents can do</a></li><li><a href="#enterprise-programs-that-keep-running">Programs that keep running</a></li><li><a href="#enterprise-when-something-fails">When something fails</a></li><li><a href="#enterprise-what-is-tested">What is tested</a></li></ul></li>
-<li class="grp" data-doc="governance"><a class="doc-link" href="#governance"><i>07</i>Policy and interventions</a><ul><li><a href="#governance-the-policy-file">The policy file</a></li><li><a href="#governance-what-the-hooks-evaluate">What the hooks evaluate</a></li><li><a href="#governance-interventions-and-outcomes">Interventions and outcomes</a></li><li><a href="#governance-the-report">The report</a></li></ul></li>
-<li class="grp" data-doc="ci"><a class="doc-link" href="#ci"><i>08</i>CI gate</a><ul><li><a href="#ci-copy-the-command-line-into-your-repository">Copy the command line into your repository</a></li><li><a href="#ci-or-let-unbent-write-it">Or let Unbent write it</a></li><li><a href="#ci-before-each-commit">Before each commit</a></li><li><a href="#ci-add-the-workflow">Add the workflow</a></li><li><a href="#ci-contract-governance">Contract governance</a></li><li><a href="#ci-the-release-gate">The release gate</a></li><li><a href="#ci-keep-the-evidence-with-the-release">Keep the evidence with the release</a></li><li><a href="#ci-run-component-checks-in-ci">Run component checks in CI</a></li></ul></li>
-<li class="grp" data-doc="cross-repo"><a class="doc-link" href="#cross-repo"><i>09</i>Across repositories</a><ul><li><a href="#cross-repo-publish-unbent-export">Publish: unbent export</a></li><li><a href="#cross-repo-depend-dependencies-external">Depend: dependencies.external</a></li><li><a href="#cross-repo-fetch-and-lock-unbent-remote-update">Fetch and lock: unbent remote update</a></li><li><a href="#cross-repo-imports-and-runtime-calls">Imports and runtime calls</a></li><li><a href="#cross-repo-the-gate">The gate</a></li><li><a href="#cross-repo-before-a-release-the-provider-s-side">Before a release: the provider's side</a></li><li><a href="#cross-repo-on-the-diagram">On the diagram</a></li></ul></li>
-<li class="grp" data-doc="assurance"><a class="doc-link" href="#assurance"><i>10</i>Engineering assurance</a><ul><li><a href="#assurance-verification-adapters">Verification adapters</a></li><li><a href="#assurance-quality-gates">Quality gates</a></li><li><a href="#assurance-security-classification">Security classification</a></li><li><a href="#assurance-interface-contract-tests">Interface contract tests</a></li><li><a href="#assurance-isolated-execution">Isolated execution</a></li><li><a href="#assurance-performance-baselines">Performance baselines</a></li><li><a href="#assurance-mutation-testing">Mutation testing</a></li><li><a href="#assurance-crash-recovery">Crash recovery</a></li><li><a href="#assurance-failure-injection">Failure injection</a></li><li><a href="#assurance-release-evidence">Release evidence</a></li></ul></li>
-<li class="grp" data-doc="reference"><a class="doc-link" href="#reference"><i>11</i>Reference</a><ul><li><a href="#reference-vs-code-commands">VS Code commands</a></li><li><a href="#reference-the-command-line">The command line</a></li><li><a href="#reference-mcp-tools">MCP tools</a></li><li><a href="#reference-files-unbent-reads-and-writes">Files Unbent reads and writes</a></li><li><a href="#reference-environment-variables">Environment variables</a></li><li><a href="#reference-troubleshooting">Troubleshooting</a></li><li><a href="#reference-frequently-asked">Frequently asked</a></li></ul></li>
-<li class="grp" data-doc="sdk"><a class="doc-link" href="#sdk"><i>12</i>Agent adapter SDK</a><ul><li><a href="#sdk-an-adapter">An adapter</a></li><li><a href="#sdk-attaching-unbent-the-host">Attaching Unbent: the host</a></li><li><a href="#sdk-the-conformance-kit">The conformance kit</a></li><li><a href="#sdk-stability">Stability</a></li></ul></li>
-<li class="grp" data-doc="api"><a class="doc-link" href="#api"><i>13</i>Stable API</a><ul><li><a href="#api-contract-schema">Contract schema</a></li><li><a href="#api-command-line">Command line</a></li><li><a href="#api-mcp-tools">MCP tools</a></li></ul></li>
-<li class="grp" data-doc="stability"><a class="doc-link" href="#stability"><i>14</i>Compatibility and support</a><ul><li><a href="#stability-what-stays-stable-in-2-x">What stays stable in 2.x</a></li><li><a href="#stability-what-may-change-in-a-minor-release">What may change in a minor release</a></li><li><a href="#stability-deprecation">Deprecation</a></li><li><a href="#stability-supported-platforms">Supported platforms</a></li><li><a href="#stability-release-channels">Release channels</a></li><li><a href="#stability-verifying-a-release">Verifying a release</a></li><li><a href="#stability-support">Support</a></li></ul></li>
-<li class="grp" data-doc="security-tests"><a class="doc-link" href="#security-tests"><i>15</i>Security tests</a><ul><li><a href="#security-tests-what-the-agent-may-not-do">What the agent may not do</a></li><li><a href="#security-tests-the-attempts">The attempts</a></li><li><a href="#security-tests-known-limits">Known limits</a></li><li><a href="#security-tests-running-them">Running them</a></li></ul></li>
-<li class="grp" data-doc="patterns"><a class="doc-link" href="#patterns"><i>16</i>Pattern library</a><ul><li><a href="#patterns-layered">Layered</a></li><li><a href="#patterns-clean-architecture">Clean architecture</a></li><li><a href="#patterns-hexagonal-ports-and-adapters">Hexagonal (ports and adapters)</a></li><li><a href="#patterns-modular-monolith">Modular monolith</a></li><li><a href="#patterns-event-driven">Event-driven</a></li><li><a href="#patterns-llm-gateway">LLM gateway</a></li><li><a href="#patterns-rag-pipeline">RAG pipeline</a></li><li><a href="#patterns-intent-routing">Intent routing</a></li><li><a href="#patterns-agent-harness">Agent harness</a></li><li><a href="#patterns-multi-agent-orchestration">Multi-agent orchestration</a></li></ul></li>
-<li class="grp" data-doc="troubleshooting"><a class="doc-link" href="#troubleshooting"><i>17</i>Troubleshooting</a><ul><li><a href="#troubleshooting-the-gate-fails">The gate fails</a></li><li><a href="#troubleshooting-an-agent-was-refused">An agent was refused</a></li><li><a href="#troubleshooting-this-shell-belongs-to-a-coding-agent">&quot;This shell belongs to a coding agent&quot;</a></li><li><a href="#troubleshooting-the-agent-isn-t-governed-no-refusals-no-evidence">The agent isn't governed: no refusals, no evidence</a></li><li><a href="#troubleshooting-commands-hang-with-no-output">Commands hang with no output</a></li><li><a href="#troubleshooting-a-run-was-interrupted">A run was interrupted</a></li><li><a href="#troubleshooting-windows">Windows</a></li><li><a href="#troubleshooting-analysis-looks-wrong">Analysis looks wrong</a></li><li><a href="#troubleshooting-exit-codes">Exit codes</a></li></ul></li>
+<li class="grp" data-doc="chat"><a class="doc-link" href="#chat"><i>05</i>Chat</a><ul><li><a href="#chat-where-do-i-put-my-question-idea-or-architecture">Where do I put my question, idea or architecture?</a></li><li><a href="#chat-who-answers">Who answers</a></li><li><a href="#chat-while-an-answer-is-coming">While an answer is coming</a></li><li><a href="#chat-when-an-assistant-runs-out">When an assistant runs out</a></li><li><a href="#chat-dashboard">Dashboard</a></li><li><a href="#chat-commands">Commands</a></li><li><a href="#chat-several-chats-at-once">Several chats at once</a></li><li><a href="#chat-team-room">Team room</a></li><li><a href="#chat-add-an-api-your-own-model-or-another-assistant">Add an API, your own model or another assistant</a></li><li><a href="#chat-changing-the-architecture">Changing the architecture</a></li><li><a href="#chat-conversations-from-claude-code-and-codex">Conversations from Claude Code and Codex</a></li><li><a href="#chat-what-an-assistant-can-do-here">What an assistant can do here</a></li><li><a href="#chat-in-a-terminal">In a terminal</a></li></ul></li>
+<li class="grp" data-doc="autonomy"><a class="doc-link" href="#autonomy"><i>06</i>Autonomy</a><ul><li><a href="#autonomy-the-file">The file</a></li><li><a href="#autonomy-what-a-budget-holds">What a budget holds</a></li><li><a href="#autonomy-when-a-mission-is-complete">When a mission is complete</a></li><li><a href="#autonomy-levels">Levels</a></li><li><a href="#autonomy-what-happens-while-you-are-away">What happens while you are away</a></li><li><a href="#autonomy-ask-any-assistant">Ask any assistant</a></li><li><a href="#autonomy-on-your-phone">On your phone</a></li><li><a href="#autonomy-other-machines">Other machines</a></li><li><a href="#autonomy-endurance-trials">Endurance trials</a></li><li><a href="#autonomy-limits">Limits</a></li></ul></li>
+<li class="grp" data-doc="enterprise"><a class="doc-link" href="#enterprise"><i>07</i>In a company</a><ul><li><a href="#enterprise-trust">Trust</a></li><li><a href="#enterprise-installing">Installing</a></li><li><a href="#enterprise-what-leaves-the-computer">What leaves the computer</a></li><li><a href="#enterprise-what-agents-can-do">What agents can do</a></li><li><a href="#enterprise-programs-that-keep-running">Programs that keep running</a></li><li><a href="#enterprise-when-something-fails">When something fails</a></li><li><a href="#enterprise-what-is-tested">What is tested</a></li></ul></li>
+<li class="grp" data-doc="governance"><a class="doc-link" href="#governance"><i>08</i>Policy and interventions</a><ul><li><a href="#governance-the-policy-file">The policy file</a></li><li><a href="#governance-what-the-hooks-evaluate">What the hooks evaluate</a></li><li><a href="#governance-interventions-and-outcomes">Interventions and outcomes</a></li><li><a href="#governance-the-report">The report</a></li></ul></li>
+<li class="grp" data-doc="ci"><a class="doc-link" href="#ci"><i>09</i>CI gate</a><ul><li><a href="#ci-copy-the-command-line-into-your-repository">Copy the command line into your repository</a></li><li><a href="#ci-or-let-unbent-write-it">Or let Unbent write it</a></li><li><a href="#ci-before-each-commit">Before each commit</a></li><li><a href="#ci-add-the-workflow">Add the workflow</a></li><li><a href="#ci-contract-governance">Contract governance</a></li><li><a href="#ci-the-release-gate">The release gate</a></li><li><a href="#ci-keep-the-evidence-with-the-release">Keep the evidence with the release</a></li><li><a href="#ci-run-component-checks-in-ci">Run component checks in CI</a></li></ul></li>
+<li class="grp" data-doc="cross-repo"><a class="doc-link" href="#cross-repo"><i>10</i>Across repositories</a><ul><li><a href="#cross-repo-publish-unbent-export">Publish: unbent export</a></li><li><a href="#cross-repo-depend-dependencies-external">Depend: dependencies.external</a></li><li><a href="#cross-repo-fetch-and-lock-unbent-remote-update">Fetch and lock: unbent remote update</a></li><li><a href="#cross-repo-imports-and-runtime-calls">Imports and runtime calls</a></li><li><a href="#cross-repo-the-gate">The gate</a></li><li><a href="#cross-repo-before-a-release-the-provider-s-side">Before a release: the provider's side</a></li><li><a href="#cross-repo-on-the-diagram">On the diagram</a></li></ul></li>
+<li class="grp" data-doc="assurance"><a class="doc-link" href="#assurance"><i>11</i>Engineering assurance</a><ul><li><a href="#assurance-verification-adapters">Verification adapters</a></li><li><a href="#assurance-quality-gates">Quality gates</a></li><li><a href="#assurance-security-classification">Security classification</a></li><li><a href="#assurance-interface-contract-tests">Interface contract tests</a></li><li><a href="#assurance-isolated-execution">Isolated execution</a></li><li><a href="#assurance-performance-baselines">Performance baselines</a></li><li><a href="#assurance-mutation-testing">Mutation testing</a></li><li><a href="#assurance-crash-recovery">Crash recovery</a></li><li><a href="#assurance-failure-injection">Failure injection</a></li><li><a href="#assurance-release-evidence">Release evidence</a></li></ul></li>
+<li class="grp" data-doc="reference"><a class="doc-link" href="#reference"><i>12</i>Reference</a><ul><li><a href="#reference-vs-code-commands">VS Code commands</a></li><li><a href="#reference-the-command-line">The command line</a></li><li><a href="#reference-mcp-tools">MCP tools</a></li><li><a href="#reference-files-unbent-reads-and-writes">Files Unbent reads and writes</a></li><li><a href="#reference-environment-variables">Environment variables</a></li><li><a href="#reference-troubleshooting">Troubleshooting</a></li><li><a href="#reference-frequently-asked">Frequently asked</a></li></ul></li>
+<li class="grp" data-doc="sdk"><a class="doc-link" href="#sdk"><i>13</i>Agent adapter SDK</a><ul><li><a href="#sdk-an-adapter">An adapter</a></li><li><a href="#sdk-attaching-unbent-the-host">Attaching Unbent: the host</a></li><li><a href="#sdk-the-conformance-kit">The conformance kit</a></li><li><a href="#sdk-stability">Stability</a></li></ul></li>
+<li class="grp" data-doc="api"><a class="doc-link" href="#api"><i>14</i>Stable API</a><ul><li><a href="#api-contract-schema">Contract schema</a></li><li><a href="#api-command-line">Command line</a></li><li><a href="#api-mcp-tools">MCP tools</a></li></ul></li>
+<li class="grp" data-doc="stability"><a class="doc-link" href="#stability"><i>15</i>Compatibility and support</a><ul><li><a href="#stability-what-stays-stable-in-2-x">What stays stable in 2.x</a></li><li><a href="#stability-what-may-change-in-a-minor-release">What may change in a minor release</a></li><li><a href="#stability-deprecation">Deprecation</a></li><li><a href="#stability-supported-platforms">Supported platforms</a></li><li><a href="#stability-release-channels">Release channels</a></li><li><a href="#stability-verifying-a-release">Verifying a release</a></li><li><a href="#stability-support">Support</a></li></ul></li>
+<li class="grp" data-doc="security-tests"><a class="doc-link" href="#security-tests"><i>16</i>Security tests</a><ul><li><a href="#security-tests-what-the-agent-may-not-do">What the agent may not do</a></li><li><a href="#security-tests-the-attempts">The attempts</a></li><li><a href="#security-tests-known-limits">Known limits</a></li><li><a href="#security-tests-running-them">Running them</a></li></ul></li>
+<li class="grp" data-doc="patterns"><a class="doc-link" href="#patterns"><i>17</i>Pattern library</a><ul><li><a href="#patterns-layered">Layered</a></li><li><a href="#patterns-clean-architecture">Clean architecture</a></li><li><a href="#patterns-hexagonal-ports-and-adapters">Hexagonal (ports and adapters)</a></li><li><a href="#patterns-modular-monolith">Modular monolith</a></li><li><a href="#patterns-event-driven">Event-driven</a></li><li><a href="#patterns-llm-gateway">LLM gateway</a></li><li><a href="#patterns-rag-pipeline">RAG pipeline</a></li><li><a href="#patterns-intent-routing">Intent routing</a></li><li><a href="#patterns-agent-harness">Agent harness</a></li><li><a href="#patterns-multi-agent-orchestration">Multi-agent orchestration</a></li></ul></li>
+<li class="grp" data-doc="troubleshooting"><a class="doc-link" href="#troubleshooting"><i>18</i>Troubleshooting</a><ul><li><a href="#troubleshooting-the-gate-fails">The gate fails</a></li><li><a href="#troubleshooting-an-agent-was-refused">An agent was refused</a></li><li><a href="#troubleshooting-this-shell-belongs-to-a-coding-agent">&quot;This shell belongs to a coding agent&quot;</a></li><li><a href="#troubleshooting-the-agent-isn-t-governed-no-refusals-no-evidence">The agent isn't governed: no refusals, no evidence</a></li><li><a href="#troubleshooting-commands-hang-with-no-output">Commands hang with no output</a></li><li><a href="#troubleshooting-a-run-was-interrupted">A run was interrupted</a></li><li><a href="#troubleshooting-windows">Windows</a></li><li><a href="#troubleshooting-analysis-looks-wrong">Analysis looks wrong</a></li><li><a href="#troubleshooting-exit-codes">Exit codes</a></li></ul></li>
     </ul>
   </aside>
   <main class="content" id="content">
@@ -266,6 +268,7 @@ git commit -m &quot;Add Unbent architecture contracts&quot;</code></pre></div>
 <li><strong>Pan and zoom:</strong> drag the background, scroll, or pinch (Ctrl or ⌘ with the wheel). Press F to fit.</li>
 </ul>
 <p>You get a notification whenever an agent proposes a component.</p>
+<p><strong>Ask about it in the chat.</strong> Run <strong>Unbent: Open Chat</strong>, or select a component in the architecture view and choose <strong>Chat about it</strong>. Ask about the whole system, or type <code>@payments</code> to ask one component. Every reply says which assistant answered. If an assistant proposes a change to the architecture, nothing is written until you press Accept. Type <code>/</code> for commands such as <code>/validate</code> and <code>/verify payments</code>. See <a href="#chat">Chat</a>.</p>
 <h2 id="getting-started-step-8-optional-let-unbent-run-the-agent"><a class="anchor" href="#getting-started-step-8-optional-let-unbent-run-the-agent" aria-label="Link to this section">#</a>Step 8. Optional: let Unbent run the agent</h2>
 <p>For a well-defined change, <strong>Unbent: Run Governed Task…</strong> (or ▶ on a component) runs the agent for you:</p>
 <ol>
@@ -1264,6 +1267,142 @@ evidence for SOC 2 (CC8.1, CC7.2), ISO/IEC 42001 Annex A (A.6.2.4, A.6.2.6, A.6.
 <p>View it with <code>unbent evidence</code> or <strong>Unbent: Show Evidence</strong>. Whether to commit <code>.unbent/</code> is a team choice:
 committing gives an audit trail in history, ignoring keeps diffs clean.</p>
 </section>
+<section class="doc" id="sec-chat" data-doc="chat">
+<h1 id="chat">Chat</h1>
+<p>Use the chat to discuss a system before anything is built, to ask what its parts do, and to change its
+architecture by agreement. Your own coding assistants answer. Unbent gives them the facts and keeps the decisions.</p>
+<p>Open it with <strong>Unbent: Open Chat</strong> in the Command Palette, or in the Unbent side bar. In the architecture view, select a
+component and choose <strong>Chat about it</strong>.</p>
+<h2 id="chat-where-do-i-put-my-question-idea-or-architecture"><a class="anchor" href="#chat-where-do-i-put-my-question-idea-or-architecture" aria-label="Link to this section">#</a>Where do I put my question, idea or architecture?</h2>
+<p>All of them go in the same box.</p>
+<div class="tbl"><table><thead><tr><th>You have</th><th>Write</th></tr></thead><tbody><tr><td>A question</td><td>&quot;Why does web depend on payments?&quot;</td></tr>
+<tr><td>A question for one part</td><td>&quot;@payments What breaks if a charge fails?&quot;</td></tr>
+<tr><td>An idea</td><td>&quot;I want to add refunds. Where do they belong?&quot;</td></tr>
+<tr><td>An architecture from elsewhere</td><td>Paste its text, Mermaid or OpenAPI, and &quot;Turn this into components.&quot;</td></tr></tbody></table></div>
+<h2 id="chat-who-answers"><a class="anchor" href="#chat-who-answers" aria-label="Link to this section">#</a>Who answers</h2>
+<p>Each reply shows the assistant, and whether it speaks for the whole system or for one component. Open <strong>How it got there</strong>
+for its reasoning and the files it read, as far as the assistant reports them.</p>
+<ul>
+<li><code>@payments</code> asks a component. <code>@architect</code> goes back to the whole system.</li>
+<li><code>@codex</code> in a message, or the picker under the box, chooses the assistant for the conversation.</li>
+<li>The picker also sets the default for everywhere, or for one component.</li>
+</ul>
+<p>The same choices as settings:</p>
+<div class="codeblock"><div class="cb-bar"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  &quot;unbent.chat.assistant&quot;: &quot;claude&quot;,
+  &quot;unbent.chat.components&quot;: { &quot;payments&quot;: &quot;codex&quot; },
+  &quot;unbent.chat.models&quot;: { &quot;claude&quot;: &quot;opus&quot; }
+}</code></pre></div>
+<p>Put the first in your user settings to use it in every folder.</p>
+<h2 id="chat-while-an-answer-is-coming"><a class="anchor" href="#chat-while-an-answer-is-coming" aria-label="Link to this section">#</a>While an answer is coming</h2>
+<p>You can keep writing.</p>
+<div class="tbl"><table><thead><tr><th>You want to</th><th>Do</th></tr></thead><tbody><tr><td>Send something after this answer</td><td>Press Enter. The message waits above the box, and goes out when the answer is complete</td></tr>
+<tr><td>Send it instead of this answer</td><td><strong>Interrupt</strong>, or Cmd+Enter (Ctrl+Enter). The answer stops, keeps what it had said, and yours goes out</td></tr>
+<tr><td>Stop, and decide later</td><td>The stop button, or <code>/stop</code></td></tr>
+<tr><td>Go on with a stopped answer</td><td><strong>Continue</strong>, or <code>/continue</code></td></tr></tbody></table></div>
+<p>Messages that wait can be edited, removed or sent now, and each shows who will answer it. After a stop or a failed answer they
+are held until you choose <strong>Send them</strong>, because they may depend on an answer that never came. If four chats are already being
+answered, a message waits for a free place.</p>
+<p>To continue, the assistant gets what it had said and the steps it had taken. Some of them may be done again. Waiting messages are
+kept while the window is open, and are lost when it closes or reloads.</p>
+<p>This is about answers in the chat. To hold a mission and let it go on, use <code>/pause</code> and <code>/resume</code>.</p>
+<h2 id="chat-when-an-assistant-runs-out"><a class="anchor" href="#chat-when-an-assistant-runs-out" aria-label="Link to this section">#</a>When an assistant runs out</h2>
+<p>If an assistant reaches its limit or is not signed in, the next one gets the same question and the conversation so far. The
+chat shows it: *&quot;Claude Code has reached its usage limit. It can be asked again after 9:00 PM. <strong>Codex took over.</strong>&quot;*</p>
+<p>Until its limit resets, later questions go to the next one straight away. After that it answers again, with nothing for you to
+do. The chat and missions share what they know about limits. <strong>Try again</strong> asks it regardless.</p>
+<ul>
+<li>Without a setting, the coding assistants installed here take over. Models you added are not used unless you list them,
+because their use may be billed: <code>&quot;unbent.chat.handOverOrder&quot;: [&quot;codex&quot;, &quot;copilot&quot;, &quot;local&quot;]</code>.</li>
+<li><code>&quot;unbent.chat.handOver&quot;: false</code> turns it off. The reply then offers the others as buttons.</li>
+<li>In a terminal: <code>unbent chat --again --conversation &lt;id&gt; --engine codex</code>.</li>
+</ul>
+<h2 id="chat-dashboard"><a class="anchor" href="#chat-dashboard" aria-label="Link to this section">#</a>Dashboard</h2>
+<p>The bars at the top right, or <code>/dashboard</code>, show:</p>
+<ul>
+<li><strong>The mission:</strong> percent, milestones, who works on what, what waits for you, and the spending against its limit. While a mission
+runs, a line above the chat shows this in short.</li>
+<li><strong>Each assistant:</strong> ready, at work or out until a certain time, with its runs, tokens and cost, today or since the start.</li>
+</ul>
+<p>Cost is shown in the unit the assistant reports. Claude Code reports dollars, Codex and Antigravity only tokens, and Copilot
+credits. With a subscription, the dollars show the size of the use, not a bill. Give <code>budget.rates</code> in the policy to price the
+others. Only runs started by Unbent, in the chat or on missions, are counted, not your own sessions in those tools.</p>
+<h2 id="chat-commands"><a class="anchor" href="#chat-commands" aria-label="Link to this section">#</a>Commands</h2>
+<p>Type <code>/</code> for the list. What Unbent prints becomes a reply, which the assistants see with your next question.</p>
+<div class="tbl"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>/status</code>, <code>/validate</code>, <code>/doctor</code>, <code>/agents</code></td><td>Check the architecture and the setup</td></tr>
+<tr><td><code>/verify payments</code>, <code>/impact payments</code></td><td>A component&#39;s checks, and what a change to it affects. Without a name: the one you are talking to</td></tr>
+<tr><td><code>/mission</code>, <code>/pause</code>, <code>/resume</code></td><td>How the mission is going, and holding it</td></tr>
+<tr><td><code>/task</code>, <code>/build</code></td><td>Give an agent work. Unbent asks for the details</td></tr>
+<tr><td><code>/dashboard</code>, <code>/team</code>, <code>/architecture</code>, <code>/control</code>, <code>/evidence</code></td><td>Open a view</td></tr>
+<tr><td><code>/stop</code>, <code>/continue</code></td><td>Stop an answer, and go on with it</td></tr>
+<tr><td><code>/new</code>, <code>/tab</code>, <code>/add</code>, <code>/setup</code>, <code>/settings</code>, <code>/help</code></td><td>The chat itself</td></tr></tbody></table></div>
+<h2 id="chat-several-chats-at-once"><a class="anchor" href="#chat-several-chats-at-once" aria-label="Link to this section">#</a>Several chats at once</h2>
+<p><strong>Another chat beside this one</strong> (or <code>/tab</code>) opens a second chat, and up to four can be answered at the same time. Hold Cmd or
+Ctrl and click a conversation to open it in its own tab. The list shows which are being answered, and by whom.</p>
+<p>The chats know of each other. With your question, an assistant gets the latest question and answer of up to five other recent
+chats about this folder.</p>
+<h2 id="chat-team-room"><a class="anchor" href="#chat-team-room" aria-label="Link to this section">#</a>Team room</h2>
+<p><strong>Team room</strong>, at the top of the list, shows in one place what everyone says: the agents of a mission to each other and to Unbent,
+the answers in every chat, and who handed over to whom.</p>
+<ul>
+<li><strong>Assistants write there too.</strong> One in the chat can leave a message for another, for a component or for everyone. Its reply shows
+what it sent. The others get it with their next question, and agents on the current mission while they work.</li>
+<li><strong>So can you.</strong> Write to everyone or to one. <strong>Answer</strong> a question of an agent, and its work goes on.</li>
+<li><strong>Let Codex answer</strong> opens a chat in which Codex answers the message. Nothing is answered by itself, because each answer uses your plan.</li>
+</ul>
+<p>A message in the team room is information. It gives no permission, and an assistant in the chat cannot settle an open question of a
+mission.</p>
+<p>What a <a href="#chat-add-an-api-your-own-model-or-another-assistant">model on your own computer or network</a> says is not passed to the other
+assistants. To keep all chats apart, set <code>&quot;unbent.chat.shareConversations&quot;: false</code>, or use <code>unbent chat --alone</code>.</p>
+<h2 id="chat-add-an-api-your-own-model-or-another-assistant"><a class="anchor" href="#chat-add-an-api-your-own-model-or-another-assistant" aria-label="Link to this section">#</a>Add an API, your own model or another assistant</h2>
+<p>Choose the assistant under the box, then <strong>Add an assistant or model…</strong>.</p>
+<div class="tbl"><table><thead><tr><th>You have</th><th>Choose</th></tr></thead><tbody><tr><td>Ollama or LM Studio on this computer</td><td>Its name. Unbent lists the models it has</td></tr>
+<tr><td>vLLM, llama.cpp or a gateway on your network</td><td><strong>Another server</strong>, and its address, such as <code>http://192.168.1.20:8000/v1</code></td></tr>
+<tr><td>An API key</td><td>Anthropic, OpenAI, Google Gemini or OpenRouter</td></tr>
+<tr><td>Another command-line assistant</td><td><strong>A command</strong> that reads the variable <code>UNBENT_PROMPT</code> and prints its answer</td></tr></tbody></table></div>
+<p>What you add works like the others: pick it, type <code>@</code> and its id, make it the default everywhere, or give it one component. Use
+one model for everything or a different one for each part.</p>
+<ul>
+<li><strong>Keys stay in the system keychain,</strong> not in settings. A key is never sent over plain http outside your own network.</li>
+<li><strong>Only your user settings count.</strong> A folder you open cannot redirect your questions or keys.</li>
+<li><strong>Models read, they do not build.</strong> A model can list, search and read the folder through Unbent, without hidden files and
+files of secrets. If it does not support tools, it answers from Unbent&#39;s facts. Missions and tasks still need a coding assistant.</li>
+<li><strong>API use is billed by the provider.</strong> The chat sets no spending limit, so set one with the provider.</li>
+</ul>
+<p>They are kept in <code>unbent.chat.connections</code>:</p>
+<div class="codeblock"><div class="cb-bar"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  &quot;unbent.chat.connections&quot;: [
+    { &quot;id&quot;: &quot;local&quot;, &quot;label&quot;: &quot;Llama on my Mac&quot;, &quot;url&quot;: &quot;http://localhost:11434/v1&quot;, &quot;model&quot;: &quot;llama3.3&quot; },
+    { &quot;id&quot;: &quot;mine&quot;, &quot;label&quot;: &quot;My assistant&quot;, &quot;command&quot;: &quot;my-assistant --print \&quot;$UNBENT_PROMPT\&quot;&quot; }
+  ],
+  &quot;unbent.chat.assistant&quot;: &quot;local&quot;
+}</code></pre></div>
+<h2 id="chat-changing-the-architecture"><a class="anchor" href="#chat-changing-the-architecture" aria-label="Link to this section">#</a>Changing the architecture</h2>
+<p>Ask for a change, or agree on one. The assistant&#39;s reply then ends with a list of what would change: components, the
+dependencies between them, modules and descriptions. Unbent checks it and shows what it would break.</p>
+<ul>
+<li><strong>Accept</strong> writes the contracts, all of them or none.</li>
+<li><strong>Change…</strong> lets you say what should be different.</li>
+<li><strong>Dismiss</strong> leaves everything as it is.</li>
+</ul>
+<p>Accepting changes the architecture, not the code. To build it, use <strong>Build Design with Agent…</strong> or a <a href="#autonomy">mission</a>.</p>
+<h2 id="chat-conversations-from-claude-code-and-codex"><a class="anchor" href="#chat-conversations-from-claude-code-and-codex" aria-label="Link to this section">#</a>Conversations from Claude Code and Codex</h2>
+<p>Under <strong>From your assistants</strong> are the conversations you had about this folder in Claude Code and Codex. Open one to read it.
+Write below it to go on in Unbent, with any assistant: a copy is made, and the original stays as it is.</p>
+<p>Unbent reads them on your computer. When you go on with one, the assistant you choose gets its recent part. Turn the list off
+with <code>unbent.chat.showAssistantHistory</code>.</p>
+<h2 id="chat-what-an-assistant-can-do-here"><a class="anchor" href="#chat-what-an-assistant-can-do-here" aria-label="Link to this section">#</a>What an assistant can do here</h2>
+<p>It reads and answers. Claude Code gets only its reading tools, Codex runs in its read-only sandbox, and Copilot is refused
+writing and shell commands. A model has only Unbent&#39;s reading tools. Antigravity, and any command you add, answers from Unbent&#39;s facts alone, in an empty folder.
+A command you add is your own program: Unbent does not limit what else it does.</p>
+<p>Conversations are kept in <code>.unbent/chat</code>, outside version control, with recognised secrets removed. Your questions, the
+architecture and the code the assistant reads go to that assistant&#39;s provider, as in its own window.</p>
+<h2 id="chat-in-a-terminal"><a class="anchor" href="#chat-in-a-terminal" aria-label="Link to this section">#</a>In a terminal</h2>
+<div class="codeblock"><div class="cb-bar"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>unbent chat &quot;Where should refunds live?&quot;
+unbent chat &quot;@payments What do you do?&quot; --engine codex
+unbent chat --history</code></pre></div>
+<p>Proposals are accepted in the editor.</p>
+</section>
 <section class="doc" id="sec-autonomy" data-doc="autonomy">
 <h1 id="autonomy">Autonomy: missions that run by themselves</h1>
 <p><code>unbent autopilot</code> runs a mission without anyone at the keyboard. Unbent holds the facts, the decisions,
@@ -1456,7 +1595,7 @@ brings the paths in the folder&#39;s existing agent settings up to date. It adds
 <h2 id="enterprise-installing"><a class="anchor" href="#enterprise-installing" aria-label="Link to this section">#</a>Installing</h2>
 <ul>
 <li><strong>From the Marketplace:</strong> <code>unbentai.unbent</code>.</li>
-<li><strong>Without internet:</strong> <code>code --install-extension unbent-2.2.0.vsix</code>. The package holds everything the extension,
+<li><strong>Without internet:</strong> <code>code --install-extension unbent-2.4.0.vsix</code>. The package holds everything the extension,
 the command line and the MCP server need. Installing and starting it downloads nothing.</li>
 <li><strong>Managed:</strong> VS Code&#39;s <code>extensions.allowed</code> setting can allow <code>unbentai.unbent</code>, or one version of it, through
 your device management. Unbent has no policies of its own there. Its rules live in the repository, in
@@ -2372,6 +2511,7 @@ require it by path.</p>
 <tr><td><code>unbent baseline</code></td><td>update</td><td><code>--check</code></td></tr>
 <tr><td><code>unbent bench</code></td><td>sizes</td><td><code>--config</code> <code>--context-budget</code> <code>--files</code> <code>--json</code> <code>--out</code> <code>--runs</code> <code>--sizes</code> <code>--task</code> <code>--validate</code></td></tr>
 <tr><td><code>unbent cancel</code></td><td></td><td></td></tr>
+<tr><td><code>unbent chat</code></td><td></td><td><code>--again</code> <code>--alone</code> <code>--as</code> <code>--conversation</code> <code>--engine</code> <code>--force</code> <code>--history</code> <code>--json</code> <code>--label</code> <code>--model</code> <code>--name</code> <code>--timeout</code> <code>--url</code></td></tr>
 <tr><td><code>unbent ci</code></td><td>init</td><td><code>--copy-cli</code> <code>--force</code></td></tr>
 <tr><td><code>unbent compliance</code></td><td></td><td><code>--framework</code> <code>--out</code> <code>--since</code></td></tr>
 <tr><td><code>unbent consumers</code></td><td>check</td><td><code>--offline</code> <code>--repo</code></td></tr>
@@ -2534,8 +2674,8 @@ packages every change in its channel.</p>
 the release gate and the API surface check pass. The same file goes to the Marketplace, which signs it,
 and to the GitHub release, with its SHA-256. GitHub records how and where it was built (a build
 provenance attestation), so you can check a downloaded package came from this repository&#39;s workflow:</p>
-<div class="codeblock"><div class="cb-bar"><span>sh</span><button class="copy" type="button">Copy</button></div><pre><code>gh attestation verify unbent-2.2.0.vsix --repo &lt;owner&gt;/&lt;repo&gt;
-shasum -a 256 -c unbent-2.2.0.vsix.sha256</code></pre></div>
+<div class="codeblock"><div class="cb-bar"><span>sh</span><button class="copy" type="button">Copy</button></div><pre><code>gh attestation verify unbent-2.4.0.vsix --repo &lt;owner&gt;/&lt;repo&gt;
+shasum -a 256 -c unbent-2.4.0.vsix.sha256</code></pre></div>
 <p>GitHub attests packages of public repositories only, so releases made while the repository is private
 carry the checksum but no attestation.</p>
 <h2 id="stability-support"><a class="anchor" href="#stability-support" aria-label="Link to this section">#</a>Support</h2>
