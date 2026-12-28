@@ -9,6 +9,7 @@
 | UNBENT-005 | error | Dependency cycle, or a component allowing itself. One finding per group of components that depend on each other, naming the shortest cycle and, for a larger group, every member | Break the cycle |
 | UNBENT-006 | warning | `implementation.path` does not exist | Fix the path |
 | UNBENT-010 | error | YAML syntax error or invalid field | See the message |
+| UNBENT-011 | warning | A language in `.unbent-languages.yaml` cannot be used | Fix the entry the message names ([other languages](language.md#your-own-languages)) |
 | UNBENT-030 | info | Drift: an allowed dependency is never used | Remove the permission, or keep it if it is planned |
 | UNBENT-031 | info | Drift: a source folder next to governed code has no contract | `unbent import`, or add a contract |
 | UNBENT-032 | warning | Drift: an interface type in the contract is not defined in the code | Define it, or update the contract |
@@ -45,7 +46,7 @@ Codes are stable; CI configuration and suppressions refer to them.
 
 UNBENT-001 to 034 come from reading source files, not from a compiler or type checker.
 
-**Imports** are read with Tree-sitter parsers for Python, TypeScript and JavaScript (WebAssembly builds:
+**Imports** are read with Tree-sitter parsers for Python, TypeScript, JavaScript, Go and Rust (WebAssembly builds:
 nothing native to install). Comments, strings and JSX text are never mistaken for imports. Unbent reads:
 
 - `import`, `from … import` (including multi-line), and `importlib.import_module("…")` or `__import__("…")`

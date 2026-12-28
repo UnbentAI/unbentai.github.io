@@ -336,6 +336,44 @@ in the inspector and on hover; `unbent structure --adopt` copies its first parag
   (record runtime traces for those, see [rules](rules.md)).
 - An implementation path nested inside another component's path belongs to the nested component.
 
+## Other languages
+
+Run `unbent languages` to see what Unbent reads in a workspace: each language, how it is read and how
+many of its files there are.
+
+- **Go** (`.go`), read with Tree-sitter. Imports that start with the module in `go.mod`, or with a local
+  `replace … => ./…`, are internal and map to the folder they name. Everything else is a package: the standard
+  library, or `host/owner/repo` for a module. Model SDKs (`github.com/openai/openai-go`,
+  `github.com/anthropics/anthropic-sdk-go`, `github.com/sashabaranov/go-openai`, `google.golang.org/genai` and others)
+  count for `llm_calls`.
+- **Rust** (`.rs`), read with Tree-sitter. `use crate::…`, `self::…`, `super::…` and `mod x;` are internal and map
+  to the module's file or folder. A crate of the same Cargo workspace (a `[package]` name in a `Cargo.toml` below
+  the root) is internal and maps to its `src/`. Other crates are packages; `async_openai`, `anthropic_sdk`, `ollama_rs`, `rig` and similar
+  count for `llm_calls`.
+- Go and Rust contracts use `implementation.language: go` or `rust`. Classes, functions and methods appear in the
+  architecture view. Skeletons are not generated for them, and links are checked per file, not per name.
+
+### Your own languages
+
+For any other language, describe how its imports look in `.unbent-languages.yaml` at the workspace root:
+
+```yaml
+languages:
+  - id: kotlin                       # used as implementation.language
+    label: Kotlin
+    extensions: [.kt, .kts]
+    import: '^import\s+([\w.]+)'    # one line; the first group is the imported name
+    separator: "."                    # splits the name into folders (default "/")
+    roots: [src/main/kotlin]          # where names start (default: the workspace)
+    llm: [com.openai, com.anthropic]  # packages that count as model SDKs
+```
+
+A name that leads to a folder or file under one of the roots is internal; anything else is a package. A name
+starting with `.` is relative to the importing file. This is a line pattern, not a parser: an import split over
+several lines, or one inside a comment, is read as the pattern finds it. A mistake in the file (an id that is
+already a language, an extension another language owns, a pattern that does not compile) is reported as
+UNBENT-011 and that language is left out; the others still apply.
+
 ## Excluding folders
 
 A repository sometimes contains code that isn't part of its architecture, such as sample projects (which may have contracts of their own), test fixtures, vendored libraries or a website. List those folders in `.unbentignore` at the workspace root, one per line, relative to the root:

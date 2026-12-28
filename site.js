@@ -214,7 +214,7 @@ const W = 180, H = 62;
 
 const INSTALL = [
   ['Download the package', 'Use the button on this page. It holds the extension, the CLI and the MCP server.', null],
-  ['Install it in VS Code', 'Or use Extensions › … › Install from VSIX.', 'code --install-extension unbent-2.4.0.vsix'],
+  ['Install it in VS Code', 'Or use Extensions › … › Install from VSIX.', 'code --install-extension unbent-2.6.0.vsix'],
   ['Start the architecture', 'Design from scratch, draft from code, or map with an agent: all three are in the Unbent view.', null],
   ['Connect your agents', 'Run “Connect Coding Agents (MCP)”. Claude Code also gets the edit and Stop hooks.', null],
   ['Explore and build', 'Run “Show Architecture”: switch between system, modules, classes and functions, design, generate code, and watch your agents work.', null],
@@ -224,6 +224,7 @@ const INSTALL = [
 
 const FEATURES = [
   ['Talk to your architecture', 'One chat for questions, ideas and architecture. Every reply shows which assistant answered; when one runs out, another takes over. Changes are written only when you accept them.', 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5'],
+  ['Go, Rust and your own languages', 'Python, TypeScript, JavaScript, Go and Rust are read with real parsers. Describe any other language’s import line and its components are checked too.', 'M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16'],
   ['Least privilege for agents', 'Agents declare a plan; you approve it on the diagram. Writes outside it are refused before they land.', 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM9 12l2 2 4-4'],
   ['Prevented, not reported', 'An edit that would add a forbidden dependency or LLM call is refused before it is written.', 'M12 8v5M12 16.5v.5M10.3 3.8 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z'],
   ['Missions from a PRD', 'A requirements document becomes milestones, each a persistent task graph. Agents message each other, ask instead of guessing, and share what they learn.', 'M4 4h16v4H4zM4 10h10v4H4zM4 16h6v4H4z'],

@@ -237,7 +237,7 @@ Unbent runs locally and has no server. When you use an agent feature, the agent 
 Not with the Claude Code hooks installed: existing contracts are read-only for the agent. An agent can *propose* a new component, but never with LLM access, and someone has to accept it.
 
 **What languages are supported?**
-Python, TypeScript and JavaScript imports are checked. Contracts, verification commands and evidence work for any language.
+Python, TypeScript, JavaScript, Go and Rust imports are checked, and those of languages declared in `.unbent-languages.yaml`. Contracts, verification commands and evidence work for any language.
 
 **Does it work with Copilot or Cursor?**
 Any agent that supports MCP can use the Unbent tools. The edit and Stop hooks are specific to Claude Code.

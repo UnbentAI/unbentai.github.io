@@ -30,15 +30,15 @@
 </header>
 
 <div class="docs-hero band">
-  <p class="eyebrow">Documentation · Unbent 2.4.0</p>
+  <p class="eyebrow">Documentation · Unbent 2.6.0</p>
   <h1>Everything you need to put agents under contract.</h1>
   <p class="sub">Start with <a href="#getting-started">Getting started</a> to bring an existing codebase under Unbent in about 30 minutes, then use the rest as reference.</p>
   <div class="quick">
     <a class="qcard" href="#getting-started"><i>01</i><b>Getting started</b><span>13 sections</span></a>
-    <a class="qcard" href="#language"><i>02</i><b>Component language</b><span>11 sections</span></a>
+    <a class="qcard" href="#language"><i>02</i><b>Component language</b><span>12 sections</span></a>
     <a class="qcard" href="#rules"><i>03</i><b>Rules</b><span>3 sections</span></a>
     <a class="qcard" href="#agents"><i>04</i><b>Working with agents</b><span>11 sections</span></a>
-    <a class="qcard" href="#chat"><i>05</i><b>Chat</b><span>13 sections</span></a>
+    <a class="qcard" href="#chat"><i>05</i><b>Chat</b><span>14 sections</span></a>
     <a class="qcard" href="#autonomy"><i>06</i><b>Autonomy</b><span>10 sections</span></a>
     <a class="qcard" href="#enterprise"><i>07</i><b>In a company</b><span>7 sections</span></a>
     <a class="qcard" href="#governance"><i>08</i><b>Policy and interventions</b><span>4 sections</span></a>
@@ -61,10 +61,10 @@
     <p class="nores" id="nores" hidden>No sections match.</p>
     <ul class="toc" id="toc">
 <li class="grp" data-doc="getting-started"><a class="doc-link" href="#getting-started"><i>01</i>Getting started</a><ul><li><a href="#getting-started-the-five-minute-version">The five-minute version</a></li><li><a href="#getting-started-before-you-start">Before you start</a></li><li><a href="#getting-started-step-1-install-the-extension">Step 1. Install the extension</a></li><li><a href="#getting-started-step-2-map-the-codebase-into-contracts">Step 2. Map the codebase into contracts</a></li><li><a href="#getting-started-step-3-review-the-contracts">Step 3. Review the contracts</a></li><li><a href="#getting-started-step-4-deal-with-existing-violations">Step 4. Deal with existing violations</a></li><li><a href="#getting-started-step-5-connect-your-coding-agents">Step 5. Connect your coding agents</a></li><li><a href="#getting-started-step-6-work-as-usual">Step 6. Work as usual</a></li><li><a href="#getting-started-step-7-watch-the-architecture-live">Step 7. Watch the architecture live</a></li><li><a href="#getting-started-step-8-optional-let-unbent-run-the-agent">Step 8. Optional: let Unbent run the agent</a></li><li><a href="#getting-started-step-9-check-the-evidence">Step 9. Check the evidence</a></li><li><a href="#getting-started-step-10-make-it-stick-in-ci">Step 10. Make it stick in CI</a></li><li><a href="#getting-started-a-checklist-for-the-first-day">A checklist for the first day</a></li></ul></li>
-<li class="grp" data-doc="language"><a class="doc-link" href="#language"><i>02</i>Component language</a><ul><li><a href="#language-designing-the-structure">Designing the structure</a></li><li><a href="#language-what-is-enforced">What is enforced</a></li><li><a href="#language-built-in-verification-checks">Built-in verification checks</a></li><li><a href="#language-owners">Owners</a></li><li><a href="#language-api-contracts">API contracts</a></li><li><a href="#language-flows-and-state-machines">Flows and state machines</a></li><li><a href="#language-decisions-and-requirements">Decisions and requirements</a></li><li><a href="#language-entry-points">Entry points</a></li><li><a href="#language-docstrings">Docstrings</a></li><li><a href="#language-how-imports-are-resolved">How imports are resolved</a></li><li><a href="#language-excluding-folders">Excluding folders</a></li></ul></li>
+<li class="grp" data-doc="language"><a class="doc-link" href="#language"><i>02</i>Component language</a><ul><li><a href="#language-designing-the-structure">Designing the structure</a></li><li><a href="#language-what-is-enforced">What is enforced</a></li><li><a href="#language-built-in-verification-checks">Built-in verification checks</a></li><li><a href="#language-owners">Owners</a></li><li><a href="#language-api-contracts">API contracts</a></li><li><a href="#language-flows-and-state-machines">Flows and state machines</a></li><li><a href="#language-decisions-and-requirements">Decisions and requirements</a></li><li><a href="#language-entry-points">Entry points</a></li><li><a href="#language-docstrings">Docstrings</a></li><li><a href="#language-how-imports-are-resolved">How imports are resolved</a></li><li><a href="#language-other-languages">Other languages</a></li><li><a href="#language-excluding-folders">Excluding folders</a></li></ul></li>
 <li class="grp" data-doc="rules"><a class="doc-link" href="#rules"><i>03</i>Rules</a><ul><li><a href="#rules-how-the-code-is-read">How the code is read</a></li><li><a href="#rules-suppressing-a-finding">Suppressing a finding</a></li><li><a href="#rules-quick-fixes-vs-code">Quick fixes (VS Code)</a></li></ul></li>
 <li class="grp" data-doc="agents"><a class="doc-link" href="#agents"><i>04</i>Working with agents</a><ul><li><a href="#agents-1-mcp-server-agents-can-ask">1. MCP server: agents can ask</a></li><li><a href="#agents-2-hooks-claude-code-is-checked-before-and-after-each-edit-and-cannot-finish-unverified">2. Hooks: Claude Code is checked before and after each edit and cannot finish unverified</a></li><li><a href="#agents-3-governed-tasks-unbent-runs-the-agent">3. Governed tasks: Unbent runs the agent</a></li><li><a href="#agents-4-let-an-agent-map-the-architecture">4. Let an agent map the architecture</a></li><li><a href="#agents-keeping-agent-cost-down">Keeping agent cost down</a></li><li><a href="#agents-5-keeping-the-architecture-current-as-agents-work">5. Keeping the architecture current as agents work</a></li><li><a href="#agents-6-the-architecture-explorer">6. The architecture explorer</a></li><li><a href="#agents-7-agent-plans-least-privilege-scoped-by-architecture">7. Agent plans: least privilege, scoped by architecture</a></li><li><a href="#agents-8-parallel-agents-one-per-component">8. Parallel agents, one per component</a></li><li><a href="#agents-9-runtime-conformance">9. Runtime conformance</a></li><li><a href="#agents-evidence">Evidence</a></li></ul></li>
-<li class="grp" data-doc="chat"><a class="doc-link" href="#chat"><i>05</i>Chat</a><ul><li><a href="#chat-where-do-i-put-my-question-idea-or-architecture">Where do I put my question, idea or architecture?</a></li><li><a href="#chat-who-answers">Who answers</a></li><li><a href="#chat-while-an-answer-is-coming">While an answer is coming</a></li><li><a href="#chat-when-an-assistant-runs-out">When an assistant runs out</a></li><li><a href="#chat-dashboard">Dashboard</a></li><li><a href="#chat-commands">Commands</a></li><li><a href="#chat-several-chats-at-once">Several chats at once</a></li><li><a href="#chat-team-room">Team room</a></li><li><a href="#chat-add-an-api-your-own-model-or-another-assistant">Add an API, your own model or another assistant</a></li><li><a href="#chat-changing-the-architecture">Changing the architecture</a></li><li><a href="#chat-conversations-from-claude-code-and-codex">Conversations from Claude Code and Codex</a></li><li><a href="#chat-what-an-assistant-can-do-here">What an assistant can do here</a></li><li><a href="#chat-in-a-terminal">In a terminal</a></li></ul></li>
+<li class="grp" data-doc="chat"><a class="doc-link" href="#chat"><i>05</i>Chat</a><ul><li><a href="#chat-where-do-i-put-my-question-idea-or-architecture">Where do I put my question, idea or architecture?</a></li><li><a href="#chat-who-answers">Who answers</a></li><li><a href="#chat-while-an-answer-is-coming">While an answer is coming</a></li><li><a href="#chat-when-an-assistant-runs-out">When an assistant runs out</a></li><li><a href="#chat-dashboard">Dashboard</a></li><li><a href="#chat-commands">Commands</a></li><li><a href="#chat-several-chats-at-once">Several chats at once</a></li><li><a href="#chat-team-room">Team room</a></li><li><a href="#chat-add-an-api-your-own-model-or-another-assistant">Add an API, your own model or another assistant</a></li><li><a href="#chat-changing-the-architecture">Changing the architecture</a></li><li><a href="#chat-turn-it-into-a-mission">Turn it into a mission</a></li><li><a href="#chat-conversations-from-claude-code-and-codex">Conversations from Claude Code and Codex</a></li><li><a href="#chat-what-an-assistant-can-do-here">What an assistant can do here</a></li><li><a href="#chat-in-a-terminal">In a terminal</a></li></ul></li>
 <li class="grp" data-doc="autonomy"><a class="doc-link" href="#autonomy"><i>06</i>Autonomy</a><ul><li><a href="#autonomy-the-file">The file</a></li><li><a href="#autonomy-what-a-budget-holds">What a budget holds</a></li><li><a href="#autonomy-when-a-mission-is-complete">When a mission is complete</a></li><li><a href="#autonomy-levels">Levels</a></li><li><a href="#autonomy-what-happens-while-you-are-away">What happens while you are away</a></li><li><a href="#autonomy-ask-any-assistant">Ask any assistant</a></li><li><a href="#autonomy-on-your-phone">On your phone</a></li><li><a href="#autonomy-other-machines">Other machines</a></li><li><a href="#autonomy-endurance-trials">Endurance trials</a></li><li><a href="#autonomy-limits">Limits</a></li></ul></li>
 <li class="grp" data-doc="enterprise"><a class="doc-link" href="#enterprise"><i>07</i>In a company</a><ul><li><a href="#enterprise-trust">Trust</a></li><li><a href="#enterprise-installing">Installing</a></li><li><a href="#enterprise-what-leaves-the-computer">What leaves the computer</a></li><li><a href="#enterprise-what-agents-can-do">What agents can do</a></li><li><a href="#enterprise-programs-that-keep-running">Programs that keep running</a></li><li><a href="#enterprise-when-something-fails">When something fails</a></li><li><a href="#enterprise-what-is-tested">What is tested</a></li></ul></li>
 <li class="grp" data-doc="governance"><a class="doc-link" href="#governance"><i>08</i>Policy and interventions</a><ul><li><a href="#governance-the-policy-file">The policy file</a></li><li><a href="#governance-what-the-hooks-evaluate">What the hooks evaluate</a></li><li><a href="#governance-interventions-and-outcomes">Interventions and outcomes</a></li><li><a href="#governance-the-report">The report</a></li></ul></li>
@@ -128,14 +128,14 @@ with how to fix it.</p>
 </ul>
 <p>Validation, the Problems panel and the diagram work without an agent.</p>
 </li>
-<li><p><strong>Python, TypeScript or JavaScript code.</strong> Those are the languages whose imports Unbent reads. Contracts for other languages load, but their imports aren&#39;t checked.</p>
+<li><p><strong>Python, TypeScript, JavaScript, Go or Rust code.</strong> Those are the languages whose imports Unbent reads. For another language, describe its import line in <code>.unbent-languages.yaml</code> (<a href="#language-other-languages">other languages</a>).</p>
 </li>
 </ul>
 <p>Start from a clean working tree, ideally on a new branch. Everything Unbent and the agents write is then easy to review with <code>git diff</code> and easy to undo.</p>
 <div class="codeblock"><div class="cb-bar"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>git switch -c adopt-unbent</code></pre></div>
 <h2 id="getting-started-step-1-install-the-extension"><a class="anchor" href="#getting-started-step-1-install-the-extension" aria-label="Link to this section">#</a>Step 1. Install the extension</h2>
 <p>Install <strong>Unbent</strong> from the VS Code Marketplace (publisher <em>UnbentAI</em>). You can also download the <code>.vsix</code> from the website and run:</p>
-<div class="codeblock"><div class="cb-bar"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>code --install-extension unbent-2.4.0.vsix</code></pre></div>
+<div class="codeblock"><div class="cb-bar"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>code --install-extension unbent-2.6.0.vsix</code></pre></div>
 <p>Open your repository&#39;s folder in VS Code (<strong>File › Open Folder…</strong>). Open the repository itself, not a parent folder. In a multi-root workspace each folder is analyzed on its own, and commands that act on one folder ask which.</p>
 <p>A new <strong>Unbent</strong> icon appears in the activity bar. Click it. Because there are no contracts yet, the view offers three ways to start, covered in the next step.</p>
 <h2 id="getting-started-step-2-map-the-codebase-into-contracts"><a class="anchor" href="#getting-started-step-2-map-the-codebase-into-contracts" aria-label="Link to this section">#</a>Step 2. Map the codebase into contracts</h2>
@@ -574,6 +574,37 @@ specifiers are internal; bare specifiers are packages.</li>
 (record runtime traces for those, see <a href="#rules">rules</a>).</li>
 <li>An implementation path nested inside another component&#39;s path belongs to the nested component.</li>
 </ul>
+<h2 id="language-other-languages"><a class="anchor" href="#language-other-languages" aria-label="Link to this section">#</a>Other languages</h2>
+<p>Run <code>unbent languages</code> to see what Unbent reads in a workspace: each language, how it is read and how
+many of its files there are.</p>
+<ul>
+<li><strong>Go</strong> (<code>.go</code>), read with Tree-sitter. Imports that start with the module in <code>go.mod</code>, or with a local
+<code>replace … =&gt; ./…</code>, are internal and map to the folder they name. Everything else is a package: the standard
+library, or <code>host/owner/repo</code> for a module. Model SDKs (<code>github.com/openai/openai-go</code>,
+<code>github.com/anthropics/anthropic-sdk-go</code>, <code>github.com/sashabaranov/go-openai</code>, <code>google.golang.org/genai</code> and others)
+count for <code>llm_calls</code>.</li>
+<li><strong>Rust</strong> (<code>.rs</code>), read with Tree-sitter. <code>use crate::…</code>, <code>self::…</code>, <code>super::…</code> and <code>mod x;</code> are internal and map
+to the module&#39;s file or folder. A crate of the same Cargo workspace (a <code>[package]</code> name in a <code>Cargo.toml</code> below
+the root) is internal and maps to its <code>src/</code>. Other crates are packages; <code>async_openai</code>, <code>anthropic_sdk</code>, <code>ollama_rs</code>, <code>rig</code> and similar
+count for <code>llm_calls</code>.</li>
+<li>Go and Rust contracts use <code>implementation.language: go</code> or <code>rust</code>. Classes, functions and methods appear in the
+architecture view. Skeletons are not generated for them, and links are checked per file, not per name.</li>
+</ul>
+<h3 id="language-your-own-languages"><a class="anchor" href="#language-your-own-languages" aria-label="Link to this section">#</a>Your own languages</h3>
+<p>For any other language, describe how its imports look in <code>.unbent-languages.yaml</code> at the workspace root:</p>
+<div class="codeblock"><div class="cb-bar"><span>yaml</span><button class="copy" type="button">Copy</button></div><pre><code>languages:
+  - id: kotlin                       # used as implementation.language
+    label: Kotlin
+    extensions: [.kt, .kts]
+    import: '^import\s+([\w.]+)'    # one line; the first group is the imported name
+    separator: &quot;.&quot;                    # splits the name into folders (default &quot;/&quot;)
+    roots: [src/main/kotlin]          # where names start (default: the workspace)
+    llm: [com.openai, com.anthropic]  # packages that count as model SDKs</code></pre></div>
+<p>A name that leads to a folder or file under one of the roots is internal; anything else is a package. A name
+starting with <code>.</code> is relative to the importing file. This is a line pattern, not a parser: an import split over
+several lines, or one inside a comment, is read as the pattern finds it. A mistake in the file (an id that is
+already a language, an extension another language owns, a pattern that does not compile) is reported as
+UNBENT-011 and that language is left out; the others still apply.</p>
 <h2 id="language-excluding-folders"><a class="anchor" href="#language-excluding-folders" aria-label="Link to this section">#</a>Excluding folders</h2>
 <p>A repository sometimes contains code that isn&#39;t part of its architecture, such as sample projects (which may have contracts of their own), test fixtures, vendored libraries or a website. List those folders in <code>.unbentignore</code> at the workspace root, one per line, relative to the root:</p>
 <div class="codeblock"><div class="cb-bar"><span>gitignore</span><button class="copy" type="button">Copy</button></div><pre><code># .unbentignore
@@ -609,6 +640,7 @@ get it past the checks. A changed file a component owns still needs evidence in 
 <tr><td>UNBENT-005</td><td>error</td><td>Dependency cycle, or a component allowing itself. One finding per group of components that depend on each other, naming the shortest cycle and, for a larger group, every member</td><td>Break the cycle</td></tr>
 <tr><td>UNBENT-006</td><td>warning</td><td><code>implementation.path</code> does not exist</td><td>Fix the path</td></tr>
 <tr><td>UNBENT-010</td><td>error</td><td>YAML syntax error or invalid field</td><td>See the message</td></tr>
+<tr><td>UNBENT-011</td><td>warning</td><td>A language in <code>.unbent-languages.yaml</code> cannot be used</td><td>Fix the entry the message names (<a href="#language-your-own-languages">other languages</a>)</td></tr>
 <tr><td>UNBENT-030</td><td>info</td><td>Drift: an allowed dependency is never used</td><td>Remove the permission, or keep it if it is planned</td></tr>
 <tr><td>UNBENT-031</td><td>info</td><td>Drift: a source folder next to governed code has no contract</td><td><code>unbent import</code>, or add a contract</td></tr>
 <tr><td>UNBENT-032</td><td>warning</td><td>Drift: an interface type in the contract is not defined in the code</td><td>Define it, or update the contract</td></tr>
@@ -639,7 +671,7 @@ fan-out, instability, blast radius, unused dependencies, orphans and hotspots fo
 <p>Codes are stable; CI configuration and suppressions refer to them.</p>
 <h2 id="rules-how-the-code-is-read"><a class="anchor" href="#rules-how-the-code-is-read" aria-label="Link to this section">#</a>How the code is read</h2>
 <p>UNBENT-001 to 034 come from reading source files, not from a compiler or type checker.</p>
-<p><strong>Imports</strong> are read with Tree-sitter parsers for Python, TypeScript and JavaScript (WebAssembly builds:
+<p><strong>Imports</strong> are read with Tree-sitter parsers for Python, TypeScript, JavaScript, Go and Rust (WebAssembly builds:
 nothing native to install). Comments, strings and JSX text are never mistaken for imports. Unbent reads:</p>
 <ul>
 <li><code>import</code>, <code>from … import</code> (including multi-line), and <code>importlib.import_module(&quot;…&quot;)</code> or <code>__import__(&quot;…&quot;)</code>
@@ -1331,6 +1363,7 @@ others. Only runs started by Unbent, in the chat or on missions, are counted, no
 <p>Type <code>/</code> for the list. What Unbent prints becomes a reply, which the assistants see with your next question.</p>
 <div class="tbl"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>/status</code>, <code>/validate</code>, <code>/doctor</code>, <code>/agents</code></td><td>Check the architecture and the setup</td></tr>
 <tr><td><code>/verify payments</code>, <code>/impact payments</code></td><td>A component&#39;s checks, and what a change to it affects. Without a name: the one you are talking to</td></tr>
+<tr><td><code>/plan</code></td><td>Turn the conversation into a mission to review and start</td></tr>
 <tr><td><code>/mission</code>, <code>/pause</code>, <code>/resume</code></td><td>How the mission is going, and holding it</td></tr>
 <tr><td><code>/task</code>, <code>/build</code></td><td>Give an agent work. Unbent asks for the details</td></tr>
 <tr><td><code>/dashboard</code>, <code>/team</code>, <code>/architecture</code>, <code>/control</code>, <code>/evidence</code></td><td>Open a view</td></tr>
@@ -1386,6 +1419,21 @@ dependencies between them, modules and descriptions. Unbent checks it and shows 
 <li><strong>Dismiss</strong> leaves everything as it is.</li>
 </ul>
 <p>Accepting changes the architecture, not the code. To build it, use <strong>Build Design with Agent…</strong> or a <a href="#autonomy">mission</a>.</p>
+<h2 id="chat-turn-it-into-a-mission"><a class="anchor" href="#chat-turn-it-into-a-mission" aria-label="Link to this section">#</a>Turn it into a mission</h2>
+<p>When you have agreed what to build, type <code>/plan</code>, or <code>/plan</code> and what you want. The architect answers with a mission:
+milestones, a task for one component in each step, and the commands that decide when it is done. If the architecture has to change
+first, the same reply proposes that too.</p>
+<p>The mission comes with a review screen in the chat. Everything is decided there:</p>
+<div class="tbl"><table><thead><tr><th>You choose</th><th>Means</th></tr></thead><tbody><tr><td>The agents that build it</td><td>Installed coding assistants. Models you added answer, but do not build</td></tr>
+<tr><td>How much they do by themselves</td><td>L2: you approve each task. L3: each milestone. L4: the whole mission at once. L5: it is also maintained afterwards</td></tr>
+<tr><td>The limit, and one a day</td><td>Dollars for the whole mission. Codex and Antigravity report tokens and Copilot credits, so they need a limit in that unit, unless your policy gives them a rate</td></tr>
+<tr><td>The sandbox</td><td>Each agent runs in the operating system&#39;s sandbox. Recommended when it works unattended</td></tr>
+<tr><td>Review</td><td>Another agent reviews each result</td></tr></tbody></table></div>
+<p><strong>Approve and start</strong> is the one approval. It accepts the architecture change if there is one, writes the plan, agents and limits to
+<code>.unbent/chat-missions/</code>, where agents cannot change them, and starts <code>unbent autopilot start</code> in a terminal. There you see its own checks,
+such as whether the sandbox works, and how to follow it. If the architecture change would leave problems to fix, you are asked once more.</p>
+<p>Nothing runs before you approve. A plan whose components do not exist, whose order goes in a circle, or whose name is taken
+cannot be approved, and the card says why. <strong>Change…</strong> asks for another plan, and <strong>Dismiss</strong> leaves it.</p>
 <h2 id="chat-conversations-from-claude-code-and-codex"><a class="anchor" href="#chat-conversations-from-claude-code-and-codex" aria-label="Link to this section">#</a>Conversations from Claude Code and Codex</h2>
 <p>Under <strong>From your assistants</strong> are the conversations you had about this folder in Claude Code and Codex. Open one to read it.
 Write below it to go on in Unbent, with any assistant: a copy is made, and the original stays as it is.</p>
@@ -1595,7 +1643,7 @@ brings the paths in the folder&#39;s existing agent settings up to date. It adds
 <h2 id="enterprise-installing"><a class="anchor" href="#enterprise-installing" aria-label="Link to this section">#</a>Installing</h2>
 <ul>
 <li><strong>From the Marketplace:</strong> <code>unbentai.unbent</code>.</li>
-<li><strong>Without internet:</strong> <code>code --install-extension unbent-2.4.0.vsix</code>. The package holds everything the extension,
+<li><strong>Without internet:</strong> <code>code --install-extension unbent-2.6.0.vsix</code>. The package holds everything the extension,
 the command line and the MCP server need. Installing and starting it downloads nothing.</li>
 <li><strong>Managed:</strong> VS Code&#39;s <code>extensions.allowed</code> setting can allow <code>unbentai.unbent</code>, or one version of it, through
 your device management. Unbent has no policies of its own there. Its rules live in the repository, in
@@ -2333,7 +2381,7 @@ Unbent runs locally and has no server. When you use an agent feature, the agent 
 <p><strong>Can an agent loosen a contract to make a violation go away?</strong>
 Not with the Claude Code hooks installed: existing contracts are read-only for the agent. An agent can <em>propose</em> a new component, but never with LLM access, and someone has to accept it.</p>
 <p><strong>What languages are supported?</strong>
-Python, TypeScript and JavaScript imports are checked. Contracts, verification commands and evidence work for any language.</p>
+Python, TypeScript, JavaScript, Go and Rust imports are checked, and those of languages declared in <code>.unbent-languages.yaml</code>. Contracts, verification commands and evidence work for any language.</p>
 <p><strong>Does it work with Copilot or Cursor?</strong>
 Any agent that supports MCP can use the Unbent tools. The edit and Stop hooks are specific to Claude Code.</p>
 </section>
@@ -2459,7 +2507,7 @@ require it by path.</p>
 <tr><td><code>component.flows[].steps</code></td><td>array</td><td>yes</td></tr>
 <tr><td><code>component.id</code></td><td>string</td><td>yes</td></tr>
 <tr><td><code>component.implementation</code></td><td>object</td><td></td></tr>
-<tr><td><code>component.implementation.language</code></td><td>enum(python|typescript|javascript)</td><td></td></tr>
+<tr><td><code>component.implementation.language</code></td><td>enum(python|typescript|javascript|go|rust) | string</td><td></td></tr>
 <tr><td><code>component.implementation.path</code></td><td>string</td><td></td></tr>
 <tr><td><code>component.implementation.tests</code></td><td>string</td><td></td></tr>
 <tr><td><code>component.interfaces</code></td><td>object</td><td></td></tr>
@@ -2543,6 +2591,7 @@ require it by path.</p>
 <tr><td><code>unbent interventions</code></td><td></td><td><code>--json</code> <code>--since</code></td></tr>
 <tr><td><code>unbent keygen</code></td><td></td><td><code>--as</code> <code>--force</code></td></tr>
 <tr><td><code>unbent kill</code></td><td></td><td><code>--dir</code> <code>--reason</code> <code>--release</code> <code>--status</code></td></tr>
+<tr><td><code>unbent languages</code></td><td></td><td><code>--json</code></td></tr>
 <tr><td><code>unbent machines</code></td><td>busy, capacity, exec, stop</td><td><code>--dir</code></td></tr>
 <tr><td><code>unbent mcp</code></td><td></td><td></td></tr>
 <tr><td><code>unbent memory</code></td><td>add, forget</td><td><code>--json</code> <code>--kind</code></td></tr>
@@ -2658,7 +2707,7 @@ where it can, as it does for repositories from the Forma releases.</p>
 <div class="tbl"><table><thead><tr><th></th><th>Supported</th></tr></thead><tbody><tr><td>Operating systems</td><td>Linux, macOS and Windows, each tested in CI on every change; WSL (with the repository on the Windows file system), Dev Containers and Remote SSH, also tested in CI</td></tr>
 <tr><td>Node.js</td><td>18 or newer for the command line and the MCP server; 20 is what CI tests. The extension uses the Node that VS Code ships</td></tr>
 <tr><td>Editors</td><td>VS Code 1.90 or newer, and editors built on it that run VS Code extensions</td></tr>
-<tr><td>Languages analysed</td><td>Python, TypeScript and JavaScript</td></tr>
+<tr><td>Languages analysed</td><td>Python, TypeScript, JavaScript, Go and Rust; others by a line pattern you declare (<a href="#language-other-languages">other languages</a>)</td></tr>
 <tr><td>Coding agents</td><td>Claude Code, GitHub Copilot CLI, Codex and Google Antigravity: <code>unbent agents</code> says what each installed version supports. Any other agent can use the MCP server, and an <a href="#sdk">adapter</a> lets Unbent run it in governed tasks</td></tr></tbody></table></div>
 <h2 id="stability-release-channels"><a class="anchor" href="#stability-release-channels" aria-label="Link to this section">#</a>Release channels</h2>
 <ul>
@@ -2674,8 +2723,8 @@ packages every change in its channel.</p>
 the release gate and the API surface check pass. The same file goes to the Marketplace, which signs it,
 and to the GitHub release, with its SHA-256. GitHub records how and where it was built (a build
 provenance attestation), so you can check a downloaded package came from this repository&#39;s workflow:</p>
-<div class="codeblock"><div class="cb-bar"><span>sh</span><button class="copy" type="button">Copy</button></div><pre><code>gh attestation verify unbent-2.4.0.vsix --repo &lt;owner&gt;/&lt;repo&gt;
-shasum -a 256 -c unbent-2.4.0.vsix.sha256</code></pre></div>
+<div class="codeblock"><div class="cb-bar"><span>sh</span><button class="copy" type="button">Copy</button></div><pre><code>gh attestation verify unbent-2.6.0.vsix --repo &lt;owner&gt;/&lt;repo&gt;
+shasum -a 256 -c unbent-2.6.0.vsix.sha256</code></pre></div>
 <p>GitHub attests packages of public repositories only, so releases made while the repository is private
 carry the checksum but no attestation.</p>
 <h2 id="stability-support"><a class="anchor" href="#stability-support" aria-label="Link to this section">#</a>Support</h2>

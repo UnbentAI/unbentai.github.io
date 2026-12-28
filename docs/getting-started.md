@@ -49,7 +49,7 @@ You need:
   - **GitHub Copilot CLI:** the `copilot` command (`npm install -g @github/copilot`), signed in.
 
   Validation, the Problems panel and the diagram work without an agent.
-- **Python, TypeScript or JavaScript code.** Those are the languages whose imports Unbent reads. Contracts for other languages load, but their imports aren't checked.
+- **Python, TypeScript, JavaScript, Go or Rust code.** Those are the languages whose imports Unbent reads. For another language, describe its import line in `.unbent-languages.yaml` ([other languages](language.md#other-languages)).
 
 Start from a clean working tree, ideally on a new branch. Everything Unbent and the agents write is then easy to review with `git diff` and easy to undo.
 
@@ -62,7 +62,7 @@ git switch -c adopt-unbent
 Install **Unbent** from the VS Code Marketplace (publisher *UnbentAI*). You can also download the `.vsix` from the website and run:
 
 ```bash
-code --install-extension unbent-2.4.0.vsix
+code --install-extension unbent-2.6.0.vsix
 ```
 
 Open your repository's folder in VS Code (**File › Open Folder…**). Open the repository itself, not a parent folder. In a multi-root workspace each folder is analyzed on its own, and commands that act on one folder ask which.
