@@ -166,6 +166,7 @@ decides with:
 ```bash
 unbent scope list                                        # what was asked, decided and why; interface changes
 unbent scope allow catalog models --by "<your name>"     # tasks on catalog may change models too
+unbent scope refuse catalog models --by "<your name>"    # say no: a mission tries once without it (--note tells why)
 unbent scope revoke catalog models --by "<your name>"
 ```
 
@@ -339,6 +340,7 @@ governed task.
 - **Edit on the graph** (system view). Drag from the dot at the bottom of a card to another card to allow that dependency; if it would make a cycle, Unbent says so first. Click a dependency to select it: remove the permission, or, for a red violation, allow it. A component's inspector edits its description, type, input and output types and API operations, marks it as an entry point, and deletes it (other contracts stop allowing it; its code stays and shows as unmapped). Every change is a comment-preserving edit to the contract, saved through the editor.
 - **An inspector** for the selected item: the designed and actual signatures side by side, the differences, findings, dependencies, and actions.
 - **Agents at work:** *agent editing* (a Claude Code session with Unbent's hooks changed it in the last 30 minutes and hasn't verified it), *verified* (a passing verification is newer than the code), or *changed since verified*. **Proposed** components are dashed, with *Accept*. Code that no component covers is dotted, with *Add to architecture*.
+- **A mission at work.** Each component shows what the mission does to it as it happens: waiting, at work and by which agent, being checked, being repaired, done or stuck. The bar at the top follows the phases. New dependencies light up when they appear. It is read every 2 seconds while the view is open.
 - **Activity** sits behind the bell: a badge counts new events, a toast shows each new one (mute them in the drawer), and the drawer lists sessions, verifications, evidence and runs.
 - **Pan and zoom:** drag the background, scroll, or pinch (Ctrl or ⌘ with the wheel). Press F to fit.
 

@@ -36,12 +36,14 @@ All commands are in the Command Palette under **Unbent:**, and the common ones a
 
 ## The command line
 
-The extension contains the full `unbent` command line, which works anywhere, including in a terminal outside VS Code. It's at `~/.vscode/extensions/unbentai.unbent-<version>/dist/cli.js`. Add an alias so you can type `unbent`:
+The extension contains the full `unbent` command line.
 
-```bash
-# ~/.zshrc or ~/.bashrc
-alias unbent='node "$(ls -d ~/.vscode/extensions/unbentai.unbent-* | sort -V | tail -1)/dist/cli.js"'
-```
+- **In VS Code terminals** it works with nothing to install. Open a new terminal and type `unbent status`.
+- **In other terminals,** such as Terminal or iTerm, run **Unbent: Install 'unbent' Terminal Command** once from the
+  Command Palette. It goes in a folder your shell already uses, and Unbent asks before it changes a shell settings file. It stays
+  current when the extension updates, and it does not need Node.js. On Windows, the command copies the folder for you to add to Path.
+
+Without VS Code, for example on a build server, run the file `dist/cli.js` of the extension with Node.js. See [CI](ci.md).
 
 | Command | What it does |
 | --- | --- |
@@ -54,8 +56,12 @@ alias unbent='node "$(ls -d ~/.vscode/extensions/unbentai.unbent-* | sort -V | t
 | `unbent status [dir]` | Where things stand: the architecture, the active plan, evidence and the ledger, contract changes and runtime traces, then what to do next. |
 | `unbent mission list` · `draft <prd.md> [--out mission.yaml]` · `start <mission.yaml>` · `show [id]` · `run [id]` · `report [id]` · `control [id] [--watch]` · `commit [id] [--wip]` · `pr [id]` · `messages [id] [--to x]` · `say <to> "<text>"` · `answer <message-id> "<text>"` · `note <id> "<text>"` | A mission: milestones from a requirements document, each a task graph, run in order. Agents on it message each other and share findings through MCP; an open question holds it until a person answers. `report` is the assurance report and readiness gate. `control` writes Mission Control, a self-refreshing page. `commit` commits on `mission/<id>`, citing the evidence. `pr` opens a draft pull request with the report. See [agents](agents.md). |
 | `unbent defects list [--all]` · `show <id>` · `add <component> "<summary>"` · `repair <id> --agents a,b` · `close <id> --by "<name>"` | Failures on record. A repair goes to an agent that did not cause the defect, and counts only when Unbent's own verification passes afterwards. |
-| `unbent scope list [--json]` · `allow <component> <other> --by "<name>"` · `revoke <component> <other> --by "<name>"` | What tasks asked to change beyond their own component, what Unbent decided and why, and which interfaces changed. `allow` lets tasks on a component change another one too. Agents may only list. See [agents](agents.md#when-a-task-needs-another-component). |
+| `unbent scope list [--json]` · `allow <component> <other> --by "<name>"` · `refuse <component> <other> --by "<name>" [--note "…"]` · `revoke <component> <other> --by "<name>"` | What tasks asked to change beyond their own component, what Unbent decided and why, and which interfaces changed. `allow` lets tasks on a component change another one too. Agents may only list. See [agents](agents.md#when-a-task-needs-another-component). |
 | `unbent review list` · `request <component> --author <agent>` · `run <id> --engine <reviewer>` · `show <id>` · `decide <id> approve\|changes --by "<name>"` | A change reviewed by someone other than its author. Failing checks decide "changes"; a reviewer who disagrees with passing checks leaves a dispute for a person. |
+| `unbent changes [run or mission] [--json]` · `unbent undo <run> --by <name>` | What finished tasks changed, line by line, and taking one back: all of it, or nothing if a file changed since. |
+| `unbent find "<words>" [--json]` | Search decisions, reports, lessons and conversations in this folder. |
+| `unbent remember ["<text>"] [--forget <id>] [--by <name>]` | How you like things done. Every assistant in the chat is told. |
+| `unbent autopilot brief [id] [q1="..."] --by <name>` · `report [id] [--json]` · `fix <id> <r1 r2...> [--dismiss] [--max-cost n] --by <name>` · `steer <id> [--at phase or task] [--say "..."] [--agent e] [--limit usd] --by <name>` | What a mission asks before it starts, its report, the suggestions you approve, and a change of course. See [autonomy](autonomy.md#clear-first-then-hands-off). |
 | `unbent autopilot start <config.yaml>` · `status [id]` · `ask <fact> [id]` · `pause` · `resume` · `stop` · `approve <id>... --by <name>` · `dashboard [id]` · `scores` · `backlog` · `trial [1-7] [id]` · `levels` | A mission that runs without anyone at the keyboard, from one file. See [autonomy](autonomy.md). |
 | `unbent machines [list]` | Machines that lend their agents, and whether they have room now. |
 | `unbent record show [--mission id]` · `why <event-id>` · `then <event-id>` · `export <file>` · `verify <file>` · `interventions [--mission id]` | The flight recorder: one timeline of evidence, interventions, messages, defects, repairs and reviews, each linked to its causes. Exports are redacted and hash-chained; `interventions` analyses a mission by agent and rule, and shows who caused and who repaired each defect. |
