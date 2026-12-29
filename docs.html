@@ -30,7 +30,7 @@
 </header>
 
 <div class="docs-hero band">
-  <p class="eyebrow">Documentation · Unbent 2.8.0</p>
+  <p class="eyebrow">Documentation · Unbent 2.10.0</p>
   <h1>Everything you need to put agents under contract.</h1>
   <p class="sub">Start with <a href="#getting-started">Getting started</a> to bring an existing codebase under Unbent in about 30 minutes, then use the rest as reference.</p>
   <div class="quick">
@@ -39,7 +39,7 @@
     <a class="qcard" href="#rules"><i>03</i><b>Rules</b><span>3 sections</span></a>
     <a class="qcard" href="#agents"><i>04</i><b>Working with agents</b><span>11 sections</span></a>
     <a class="qcard" href="#chat"><i>05</i><b>Chat</b><span>22 sections</span></a>
-    <a class="qcard" href="#autonomy"><i>06</i><b>Autonomy</b><span>11 sections</span></a>
+    <a class="qcard" href="#autonomy"><i>06</i><b>Autonomy</b><span>12 sections</span></a>
     <a class="qcard" href="#enterprise"><i>07</i><b>In a company</b><span>7 sections</span></a>
     <a class="qcard" href="#governance"><i>08</i><b>Policy and interventions</b><span>4 sections</span></a>
     <a class="qcard" href="#ci"><i>09</i><b>CI gate</b><span>8 sections</span></a>
@@ -65,7 +65,7 @@
 <li class="grp" data-doc="rules"><a class="doc-link" href="#rules"><i>03</i>Rules</a><ul><li><a href="#rules-how-the-code-is-read">How the code is read</a></li><li><a href="#rules-suppressing-a-finding">Suppressing a finding</a></li><li><a href="#rules-quick-fixes-vs-code">Quick fixes (VS Code)</a></li></ul></li>
 <li class="grp" data-doc="agents"><a class="doc-link" href="#agents"><i>04</i>Working with agents</a><ul><li><a href="#agents-1-mcp-server-agents-can-ask">1. MCP server: agents can ask</a></li><li><a href="#agents-2-hooks-claude-code-is-checked-before-and-after-each-edit-and-cannot-finish-unverified">2. Hooks: Claude Code is checked before and after each edit and cannot finish unverified</a></li><li><a href="#agents-3-governed-tasks-unbent-runs-the-agent">3. Governed tasks: Unbent runs the agent</a></li><li><a href="#agents-4-let-an-agent-map-the-architecture">4. Let an agent map the architecture</a></li><li><a href="#agents-keeping-agent-cost-down">Keeping agent cost down</a></li><li><a href="#agents-5-keeping-the-architecture-current-as-agents-work">5. Keeping the architecture current as agents work</a></li><li><a href="#agents-6-the-architecture-explorer">6. The architecture explorer</a></li><li><a href="#agents-7-agent-plans-least-privilege-scoped-by-architecture">7. Agent plans: least privilege, scoped by architecture</a></li><li><a href="#agents-8-parallel-agents-one-per-component">8. Parallel agents, one per component</a></li><li><a href="#agents-9-runtime-conformance">9. Runtime conformance</a></li><li><a href="#agents-evidence">Evidence</a></li></ul></li>
 <li class="grp" data-doc="chat"><a class="doc-link" href="#chat"><i>05</i>Chat</a><ul><li><a href="#chat-where-do-i-put-my-question-idea-or-architecture">Where do I put my question, idea or architecture?</a></li><li><a href="#chat-who-answers">Who answers</a></li><li><a href="#chat-attach-files-pictures-and-code">Attach files, pictures and code</a></li><li><a href="#chat-small-tasks">Small tasks</a></li><li><a href="#chat-what-a-task-changed">What a task changed</a></li><li><a href="#chat-while-an-answer-is-coming">While an answer is coming</a></li><li><a href="#chat-when-an-assistant-runs-out">When an assistant runs out</a></li><li><a href="#chat-dashboard">Dashboard</a></li><li><a href="#chat-follow-the-autopilot">Follow the autopilot</a></li><li><a href="#chat-before-and-after-a-mission-that-runs-by-itself">Before and after a mission that runs by itself</a></li><li><a href="#chat-while-you-were-away">While you were away</a></li><li><a href="#chat-approvals-questions-and-problems">Approvals, questions and problems</a></li><li><a href="#chat-commands">Commands</a></li><li><a href="#chat-several-chats-at-once">Several chats at once</a></li><li><a href="#chat-team-room">Team room</a></li><li><a href="#chat-add-an-api-your-own-model-or-another-assistant">Add an API, your own model or another assistant</a></li><li><a href="#chat-find-and-remember">Find and remember</a></li><li><a href="#chat-changing-the-architecture">Changing the architecture</a></li><li><a href="#chat-turn-it-into-a-mission">Turn it into a mission</a></li><li><a href="#chat-conversations-from-claude-code-and-codex">Conversations from Claude Code and Codex</a></li><li><a href="#chat-what-an-assistant-can-do-here">What an assistant can do here</a></li><li><a href="#chat-in-a-terminal">In a terminal</a></li></ul></li>
-<li class="grp" data-doc="autonomy"><a class="doc-link" href="#autonomy"><i>06</i>Autonomy</a><ul><li><a href="#autonomy-the-file">The file</a></li><li><a href="#autonomy-what-a-budget-holds">What a budget holds</a></li><li><a href="#autonomy-when-a-mission-is-complete">When a mission is complete</a></li><li><a href="#autonomy-levels">Levels</a></li><li><a href="#autonomy-clear-first-then-hands-off">Clear first, then hands off</a></li><li><a href="#autonomy-what-happens-while-you-are-away">What happens while you are away</a></li><li><a href="#autonomy-ask-any-assistant">Ask any assistant</a></li><li><a href="#autonomy-on-your-phone">On your phone</a></li><li><a href="#autonomy-other-machines">Other machines</a></li><li><a href="#autonomy-endurance-trials">Endurance trials</a></li><li><a href="#autonomy-limits">Limits</a></li></ul></li>
+<li class="grp" data-doc="autonomy"><a class="doc-link" href="#autonomy"><i>06</i>Autonomy</a><ul><li><a href="#autonomy-the-file">The file</a></li><li><a href="#autonomy-what-a-budget-holds">What a budget holds</a></li><li><a href="#autonomy-when-a-mission-is-complete">When a mission is complete</a></li><li><a href="#autonomy-levels">Levels</a></li><li><a href="#autonomy-what-is-solved-is-not-repaired">What is solved is not repaired</a></li><li><a href="#autonomy-hands-off">Hands off</a></li><li><a href="#autonomy-what-happens-while-you-are-away">What happens while you are away</a></li><li><a href="#autonomy-ask-any-assistant">Ask any assistant</a></li><li><a href="#autonomy-on-your-phone">On your phone</a></li><li><a href="#autonomy-other-machines">Other machines</a></li><li><a href="#autonomy-endurance-trials">Endurance trials</a></li><li><a href="#autonomy-limits">Limits</a></li></ul></li>
 <li class="grp" data-doc="enterprise"><a class="doc-link" href="#enterprise"><i>07</i>In a company</a><ul><li><a href="#enterprise-trust">Trust</a></li><li><a href="#enterprise-installing">Installing</a></li><li><a href="#enterprise-what-leaves-the-computer">What leaves the computer</a></li><li><a href="#enterprise-what-agents-can-do">What agents can do</a></li><li><a href="#enterprise-programs-that-keep-running">Programs that keep running</a></li><li><a href="#enterprise-when-something-fails">When something fails</a></li><li><a href="#enterprise-what-is-tested">What is tested</a></li></ul></li>
 <li class="grp" data-doc="governance"><a class="doc-link" href="#governance"><i>08</i>Policy and interventions</a><ul><li><a href="#governance-the-policy-file">The policy file</a></li><li><a href="#governance-what-the-hooks-evaluate">What the hooks evaluate</a></li><li><a href="#governance-interventions-and-outcomes">Interventions and outcomes</a></li><li><a href="#governance-the-report">The report</a></li></ul></li>
 <li class="grp" data-doc="ci"><a class="doc-link" href="#ci"><i>09</i>CI gate</a><ul><li><a href="#ci-copy-the-command-line-into-your-repository">Copy the command line into your repository</a></li><li><a href="#ci-or-let-unbent-write-it">Or let Unbent write it</a></li><li><a href="#ci-before-each-commit">Before each commit</a></li><li><a href="#ci-add-the-workflow">Add the workflow</a></li><li><a href="#ci-contract-governance">Contract governance</a></li><li><a href="#ci-the-release-gate">The release gate</a></li><li><a href="#ci-keep-the-evidence-with-the-release">Keep the evidence with the release</a></li><li><a href="#ci-run-component-checks-in-ci">Run component checks in CI</a></li></ul></li>
@@ -135,7 +135,7 @@ with how to fix it.</p>
 <div class="codeblock"><div class="cb-bar"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>git switch -c adopt-unbent</code></pre></div>
 <h2 id="getting-started-step-1-install-the-extension"><a class="anchor" href="#getting-started-step-1-install-the-extension" aria-label="Link to this section">#</a>Step 1. Install the extension</h2>
 <p>Install <strong>Unbent</strong> from the VS Code Marketplace (publisher <em>UnbentAI</em>). You can also download the <code>.vsix</code> from the website and run:</p>
-<div class="codeblock"><div class="cb-bar"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>code --install-extension unbent-2.8.0.vsix</code></pre></div>
+<div class="codeblock"><div class="cb-bar"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>code --install-extension unbent-2.10.0.vsix</code></pre></div>
 <p>Open your repository&#39;s folder in VS Code (<strong>File › Open Folder…</strong>). Open the repository itself, not a parent folder. In a multi-root workspace each folder is analyzed on its own, and commands that act on one folder ask which.</p>
 <p>A new <strong>Unbent</strong> icon appears in the activity bar. Click it. Because there are no contracts yet, the view offers three ways to start, covered in the next step.</p>
 <h2 id="getting-started-step-2-map-the-codebase-into-contracts"><a class="anchor" href="#getting-started-step-2-map-the-codebase-into-contracts" aria-label="Link to this section">#</a>Step 2. Map the codebase into contracts</h2>
@@ -1405,11 +1405,12 @@ every task that starts later.</li>
 <p>Contracts, checks and the scope of each task stay as they are. <code>/architecture</code>, or <strong>Live architecture</strong>, draws the same work on the
 components while it happens.</p>
 <h2 id="chat-before-and-after-a-mission-that-runs-by-itself"><a class="anchor" href="#chat-before-and-after-a-mission-that-runs-by-itself" aria-label="Link to this section">#</a>Before and after a mission that runs by itself</h2>
-<p>At L4 and L5 a mission asks everything that is unclear <strong>before it starts</strong>, on one card, each question with a suggestion. Change what
-you want and choose <strong>Start with these answers</strong>. Then it works within the contracts and your answers, and asks nothing on the way.</p>
-<p>At the end its <strong>report</strong> says what was built, what it decided without you, what only you can settle, and what it suggests: issues to
-solve and things to improve. <strong>Approve</strong> has one done as a checked task that you can undo. A suggestion that changes the design goes to the
-architect first. Nothing is added without your approval. See <a href="#autonomy-clear-first-then-hands-off">autonomy</a>.</p>
+<p>At L5 a mission asks nothing: it decides what the plan leaves open, builds, reviews the result and reports. At L4 it asks once,
+<strong>before it starts</strong>, on one card, each question with a suggestion. Change what you want and choose <strong>Start with these answers</strong>.</p>
+<p>At the end its <strong>report</strong> says how it understood the goal, what is built of what you asked for, what it decided without you and what is
+left for you. <strong>Try it</strong> shows examples that Unbent ran, with what they printed. <strong>Allow and repair</strong> gives a permission a repair needs.
+Then come its suggestions: issues to solve and things to improve. <strong>Approve</strong> has one done as a checked task that you can undo. A suggestion that changes the design goes to the
+architect first. Nothing is added without your approval. See <a href="#autonomy-hands-off">autonomy</a>.</p>
 <h2 id="chat-while-you-were-away"><a class="anchor" href="#chat-while-you-were-away" aria-label="Link to this section">#</a>While you were away</h2>
 <p>Back after more than 10 minutes, you see what was done, what it cost and what needs you, if something happened.</p>
 <h2 id="chat-approvals-questions-and-problems"><a class="anchor" href="#chat-approvals-questions-and-problems" aria-label="Link to this section">#</a>Approvals, questions and problems</h2>
@@ -1550,7 +1551,7 @@ mission:
   name: AssaultLab
   requirements: docs/PRD.md      # with &quot;## Milestone:&quot; headings, or see below
   autonomy: L5
-  ask: start                     # everything unclear before it starts; or anytime
+  ask: never                     # the default at L5; start: once, before it starts; anytime
 supervisor:
   persistent: true
   auto_restart: true
@@ -1645,25 +1646,47 @@ fails. A mission with one agent has no independent reviewer: add a second agent,
 <tr><td>L1 Assist</td><td>decide and run</td><td>recommends the next step, the agent and the repair</td></tr>
 <tr><td>L2 Supervised</td><td>approve each task</td><td>runs, verifies and repairs approved tasks</td></tr>
 <tr><td>L3 Delegated</td><td>approve each milestone</td><td>also replans and answers routine questions within it</td></tr>
-<tr><td>L4 Autonomous</td><td>approve the mission and its limits</td><td>runs, recovers and finishes it</td></tr>
-<tr><td>L5 Continuous</td><td>approve the mission and its limits</td><td>also maintains it after completion</td></tr></tbody></table></div>
+<tr><td>L4 Autonomous</td><td>approve the mission and its limits, and answer what is unclear once</td><td>runs, recovers and finishes it, then reports</td></tr>
+<tr><td>L5 Fully autonomous</td><td>approve the mission and its limits, and read the report</td><td>asks nothing: decides, builds, reviews, reports, and maintains it afterwards</td></tr></tbody></table></div>
 <p>The policy can narrow a level (<code>autonomy:</code> in <code>.unbent-policy.yaml</code>: <code>repair</code>, <code>replan</code>, <code>conflicts</code>, <code>answers</code>,
 <code>max_repairs</code>, <code>max_replans</code>, <code>max_answers</code>, <code>rules</code>, <code>escalate</code>). It never widens one.</p>
-<h2 id="autonomy-clear-first-then-hands-off"><a class="anchor" href="#autonomy-clear-first-then-hands-off" aria-label="Link to this section">#</a>Clear first, then hands off</h2>
-<p>At L4 and L5 a mission does what the approved plan and the contracts say, without asking on the way.</p>
+<h2 id="autonomy-what-is-solved-is-not-repaired"><a class="anchor" href="#autonomy-what-is-solved-is-not-repaired" aria-label="Link to this section">#</a>What is solved is not repaired</h2>
+<p>Before Unbent pays for a repair, and before it runs a failed task again, it runs the checks of the defect in your workspace:</p>
+<ul>
+<li><strong>They pass, and the work is there.</strong> An agent that only reads compares what the task was to do with what changed. The defect is closed, whoever solved it: you, another session or another task. Checks that pass are not enough on their own, because they may have passed before the task began.</li>
+<li><strong>They pass, but something is missing.</strong> The repair goes on and is told what is left.</li>
+<li><strong>They cannot run on this computer.</strong> A cache folder on a drive that is not connected, a full disk or a missing tool is not a fault in the code. No agent is asked. You are told once what to put right, and Unbent looks again every few minutes.</li>
+</ul>
+<p>A repair that is already running ends when you close its defect, or when <code>unbent verify</code> passes in the workspace. You do not have to close a defect that is solved. If you do close one, its checks decide whether the task counts as done or runs again.</p>
+<p>When files changed while an agent worked, its result is put onto the workspace as it is now and checked again. Where both changed the same lines, yours stay.</p>
+<h2 id="autonomy-hands-off"><a class="anchor" href="#autonomy-hands-off" aria-label="Link to this section">#</a>Hands off</h2>
+<p>At L4 and L5 a mission does what the approved plan and the contracts say, without asking on the way. Starting it is the one approval.</p>
 <ol>
-<li><strong>Before the first task</strong> an agent reads the plan, the requirements and the contracts, and lists what they leave open. Unbent adds
-the components that tasks seem to need beyond their contract. You get all of it at once, each question with a suggestion:
-in the chat, or with <code>unbent autopilot brief</code> and <code>unbent autopilot brief &lt;id&gt; q1=&quot;...&quot; --by &quot;&lt;name&gt;&quot;</code>. A question you do not answer
-takes its suggestion. If nothing is unclear, it starts.</li>
-<li><strong>While it runs</strong>, a question that still comes up is decided within the contract and recorded as an assumption. What an agent may
-not decide, such as access to a protected component, is left out, and the rest goes on. You are still asked when nothing can go on
-at all, for example when the limit is reached.</li>
-<li><strong>At the end</strong> it writes one report: <code>unbent autopilot report</code>. It has the assumptions, what is left for you, and up to 8
-suggestions. <code>unbent autopilot fix &lt;mission&gt; r1 r2 --by &quot;&lt;name&gt;&quot;</code> has the ones you approve done, each as a checked task of at most $2
-(<code>--max-cost</code>). <code>--dismiss</code> puts them aside.</li>
+<li><strong>Before the first task</strong> an agent reads the plan, the requirements and the contracts, and lists what they leave open, each with a
+suggestion.<ul>
+<li><strong>L5 asks nothing.</strong> It takes the suggestions, records them as assumptions and starts. Requirements without milestones are planned
+and started too; the plan is on file as <code>&lt;mission&gt;.plan.yaml</code>.</li>
+<li><strong>L4 asks once.</strong> You get all of it on one card in the chat, or with <code>unbent autopilot brief</code>. A question you do not answer takes its
+suggestion.</li>
+</ul>
+</li>
+<li><strong>While it runs</strong>, it decides what comes up within the contract, and repairs what fails. What an agent may never decide is left out
+and reported, and the rest goes on: passwords and keys, production, deleting data, budgets, and changes to contracts. It waits for
+you only when nothing can go on, for example at the limit, or when every agent is signed out.
+At L5 it then compares the result with what you asked for, and builds what is missing, in up to two rounds.</li>
+<li><strong>At the end</strong> it writes one report, in the chat or with <code>unbent autopilot report</code>:<ul>
+<li>how it understood the goal, and what it decided without you;</li>
+<li>each thing you asked for: built, partly built or missing, and where;</li>
+<li>examples to try. Unbent runs each command itself, in a sandbox without network or write access, and shows what it printed;</li>
+<li>repairs that need your permission, because they change a component the contract does not cover. With your yes the mission makes the
+repair and checks everything again;</li>
+<li>up to 8 more fixes and improvements. Each one you approve is a checked task of at most $2 (<code>--max-cost</code>).</li>
+</ul>
+</li>
 </ol>
-<p><code>ask: anytime</code> under <code>mission</code> goes back to questions as they come up. L0 to L3 always work that way.</p>
+<p><code>unbent autopilot fix &lt;mission&gt; r1 r2 --by &quot;&lt;name&gt;&quot;</code> approves, and <code>--dismiss</code> puts aside.</p>
+<p><code>ask</code> under <code>mission</code> changes when it asks: <code>never</code> (L5), <code>start</code> (L4) or <code>anytime</code>, which goes back to questions as they come up. L0 to
+L3 always work that way.</p>
 <p>To change course while it runs: <code>unbent autopilot steer &lt;mission&gt; [--at &lt;phase|task&gt;] [--say &quot;...&quot;] [--agent &lt;name&gt;] [--limit &lt;usd&gt;] --by &quot;&lt;name&gt;&quot;</code>,
 or click a phase in the <a href="#chat-follow-the-autopilot">chat</a>.</p>
 <h2 id="autonomy-what-happens-while-you-are-away"><a class="anchor" href="#autonomy-what-happens-while-you-are-away" aria-label="Link to this section">#</a>What happens while you are away</h2>
@@ -1745,7 +1768,7 @@ brings the paths in the folder&#39;s existing agent settings up to date. It adds
 <h2 id="enterprise-installing"><a class="anchor" href="#enterprise-installing" aria-label="Link to this section">#</a>Installing</h2>
 <ul>
 <li><strong>From the Marketplace:</strong> <code>unbentai.unbent</code>.</li>
-<li><strong>Without internet:</strong> <code>code --install-extension unbent-2.8.0.vsix</code>. The package holds everything the extension,
+<li><strong>Without internet:</strong> <code>code --install-extension unbent-2.10.0.vsix</code>. The package holds everything the extension,
 the command line and the MCP server need. Installing and starting it downloads nothing.</li>
 <li><strong>Managed:</strong> VS Code&#39;s <code>extensions.allowed</code> setting can allow <code>unbentai.unbent</code>, or one version of it, through
 your device management. Unbent has no policies of its own there. Its rules live in the repository, in
@@ -2838,8 +2861,8 @@ packages every change in its channel.</p>
 the release gate and the API surface check pass. The same file goes to the Marketplace, which signs it,
 and to the GitHub release, with its SHA-256. GitHub records how and where it was built (a build
 provenance attestation), so you can check a downloaded package came from this repository&#39;s workflow:</p>
-<div class="codeblock"><div class="cb-bar"><span>sh</span><button class="copy" type="button">Copy</button></div><pre><code>gh attestation verify unbent-2.8.0.vsix --repo &lt;owner&gt;/&lt;repo&gt;
-shasum -a 256 -c unbent-2.8.0.vsix.sha256</code></pre></div>
+<div class="codeblock"><div class="cb-bar"><span>sh</span><button class="copy" type="button">Copy</button></div><pre><code>gh attestation verify unbent-2.10.0.vsix --repo &lt;owner&gt;/&lt;repo&gt;
+shasum -a 256 -c unbent-2.10.0.vsix.sha256</code></pre></div>
 <p>GitHub attests packages of public repositories only, so releases made while the repository is private
 carry the checksum but no attestation.</p>
 <h2 id="stability-support"><a class="anchor" href="#stability-support" aria-label="Link to this section">#</a>Support</h2>
