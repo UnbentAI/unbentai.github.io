@@ -62,7 +62,7 @@ git switch -c adopt-unbent
 Install **Unbent** from the VS Code Marketplace (publisher *UnbentAI*). You can also download the `.vsix` from the website and run:
 
 ```bash
-code --install-extension unbent-2.10.0.vsix
+code --install-extension unbent-2.12.0.vsix
 ```
 
 Open your repository's folder in VS Code (**File › Open Folder…**). Open the repository itself, not a parent folder. In a multi-root workspace each folder is analyzed on its own, and commands that act on one folder ask which.
