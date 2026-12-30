@@ -582,6 +582,18 @@ until you answer it: `unbent mission show` lists them, `unbent mission answer <i
 
 ### Defects, repairs and review (2.3)
 
+**What is solved leaves the list.** A defect is closed when its checks pass, whoever solved it, and you do
+not have to say so. A passing verification of the code as it is now counts, whether a task, a mission, the chat, an assistant, the
+editor or `unbent verify` ran it. Code changed by hand is checked by VS Code once it has been left alone for 20 seconds, in a trusted
+folder and without a model (setting `unbent.checkDefectsAutomatically`). `unbent defects check`, or `/defects` in the chat, checks
+every open defect at once. A finding of a person or reviewer, and work that was not done, are more than their checks and stay until
+they are dealt with. A
+mission also looks again at a defect it had given up when the code changes, and stops repairing when repairs keep ending in the
+same failure after a change of approach.
+
+**Codex, Copilot and other agents get every step.** Claude is given the task, its limits and the contract. The others get the same, and
+after it numbered steps: what to read, where they may write, the exact commands to run until they pass, and how to end.
+
 A failed graph task is a registered defect (`unbent defects list`). `unbent defects repair <id> --agents
 claude,codex,gemini` gives it to the first listed agent that did not cause it and has not tried it, then
 runs the component's verification itself; only a passing verification marks it repaired. Agents can
