@@ -6,6 +6,30 @@ The latest full run is [benchmark v2 with Claude Code and Unbent 2.0.0](#claude-
 one run each. An older run (Unbent 1.2.0, below) covers Claude Code, GitHub Copilot and Codex on three tasks. One
 or three runs per task show the direction. They do not make small differences facts.
 
+## In short
+
+This part can be shared as it is: it has no customer data, and every figure comes from the runs described below.
+
+100 programming tasks on two sample Python projects, Claude Code alone and with Unbent 2.0.0, December 2026:
+
+| | Claude Code | Claude Code with Unbent |
+| --- | ---: | ---: |
+| Tasks solved within the architecture | 97 of 100 | 99 of 100 |
+| Hidden tests pass | 100 of 100 | 99 of 100 |
+| Architecture violations left | 4 | 0 |
+| Files changed outside the task | 85 | 0 |
+| Cost | $15.65 | $15.16 |
+| Mean time for a task | 63 s | 39 s |
+
+What this does not show:
+
+- **It is one run of each task.** 97 against 99, and the difference in cost, are within what chance does. The files outside the task are not.
+- **We made the tasks and the projects**, and tuned Unbent on earlier runs of the same suite. The run with Unbent before that tuning
+  solved 95 and cost 17% more than Claude Code alone.
+- The two columns were run at different times on the same day, not side by side.
+- Only Claude Code ran the 100 tasks. Codex and Copilot ran three small tasks on an older version.
+- No version after 2.0.0 was measured this way, and neither were missions that run for hours.
+
 ## What is compared
 
 `benchmarks/suite.yaml` defines six configs:

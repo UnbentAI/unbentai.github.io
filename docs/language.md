@@ -374,6 +374,30 @@ several lines, or one inside a comment, is read as the pattern finds it. A mista
 already a language, an extension another language owns, a pattern that does not compile) is reported as
 UNBENT-011 and that language is left out; the others still apply.
 
+**C and C++** work this way. The roots are the folders you give the compiler with `-I`:
+
+```yaml
+languages:
+  - id: c
+    label: C
+    extensions: [.c, .h]
+    import: '^\s*#\s*include\s*[<"]([^>"]+)[>"]'
+    roots: [src, include]
+```
+
+A header is looked for beside the including file first, then as a whole name under each root in order. What is found nowhere, such as
+`<stdio.h>`, counts as a package. Includes behind `#if` are read whether or not the condition holds, and a header named by a macro is
+not seen.
+
+**A clean result says that the includes follow the contracts, nothing more.** Whether the code compiles and links, only the compiler
+knows: a function that is declared and nowhere defined has a perfectly good include. So give each C component both checks:
+
+```yaml
+verification:
+  - { name: compiles, run: "cc -Wall -Werror -Isrc -Iinclude -c src/orders/orders.c -o /dev/null" }
+  - { name: links, run: "make" }
+```
+
 ## Excluding folders
 
 A repository sometimes contains code that isn't part of its architecture, such as sample projects (which may have contracts of their own), test fixtures, vendored libraries or a website. List those folders in `.unbentignore` at the workspace root, one per line, relative to the root:
