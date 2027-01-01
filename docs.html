@@ -30,7 +30,7 @@
 </header>
 
 <div class="docs-hero band">
-  <p class="eyebrow">Documentation · Unbent 2.18.0</p>
+  <p class="eyebrow">Documentation · Unbent 2.20.0</p>
   <h1>Everything you need to put agents under contract.</h1>
   <p class="sub">Start with <a href="#getting-started">Getting started</a> to bring an existing codebase under Unbent in about 30 minutes, then use the rest as reference.</p>
   <div class="quick">
@@ -135,7 +135,7 @@ with how to fix it.</p>
 <div class="codeblock"><div class="cb-bar"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>git switch -c adopt-unbent</code></pre></div>
 <h2 id="getting-started-step-1-install-the-extension"><a class="anchor" href="#getting-started-step-1-install-the-extension" aria-label="Link to this section">#</a>Step 1. Install the extension</h2>
 <p>Install <strong>Unbent</strong> from the VS Code Marketplace (publisher <em>UnbentAI</em>). You can also download the <code>.vsix</code> from the website and run:</p>
-<div class="codeblock"><div class="cb-bar"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>code --install-extension unbent-2.18.0.vsix</code></pre></div>
+<div class="codeblock"><div class="cb-bar"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code>code --install-extension unbent-2.20.0.vsix</code></pre></div>
 <p>Open your repository&#39;s folder in VS Code (<strong>File › Open Folder…</strong>). Open the repository itself, not a parent folder. In a multi-root workspace each folder is analyzed on its own, and commands that act on one folder ask which.</p>
 <p>A new <strong>Unbent</strong> icon appears in the activity bar. Click it. Because there are no contracts yet, the view offers three ways to start, covered in the next step.</p>
 <h2 id="getting-started-step-2-map-the-codebase-into-contracts"><a class="anchor" href="#getting-started-step-2-map-the-codebase-into-contracts" aria-label="Link to this section">#</a>Step 2. Map the codebase into contracts</h2>
@@ -1510,14 +1510,29 @@ architect first. Nothing is added without your approval. See <a href="#autonomy-
 <h2 id="chat-while-you-were-away"><a class="anchor" href="#chat-while-you-were-away" aria-label="Link to this section">#</a>While you were away</h2>
 <p>Back after more than 10 minutes, you see what was done, what it cost and what needs you, if something happened.</p>
 <h2 id="chat-approvals-questions-and-problems"><a class="anchor" href="#chat-approvals-questions-and-problems" aria-label="Link to this section">#</a>Approvals, questions and problems</h2>
-<p>What waits for you appears as a card above the conversation, whichever one is open. When no chat is in sight, VS Code notifies you
-once. If several things wait, they are one list, <strong>Waiting for you</strong>, that you open one at a time. Other work goes on meanwhile.</p>
+<p>What waits for you appears above the conversation, put together into as few decisions as there really are: faults of one mission are one
+decision, and so are reviews, permissions and plans. The same fault recorded twice is there once. What needs no decision is only told.</p>
+<h3 id="chat-the-approval-map"><a class="anchor" href="#chat-the-approval-map" aria-label="Link to this section">#</a>The approval map</h3>
+<p><strong>Open the approval map</strong> in the chat, or run <strong>Unbent: Show Approvals</strong>. It reads from left to right:</p>
+<ul>
+<li><strong>What was found</strong>, and the decision it led to.</li>
+<li><strong>Your decisions.</strong> Choose one: everything its yes sets in motion lights up. Beside it stand what happens, why you are asked, how, when,
+the risk, what a no means and whether it can be undone. Untick what you do not want. <strong>Ask about it</strong> has an assistant explain it.</li>
+<li><strong>Work, side by side.</strong> Each piece is in line, running, being checked, done, or did not work out, with the reason. Approved repairs in
+different components run at the same time, up to three, each in its own copy of the code. <strong>What changed, and undo</strong> takes one back.</li>
+<li><strong>Result</strong>, and below it <strong>What became of each yes</strong>: who decided, when, and what came of it.</li>
+</ul>
+<p>With several decisions, a small chart shows their risk and how much work each one starts. In a terminal: <code>unbent approvals</code>.</p>
+<p>An approval is used once and not lost. The same answer given twice changes nothing. If an assistant is signed out or at its limit,
+another one of the mission takes the work, or it waits, and you are not asked again. What does not pass is tried another way first.</p>
+<p>While a mission works, VS Code interrupts you only for a question or a high risk. The rest waits for one look.</p>
 <p><strong>Few things need you.</strong> You approve a mission once, with its limits. Within them, Unbent settles engineering matters itself and records
 each decision. What still comes to you: going over the budget, going live, deleting data or anything that cannot be taken back,
 passwords and holes in security, and a real choice about what the product should do. See <a href="#autonomy-who-settles-what">autonomy</a>.</p>
 <ul>
-<li><strong>Recommended.</strong> Where Unbent can tell, the card says which answer it recommends and why. <strong>Accept all recommended</strong> shows the list
+<li><strong>Recommended.</strong> Where Unbent can tell, it says which answer it recommends and why. <strong>Yes to the recommended</strong> shows the list
 once and gives those answers together. High risks, new dependencies, more money and loosened contracts are never among them.</li>
+<li><strong>Security alone.</strong> A review that names a hole in security is never part of a group.</li>
 <li><strong>One click.</strong> The card says what a yes means, so a click on it is the answer. Only a high risk asks once more.</li>
 <li><strong>Rules.</strong> After the same yes twice, a card offers <strong>Always do this</strong>: for repairs that need another component, plans that stay inside
 the contracts, and file changes an assistant proposes. <code>/allowed</code> lists these and takes them back.</li>
@@ -1917,7 +1932,12 @@ repair and checks everything again;</li>
 </ul>
 </li>
 </ol>
-<p><code>unbent autopilot fix &lt;mission&gt; r1 r2 --by &quot;&lt;name&gt;&quot;</code> approves, and <code>--dismiss</code> puts aside.</p>
+<p>Where Unbent settles engineering matters (<code>governance.settle: unbent</code>, the default at L4 and L5), it makes repairs with a low risk from
+that report without asking: inside one component, checked, with an undo, and paid from the mission&#39;s budget. It does so at most twice.
+What concerns security, several components, deleting, or a public interface still waits for you. Each repair is in the record.</p>
+<p><code>unbent autopilot fix &lt;mission&gt; r1 r2 --by &quot;&lt;name&gt;&quot;</code> approves, also with the id of a defect agents gave up on, and <code>--dismiss</code> puts aside.
+Fixes in different components run side by side. A fix that does not pass is tried once more, by another agent if there is one. See
+<a href="#chat-the-approval-map">the approval map</a>.</p>
 <p><code>ask</code> under <code>mission</code> changes when it asks: <code>never</code> (L5), <code>start</code> (L4) or <code>anytime</code>, which goes back to questions as they come up. L0 to
 L3 always work that way.</p>
 <p>A mission, fix or file change you approve while another mission is at work waits its turn: <code>unbent autopilot queue</code> lists it. Small work
@@ -2051,7 +2071,7 @@ brings the paths in the folder&#39;s existing agent settings up to date. It adds
 <h2 id="enterprise-installing"><a class="anchor" href="#enterprise-installing" aria-label="Link to this section">#</a>Installing</h2>
 <ul>
 <li><strong>From the Marketplace:</strong> <code>unbentai.unbent</code>.</li>
-<li><strong>Without internet:</strong> <code>code --install-extension unbent-2.18.0.vsix</code>. The package holds everything the extension,
+<li><strong>Without internet:</strong> <code>code --install-extension unbent-2.20.0.vsix</code>. The package holds everything the extension,
 the command line and the MCP server need. Installing and starting it downloads nothing.</li>
 <li><strong>Managed:</strong> VS Code&#39;s <code>extensions.allowed</code> setting can allow <code>unbentai.unbent</code>, or one version of it, through
 your device management. Unbent has no policies of its own there. Its rules live in the repository, in
@@ -2721,12 +2741,13 @@ current when the extension updates, and it does not need Node.js. On Windows, th
 <tr><td><code>unbent mission list</code> · <code>draft &lt;prd.md&gt; [--out mission.yaml]</code> · <code>start &lt;mission.yaml&gt;</code> · <code>show [id]</code> · <code>run [id]</code> · <code>report [id]</code> · <code>control [id] [--watch]</code> · <code>commit [id] [--wip]</code> · <code>pr [id]</code> · <code>messages [id] [--to x]</code> · <code>say &lt;to&gt; &quot;&lt;text&gt;&quot;</code> · <code>answer &lt;message-id&gt; &quot;&lt;text&gt;&quot;</code> · <code>note &lt;id&gt; &quot;&lt;text&gt;&quot;</code></td><td>A mission: milestones from a requirements document, each a task graph, run in order. Agents on it message each other and share findings through MCP; an open question holds it until a person answers. <code>report</code> is the assurance report and readiness gate. <code>control</code> writes Mission Control, a self-refreshing page. <code>commit</code> commits on <code>mission/&lt;id&gt;</code>, citing the evidence. <code>pr</code> opens a draft pull request with the report. See <a href="#agents">agents</a>.</td></tr>
 <tr><td><code>unbent defects list [--all]</code> · <code>check [id...]</code> · <code>show &lt;id&gt;</code> · <code>add &lt;component&gt; &quot;&lt;summary&gt;&quot;</code> · <code>repair &lt;id&gt; --agents a,b</code> · <code>close &lt;id&gt; --by &quot;&lt;name&gt;&quot;</code></td><td>Failures on record. A repair goes to an agent that did not cause the defect, and counts only when Unbent&#39;s own verification passes afterwards.</td></tr>
 <tr><td><code>unbent scope list [--json]</code> · <code>allow &lt;component&gt; &lt;other&gt; --by &quot;&lt;name&gt;&quot;</code> · <code>refuse &lt;component&gt; &lt;other&gt; --by &quot;&lt;name&gt;&quot; [--note &quot;…&quot;]</code> · <code>revoke &lt;component&gt; &lt;other&gt; --by &quot;&lt;name&gt;&quot;</code></td><td>What tasks asked to change beyond their own component, what Unbent decided and why, and which interfaces changed. <code>allow</code> lets tasks on a component change another one too. Agents may only list. See <a href="#agents-when-a-task-needs-another-component">agents</a>.</td></tr>
-<tr><td><code>unbent review list</code> · <code>request &lt;component&gt; --author &lt;agent&gt;</code> · <code>run &lt;id&gt; --engine &lt;reviewer&gt;</code> · <code>show &lt;id&gt;</code> · <code>decide &lt;id&gt; approve|changes --by &quot;&lt;name&gt;&quot;</code></td><td>A change reviewed by someone other than its author. Failing checks decide &quot;changes&quot;; a reviewer who disagrees with passing checks leaves a dispute for a person.</td></tr>
+<tr><td><code>unbent review list</code> · <code>request &lt;component&gt; --author &lt;agent&gt;</code> · <code>run &lt;id&gt; --engine &lt;reviewer&gt;</code> · <code>show &lt;id&gt;</code> · <code>decide &lt;id...&gt; approve|changes --by &quot;&lt;name&gt;&quot;</code></td><td>A change reviewed by someone other than its author. Failing checks decide &quot;changes&quot;; a reviewer who disagrees with passing checks leaves a dispute for a person.</td></tr>
 <tr><td><code>unbent changes [run or mission] [--json]</code> · <code>unbent undo &lt;run&gt; --by &lt;name&gt;</code></td><td>What finished tasks changed, line by line, and taking one back: all of it, or nothing if a file changed since.</td></tr>
 <tr><td><code>unbent ship [status]</code> · <code>review [--reader &lt;agent&gt;]</code> · <code>commit --message &quot;&lt;text&gt;&quot; [--branch b] --by &lt;name&gt;</code> · <code>pr [--title &quot;&lt;text&gt;&quot;] [--draft] --by &lt;name&gt;</code> · <code>push --by &lt;name&gt;</code> · <code>merge [--method merge|squash|rebase] --by &lt;name&gt;</code></td><td>From changed files to merged on GitHub: the whole change is reviewed, and only what was reviewed is pushed and merged. <code>--base</code> names the target branch, <code>--anyway</code> goes on although the reader asks for changes. See <a href="#chat-your-changes-from-review-to-merge">the chat</a>.</td></tr>
 <tr><td><code>unbent find &quot;&lt;words&gt;&quot; [--json]</code></td><td>Search decisions, reports, lessons and conversations in this folder.</td></tr>
 <tr><td><code>unbent remember [&quot;&lt;text&gt;&quot;] [--forget &lt;id&gt;] [--by &lt;name&gt;]</code></td><td>How you like things done. Every assistant in the chat is told.</td></tr>
 <tr><td><code>unbent edit &lt;conversation&gt; &lt;message&gt; --by &lt;name&gt;</code></td><td>Make the change to files an assistant proposed in the chat, check it, and keep it so that <code>unbent undo</code> can take it back.</td></tr>
+<tr><td><code>unbent approvals [dir] [--json] [--html [file]]</code></td><td>What waits for you as few decisions as it is, the work each one starts, and what became of every yes.</td></tr>
 <tr><td><code>unbent gaps [dir] [--json]</code></td><td>What of the architecture is complete, partial or missing, down to functions, and why.</td></tr>
 <tr><td><code>unbent comments [list] [--all] [--json]</code> · <code>add &lt;component&gt;[:&lt;part&gt;] [--to &lt;component&gt;] &quot;&lt;text&gt;&quot; --by &quot;&lt;name&gt;&quot;</code> · <code>reply &lt;id&gt; &quot;&lt;text&gt;&quot;</code> · <code>resolve|reopen &lt;id&gt; --by &quot;&lt;name&gt;&quot;</code></td><td>Comments on a component, a part of one or a connection. Agents that work there are given the open ones; they may reply, not settle them.</td></tr>
 <tr><td><code>unbent recommend [--engine &lt;agent&gt;] [--model m]</code> · <code>list [--json]</code> · <code>accept|dismiss &lt;id&gt; --by &quot;&lt;name&gt;&quot;</code></td><td>Components the architecture could use, each with its reason. Nothing is added until a person accepts it.</td></tr>
@@ -3057,6 +3078,7 @@ require it by path.</p>
 <tr><td><code>unbent adr</code></td><td>new</td><td><code>--component</code></td></tr>
 <tr><td><code>unbent agents</code></td><td>check</td><td><code>--json</code> <code>--run</code> <code>--timeout</code></td></tr>
 <tr><td><code>unbent api</code></td><td></td><td><code>--dir</code> <code>--json-schema</code> <code>--openapi</code> <code>--out</code></td></tr>
+<tr><td><code>unbent approvals</code></td><td></td><td><code>--html</code> <code>--json</code></td></tr>
 <tr><td><code>unbent architect</code></td><td></td><td><code>--cycles</code> <code>--engine</code> <code>--model</code> <code>--timeout</code> <code>--verify</code></td></tr>
 <tr><td><code>unbent autopilot</code></td><td>approve, ask, backlog, brief, dashboard, fix, levels, pause, queue, report, resume, rewind, scores, start, status, steer, stop, trial</td><td><code>--agent</code> <code>--at</code> <code>--by</code> <code>--dir</code> <code>--dismiss</code> <code>--dry-run</code> <code>--engine</code> <code>--foreground</code> <code>--go-on</code> <code>--host</code> <code>--json</code> <code>--limit</code> <code>--max-cost</code> <code>--mission</code> <code>--port</code> <code>--say</code> <code>--since</code></td></tr>
 <tr><td><code>unbent baseline</code></td><td>update</td><td><code>--check</code></td></tr>
@@ -3238,8 +3260,8 @@ packages every change in its channel.</p>
 the release gate and the API surface check pass. The same file goes to the Marketplace, which signs it,
 and to the GitHub release, with its SHA-256. GitHub records how and where it was built (a build
 provenance attestation), so you can check a downloaded package came from this repository&#39;s workflow:</p>
-<div class="codeblock"><div class="cb-bar"><span>sh</span><button class="copy" type="button">Copy</button></div><pre><code>gh attestation verify unbent-2.18.0.vsix --repo &lt;owner&gt;/&lt;repo&gt;
-shasum -a 256 -c unbent-2.18.0.vsix.sha256</code></pre></div>
+<div class="codeblock"><div class="cb-bar"><span>sh</span><button class="copy" type="button">Copy</button></div><pre><code>gh attestation verify unbent-2.20.0.vsix --repo &lt;owner&gt;/&lt;repo&gt;
+shasum -a 256 -c unbent-2.20.0.vsix.sha256</code></pre></div>
 <p>A version is never replaced. If the release workflow runs again for a version that is out, it compares the contents: with the same ones
 it ends well and changes nothing, with others it stops before it publishes anything.</p>
 <p>After each release, <code>node scripts/released-test.mjs &lt;version&gt;</code> takes the package from the website, compares it with the GitHub release
